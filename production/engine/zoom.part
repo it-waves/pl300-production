@@ -1,0 +1,21 @@
+
+// ===== Sharp real-software scenes: 1:1 native-pixel focus with smooth pan =====
+// step = [time, img, highlights, focus]; focus = [cx,cy] (source px) → shown 1:1; omit → full-screen fit.
+const ZB={x:260,y:170,w:1400,h:752};
+const zView=f=>{if(!f)return {s:ZB.w/1920,vx:0,vy:0};const s=1;return {s,vx:Math.max(0,Math.min(1920-ZB.w/s,f[0]-ZB.w/2/s)),vy:Math.max(0,Math.min(1032-ZB.h/s,f[1]-ZB.h/2/s))}};
+const realZ=(kick,title,steps,chHtml,chip)=>{
+ let h=BG;
+ h+=`<div class="abs" style="left:260px;top:100px;${inn(.1)}"><span class="kick">${kick}</span><span style="font:800 40px 'Inter Display';margin-left:22px">${title}</span>${chip?`<span class="chip grn" style="margin-left:20px;font-size:20px;vertical-align:6px">${chip}</span>`:''}</div>`;
+ let ci=0;steps.forEach((s,i)=>{if(S.t>=s[0])ci=i});
+ const cur=steps[ci],prev=steps[Math.max(0,ci-1)],next=steps[ci+1]?steps[ci+1][0]:S.dur+99;
+ const a=zView(prev[3]),b=zView(cur[3]);const k=ci==0?1:ease(clamp((S.t-cur[0])/.9));
+ const v={s:a.s+(b.s-a.s)*k,vx:a.vx+(b.vx-a.vx)*k,vy:a.vy+(b.vy-a.vy)*k};
+ const crisp=k>=1&&v.s===1;const L=crisp?Math.round(-v.vx):-v.vx*v.s,T=crisp?Math.round(-v.vy):-v.vy*v.s;
+ const o=ap(.3,.7);
+ h+=`<div class="abs" style="left:${ZB.x}px;top:${ZB.y}px;width:${ZB.w}px;height:${ZB.h}px;border-radius:18px;overflow:hidden;background:#f3f3f3;box-shadow:0 40px 100px rgba(0,0,0,.6),0 0 0 2px rgba(120,170,240,.35);opacity:${o}"><img src="${cur[1]}" style="position:absolute;left:${L}px;top:${T}px;width:${1920*v.s}px;height:${1032*v.s}px;image-rendering:${crisp?'pixelated':'auto'}"></div>`;
+ if(v.s===1&&!crisp){} // mid-pan: skip highlights below
+ const kk=ZB.w/1920;
+ const HS=(k>=1?(cur[2]||[]):[]).map(([x,y,w,hh,l,c,sd],j)=>[(x-v.vx)*v.s/kk,(y-v.vy)*v.s/kk,w*v.s/kk,hh*v.s/kk,ap(cur[0]+(ci?0.9:0)+.3+j*.5,.4)*(1-ap(next-.25,.25)),l,c||C.am,sd||'below']);
+ h+=dimHoles(HS);HS.forEach(([x,y,w,hh,oo,l,c,sd])=>{h+=spot(x,y,w,hh,oo,l,c,260,170,1400,sd)});
+ return h+chHtml;
+};

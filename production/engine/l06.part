@@ -1,0 +1,117 @@
+
+// ===== LESSON 06 · DATABASES, SHARED MODELS AND SOURCE SETTINGS =====
+const L6C=['Problem','Goals','SQL','Sign in','Navigator','Settings','Privacy','Shared','Exam','Mistakes','Quiz','Recap'];
+const ch6=i=>chrome(i,LBL,L6C);
+const I6=n=>`img/l06_${n}.png`;
+const DLG=[960,520];
+
+SC.l6cold=(p,t)=>{
+ let h=BG+head('Tidewell','Data moves to a database');
+ const o=ap(.3,.6);
+ h+=`<div class="abs card" style="left:180px;top:280px;width:700px;height:380px;padding:34px;border-color:${C.cy};${inn(.3,.6)}"><div style="display:flex;gap:18px;align-items:center">${icBox('db',C.cy,80)}<div><div style="font:900 34px 'Inter Display'">SQL Server</div><div style="font:700 22px 'DejaVu Sans Mono';color:${C.cyl}">TidewellDB</div></div></div>${[['dbo.Sales','1,989 rows'],['dbo.Products','13 rows']].map(([n,r],i)=>`<div style="display:flex;justify-content:space-between;margin-top:24px;padding:14px 20px;border-radius:12px;background:rgba(76,201,240,.1);${inn(.8+i*.4,.4)}"><span style="font:700 24px 'DejaVu Sans Mono'">${ic('table',22,C.cyl)} ${n}</span><span style="font:700 22px Inter;color:${C.mut}">${r}</span></div>`).join('')}</div>`;
+ h+=`<div class="abs card" style="left:1040px;top:280px;width:700px;height:380px;padding:34px;border-color:${C.am};${pop(bt(1),.6)}"><div style="display:flex;gap:18px;align-items:center">${icBox('layers',C.am,80)}<div><div style="font:900 34px 'Inter Display'">Shared semantic model</div><div style="font:700 22px Inter;color:${C.aml}">Tidewell Sales · built by finance</div></div></div><div style="margin-top:30px;display:flex;flex-wrap:wrap;gap:10px">${['Tables','Relationships','Measures','One version of the truth'].map((w,i)=>`<span class="chip amb" style="font-size:20px;${pop(bt(1)+.6+i*.3,.4)}">${w}</span>`).join('')}</div></div>`;
+ h+=`<div class="abs" style="left:0;right:0;top:740px;text-align:center;${inn(bt(2),.6)}">${['Connect to a database','Reuse a shared model','Control how Power BI signs in'].map((w,i)=>`<span class="chip" style="font-size:24px;${pop(bt(2)+i*1.4,.4)}">${w}</span>`).join('')}</div>`;
+ return h+ch6(0);
+};
+
+SC.l6title=(p,t)=>{
+ let h=BG+`<div class="abs" style="inset:0;background:radial-gradient(900px 500px at 50% 35%,rgba(76,201,240,.13),transparent 70%)"></div>`;
+ h+=`<div class="abs" style="left:0;right:0;top:140px;text-align:center"><div class="kick" style="${inn(.1)}">Lesson 06 · Masterclass 2: Get or connect to data</div><div class="disp" style="font:900 84px/1.05 'Inter Display';margin-top:22px;letter-spacing:-.02em;${inn(.3,.8,30)}">Databases, shared models<br>and <span style="color:${C.aml}">source settings</span></div></div>`;
+ const O=[['db','SQL Server: Import or DirectQuery',C.cy],['layers','Live connection to a shared model',C.am],['lock','Credentials and privacy levels',C.gr]];
+ O.forEach(([n,l,col],i)=>{h+=`<div class="abs card" style="left:${170+i*540}px;top:500px;width:500px;height:230px;padding:32px;border-color:${col}88;${pop(bt(i+1),.6)}">${icBox(n,col,80)}<div style="font:800 30px/1.25 'Inter Display';margin-top:22px">${l}</div></div>`});
+ return h+ch6(1);
+};
+
+SC.l6sql=(p,t)=>realZ('Real software','SQL Server',[
+ [0,I6('a_blank'),[[318,72,44,73,'SQL Server',C.am,'below']],[700,376]],
+ [bt(1),I6('b2_sql_dialog'),[[640,421,232,26,'Server',C.cy,'right'],[640,470,232,26,'Database (optional)',C.cy,'right']],DLG],
+ [mid(1,.55),I6('b3_sql_typed'),[[640,421,232,26,'localhost\\SQLEXPRESS',C.cy,'right'],[640,470,232,26,'TidewellDB',C.cy,'right']],DLG],
+ [bt(2),I6('b3_sql_typed'),[[637,526,70,22,'Import: copies the data in',C.gr,'left'],[637,549,90,22,'DirectQuery: queries the source',C.pu,'right']],DLG],
+ [bt(3),I6('b4_advanced'),[[636,604,250,44,'Command timeout',C.cy,'left'],[636,668,626,104,'Your own SQL statement',C.pu,'left'],[1133,840,68,28,'OK',C.gr,'left']],[960,560]],
+],ch6(2),'TidewellDB');
+
+SC.l6creds=(p,t)=>realZ('Real software','Credentials',[
+ [0,I6('c1_after_ok'),[[610,356,175,120,'Windows · Database · Microsoft account',C.cy,'left']],DLG],
+ [bt(1),I6('c1_after_ok'),[[812,424,166,26,'Use my current credentials',C.gr,'below'],[1147,653,60,22,'Connect',C.am,'below']],DLG],
+ [bt(2),I6('c2_after_connect'),[[621,425,660,182,'Encryption Support',C.rd,'above']],DLG],
+ [bt(3),I6('c2_after_connect'),[[1106,555,66,26,'OK: connect unencrypted (test server only)',C.am,'below']],DLG],
+],ch6(3));
+
+SC.l6nav=(p,t)=>realZ('Real software','Navigator',[
+ [0,I6('c3_navigator'),[[556,296,294,74,'Products · Sales',C.cy,'right']],[960,515]],
+ [bt(1),I6('c4a_products'),[[556,318,294,26,'Click = preview',C.am,'right']],[960,515]],
+ [mid(1,.45),I6('c5_both'),[[556,318,294,52,'Both ticked',C.gr,'left'],[866,238,508,562,'Sales: 1,989 rows',C.pu,'right']],[960,515]],
+ [bt(2),I6('c6_loaded'),[[1752,240,160,50,'Products · Sales loaded',C.gr,'left']],[1220,500]],
+],ch6(4),'localhost\\SQLEXPRESS');
+
+SC.l6dss=(p,t)=>realZ('Real software','Data source settings',[
+ [0,I6('d1_file'),[[0,943,200,44,'Options and settings',C.am,'right']],[700,600]],
+ [mid(0,.5),I6('d2_options_menu'),[[228,198,700,56,'Data source settings',C.am,'below']],[700,376]],
+ [bt(1),I6('d3_dss'),[[588,388,740,26,'localhost\\sqlexpress;TidewellDB',C.cy,'below'],[590,706,124,26,'Change Source',C.am,'above'],[848,706,126,26,'Edit Permissions',C.gr,'above'],[986,706,132,26,'Clear Permissions',C.rd,'below']],[960,516]],
+ [bt(2),I6('d4_edit_perms'),[[786,352,210,80,'Credentials: Windows',C.cy,'left'],[786,480,180,28,'Encrypt connections',C.rd,'left'],[786,520,230,52,'Privacy level: None',C.am,'left']],[960,516]],
+ [bt(3),I6('d4_edit_perms'),[[786,403,74,32,'Edit... to change',C.am,'left']],[960,516]],
+],ch6(5));
+
+SC.l6privacy=(p,t)=>{
+ let h=BG+head('Key idea','Privacy levels');
+ const L=[['lock','Private','Never sent to any other source','e.g. salaries',C.rd,bt(1)],['building','Organizational','Shared with organizational sources, never public ones','e.g. TidewellDB',C.am,bt(2)],['globe','Public','Anyone can see it','e.g. the national parks page',C.gr,bt(3)],['alert','None','No level set yet','Power BI may prompt you',C.dim,bt(4)]];
+ L.forEach(([n,l,d,e,c,s],i)=>{h+=`<div class="abs card" style="left:${120+i*425}px;top:260px;width:400px;height:360px;padding:30px;border-color:${c};${pop(s,.6)}">${icBox(n,c==C.dim?C.mut:c,72)}<div style="font:900 34px 'Inter Display';margin-top:20px;color:${c==C.dim?C.ink:c}">${l}</div><div style="font:600 22px/1.35 Inter;margin-top:12px">${d}</div><div style="font:600 20px Inter;color:${C.mut};margin-top:14px">${e}</div></div>`});
+ h+=`<div class="abs card" style="left:420px;top:680px;width:1080px;padding:26px 34px;display:flex;gap:20px;align-items:center;border-color:${C.rd}88;${inn(bt(4)+2.5,.6)}">${icBox('shield',C.rd,60)}<span style="font:700 25px/1.35 Inter">Levels clash when combining → Power Query <b style="color:${C.rd}">stops the combine</b> to protect the data</span></div>`;
+ return h+ch6(6);
+};
+
+SC.l6exam=(p,t)=>{
+ let h=BG+head('PL-300 · skills 1.1 and 1.2','How it appears on the exam');
+ const R=[['Data as fresh as the source','DirectQuery',C.pu,bt(1)],['The fastest reports','Import',C.gr,bt(1)+2],['Several teams, one set of numbers','Shared semantic model',C.am,bt(2)],['Password changed or server moved','Data source settings',C.cy,bt(3)]];
+ R.forEach(([q,a,c,s],i)=>{h+=`<div class="abs card" style="left:150px;top:${250+i*150}px;width:1620px;height:124px;padding:0 36px;display:flex;align-items:center;gap:30px;border-color:${c}88;${inn(s,.5)}">${icBox('search',c,60)}<span style="font:700 29px 'Inter Display';flex:1">${q}</span><svg width="60" height="30"><path d="M4 15H50M38 4l12 11-12 11" stroke="${c}" stroke-width="4" fill="none"/></svg><span class="chip" style="font-size:24px;border-color:${c};color:${c};${pop(s+1,.4)}">${a}</span></div>`});
+ return h+ch6(8);
+};
+
+SC.l6mistakes=(p,t)=>{
+ let h=BG+head('Watch out','4 common mistakes');
+ const M=[['Rebuilding a model that exists','Connect to the shared semantic model'],['Turning off encryption at work','Ask for a proper certificate'],['Every source set to None','Set real privacy levels'],['Recreating a report after a server move','Change Source in data source settings']];
+ M.forEach(([m,f],i)=>{const s=bt(i+1);const fx=ap(s+2.2,.5);h+=`<div class="abs card" style="left:150px;top:${260+i*165}px;width:1620px;height:140px;padding:0 34px;display:flex;align-items:center;gap:28px;${inn(s,.5)}">
+  <span style="font:900 44px 'Inter Display';color:${C.am};width:44px">${i+1}</span>
+  <div style="display:flex;align-items:center;gap:16px;width:660px">${icBox('x',C.rd,64)}<span style="font:700 27px/1.25 'Inter Display';color:${fx>.5?C.mut:C.ink};text-decoration:${fx>.5?'line-through':'none'};text-decoration-color:${C.rd}">${m}</span></div>
+  <svg width="60" height="30" style="opacity:${fx}"><path d="M4 15H50M38 4l12 11-12 11" stroke="${C.gr}" stroke-width="4" fill="none"/></svg>
+  <div style="display:flex;align-items:center;gap:16px;opacity:${fx};transform:translateX(${(1-fx)*20}px)">${icBox('check',C.gr,64)}<span style="font:800 25px/1.25 'Inter Display';color:${C.grl}">${f}</span></div></div>`});
+ return h+ch6(9);
+};
+
+SC.l6quiz=(p,t)=>{
+ let h=BG+head('Knowledge check','Four quick questions');
+ const Q=[['The SQL password changed and refresh fails. Where do you fix it?','DATA SOURCE SETTINGS'],['Salaries must never be sent to another source. Which level?','PRIVATE'],['Three teams must report from one trusted model?','SHARED SEMANTIC MODEL'],['Which mode copies the data into the model?','IMPORT']];
+ const rv=bt(6);
+ Q.forEach(([q,a],i)=>{const on=S.t>=rv+i*1.4;h+=`<div class="abs card" style="left:150px;top:${260+i*135}px;width:1620px;height:112px;padding:0 36px;display:flex;align-items:center;justify-content:space-between;border-color:${on?C.am:'rgba(120,170,240,.25)'};${inn(bt(i+1),.5)}"><div style="display:flex;gap:22px;align-items:center"><span style="font:900 40px 'Inter Display';color:${C.am}">${i+1}</span><span style="font:700 28px 'Inter Display'">${q}</span></div>${on?verdict(a,C.am,rv+i*1.4):`<span style="font:800 30px Inter;color:${C.dim}">?</span>`}</div>`});
+ h+=countdown(5,960,880);
+ return h+ch6(10);
+};
+
+SC.l6summary=(p,t)=>{
+ let h=BG+head('Recap','What you learned');
+ const R=[['db','SQL Server','Server · database · Import or DirectQuery · credentials',C.cy],['layers','Shared semantic model','A live connection to one trusted model',C.am],['lock','Data source settings','Change source · credentials · encryption · privacy level',C.gr]];
+ R.forEach(([n,l,d,col],i)=>{h+=`<div class="abs card" style="left:150px;top:${250+i*150}px;width:1100px;height:128px;padding:0 30px;display:flex;gap:26px;align-items:center;border-color:${col}88;${inn(bt(i+1),.5)}">${icBox(n,col,72)}<div><div style="font:800 30px 'Inter Display'">${l}</div><div style="font:600 22px Inter;color:${C.mut};margin-top:6px">${d}</div></div></div>`});
+ h+=`<div class="abs card" style="left:1300px;top:250px;width:470px;height:428px;padding:34px;border-color:${C.am};${pop(bt(4),.6)}"><div class="kick">Next · Lesson 7</div><div style="font:900 42px/1.1 'Inter Display';margin-top:16px">Import, DirectQuery or Direct Lake</div><div style="margin-top:22px">${['Storage modes','Trade-offs','Scenarios'].map((w,i)=>`<span class="chip" style="font-size:20px;${pop(bt(4)+.8+i*.3,.4)}">${w}</span>`).join('')}</div></div>`;
+ h+=`<div class="abs" style="left:150px;top:740px;display:flex;gap:24px">${[['thumb','Like',C.cy],['share','Share',C.gr],['play','Subscribe',C.rd]].map(([n,l,col],i)=>`<div class="card" style="padding:20px 36px;display:flex;gap:14px;align-items:center;border-color:${col}aa;${pop(bt(5)+.6+i*1.1,.5)}">${ic(n,34,col)}<span style="font:800 32px 'Inter Display'">${l}</span></div>`).join('')}</div>`;
+ return h+ch6(11);
+};
+
+const SVC6=(typeof SVC6IMG!=='undefined')?SVC6IMG:null;
+SC.l6shared=(p,t)=>{
+ if(S.t>=bt(1)&&S.t<bt(2)) return realZ('Real software','Power BI semantic models',[
+  [bt(1),'img/l05_c1_menu.png',[[172,288,212,28,'Power BI semantic models',C.am,'right']],[700,376]],
+ ],ch6(7));
+ if(SVC6&&S.t>=bt(3)&&S.t<bt(4)) return realZ('Real software','Power BI service',SVC6(),ch6(7));
+ let h=BG+head('Shared semantic model','One model, many reports');
+ // model in the service
+ const m=ap(.3,.6);
+ h+=`<div class="abs card" style="left:760px;top:300px;width:400px;height:220px;padding:28px;text-align:center;border-color:${C.am};box-shadow:0 0 50px rgba(255,181,71,.25);opacity:${m};transform:scale(${.94+.06*m})"><div style="display:flex;justify-content:center">${icBox('layers',C.am,72)}</div><div style="font:900 30px 'Inter Display';margin-top:14px">Tidewell Sales</div><div style="font:600 20px Inter;color:${C.mut}">semantic model · Power BI service</div></div>`;
+ const R=[['Finance report',260,C.cy],['Sales report',760,C.pu],['Regional report',1260,C.gr]];
+ const s2=bt(2);
+ let ln='';R.forEach(([n,x,c],i)=>{const k=ap(s2+.4+i*.4,.5);ln+=`<path d="M960 520 C 960 600, ${x+200} 600, ${x+200} 680" stroke="${c}" stroke-width="4" fill="none" stroke-dasharray="10 8" stroke-dashoffset="${-t*30}" opacity="${k}"/>`});
+ h+=`<svg class="abs" style="left:0;top:0" width="1920" height="1080">${ln}</svg>`;
+ R.forEach(([n,x,c],i)=>{h+=`<div class="abs card" style="left:${x}px;top:690px;width:400px;height:130px;padding:20px 26px;display:flex;gap:16px;align-items:center;border-color:${c};${pop(s2+.4+i*.4,.5)}">${icBox('chart',c,56)}<div><div style="font:800 26px 'Inter Display'">${n}</div><div style="font:700 18px Inter;color:${c}">LIVE CONNECTION · no data stored</div></div></div>`});
+ if(S.t>=bt(3)&&S.t<bt(4)&&!SVC6) h+=`<div class="abs" style="left:0;right:0;top:880px;text-align:center;${inn(bt(3),.5)}"><span class="chip" style="font-size:22px">${ic('globe',20,C.cyl)} In the service: open the semantic model → Create a report</span> <span class="chip" style="font-size:18px;color:${C.mut}">Illustration</span></div>`;
+ if(S.t>=bt(4)) h+=`<div class="abs" style="left:0;right:0;top:880px;text-align:center;${inn(bt(4),.5)}"><span class="chip grn" style="font-size:24px">${ic('check',22,C.grl)} Fix a measure once → every connected report gets it</span></div>`;
+ return h+ch6(7);
+};

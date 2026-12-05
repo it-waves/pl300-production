@@ -1,0 +1,39 @@
+Connect Power BI Desktop to a real SQL Server database, choose Import or DirectQuery, handle credentials and the "Encryption Support" warning, connect to a shared semantic model with a live connection, and manage sources in Data source settings, including privacy levels. Lesson 6 of the complete PL-300 Power BI Data Analyst course (Masterclass 2: Get or connect to data; exam skills 1.1 and 1.2).
+
+IN THIS LESSON
+• SQL Server connector: server, database, data connectivity mode (Import vs DirectQuery), advanced options (command timeout, SQL statement)
+• Credentials: Windows, Database and Microsoft account; "Use my current credentials"
+• The real "Encryption Support" warning: what it means, when OK is acceptable (local test server) and what to do at work (ask for a trusted certificate)
+• Navigator: preview and tick database tables, then Load
+• File → Options and settings → Data source settings: Change Source, Edit Permissions (credentials, encryption, privacy level), Clear Permissions
+• Privacy levels: Private, Organizational, Public and None, and why Power Query stops a combine when levels clash
+• Shared semantic models: Get data → Power BI semantic models creates a live connection; one model, many reports
+• 4 common mistakes, and how to avoid them
+
+BUILD IT YOURSELF
+1. Install SQL Server Express or Developer (free) and SQL Server Management Studio.
+2. Create a database TidewellDB with a Sales table (OrderID, OrderDate, Region, Category, Product, Customer, Units, UnitPrice, Revenue) and load any sales CSV into it, for example with BULK INSERT … WITH (FORMAT='CSV', FIRSTROW=2).
+3. Power BI Desktop → Home → SQL Server → Server: localhost\SQLEXPRESS, Database: TidewellDB → Import → OK.
+4. Windows → Use my current credentials → Connect. On a local test server, OK the Encryption Support message.
+5. Tick the tables in the Navigator → Load.
+6. File → Options and settings → Data source settings → Edit Permissions: see the credentials, the Encrypt connections box and the privacy level.
+Our database was filled with the same Faker-generated Tidewell data used since Lesson 3 (1,989 orders).
+
+KNOWLEDGE CHECK ANSWERS
+1. The SQL password changed and refresh fails. Where do you update it? → Data source settings (Edit Permissions → Credentials)
+2. Salaries must never be sent to another source. Which privacy level? → Private
+3. Three teams must report from one trusted model. What do you connect to? → A shared semantic model
+4. Which connectivity mode copies the data into the model? → Import
+
+COURSE
+PL-300 Explained: The Only Course You'll Need. Start with the course intro, then watch the lessons in order.
+Previous: Lesson 5 · Files, folders and the web
+Next: Lesson 7 · Import, DirectQuery or Direct Lake
+
+CHAPTERS
+{CHAPTERS}
+
+❤ If our lessons have helped you, consider buying us a coffee. Your support means more than you know and helps us keep education free. Thank you for being part of this journey!
+☕ https://ko-fi.com/devopssimplifiedhq
+
+#PL300 #PowerBI #SQLServer #DataAnalyst #MicrosoftCertified
