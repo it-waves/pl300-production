@@ -1,0 +1,158 @@
+
+// ===== LESSON 03 · YOUR FIRST REPORT IN 15 MINUTES =====
+const L3C=['Request','Goals','Install','Data','Load','Check','Visuals','Slicer','Save','Mistakes','Quiz','Recap'];
+const ch3=i=>chrome(i,LBL,L3C);
+// Real-software scene: steps = [[time, img, [[x,y,w,h,label,col,side],...]], ...]
+const realScene=(kick,title,steps,ci,chip)=>{
+ let h=BG;
+ h+=`<div class="abs" style="left:260px;top:100px;${inn(.1)}"><span class="kick">${kick}</span><span style="font:800 40px 'Inter Display';margin-left:22px">${title}</span>${chip?`<span class="chip grn" style="margin-left:20px;font-size:20px;vertical-align:6px">${chip}</span>`:''}</div>`;
+ let cur=steps[0],ni=1;steps.forEach((s,i)=>{if(S.t>=s[0]){cur=s;ni=i+1}});
+ const next=steps[ni]?steps[ni][0]:S.dur+99;
+ h+=shotBox(cur[1],cur[0],ap(.3,.7));
+ const HS=(cur[2]||[]).map(([x,y,w,hh,l,c,sd],j)=>[x,y,w,hh,ap(cur[0]+.4+j*.5,.4)*(1-ap(next-.25,.25)),l,c||C.am,sd||'below']);
+ h+=dimHoles(HS);HS.forEach(([x,y,w,hh,o,l,c,sd])=>{h+=spot(x,y,w,hh,o,l,c,260,170,1400,sd)});
+ return h+ch3(ci);
+};
+
+SC.l3cold=(p,t)=>{
+ let h=BG;
+ const o=ap(.2,.6);
+ h+=`<div class="abs card" style="left:200px;top:220px;width:760px;padding:34px;opacity:${o};transform:translateY(${(1-o)*20}px)"><div style="display:flex;gap:18px;align-items:center">${icBox('mail',C.cy,64)}<div><div style="font:800 26px 'Inter Display'">Sales Director · Tidewell</div><div style="font:600 20px Inter;color:${C.mut}">10:02 AM · attachment: tidewell_sales.csv</div></div></div>
+  <div style="font:600 25px/1.5 Inter;margin-top:24px;${inn(bt(1),.5)}">Here's a year of orders. Can I have a one-page summary before my <b style="color:${C.aml}">2:00 PM</b> meeting?</div></div>`;
+ const N=[['calc','Total revenue',C.am],['chart','Revenue by region',C.cy],['trend','Revenue over the year',C.pu],['filter','One category at a time',C.gr]];
+ N.forEach(([n,l,c],i)=>{h+=`<div class="abs card" style="left:1040px;top:${220+i*130}px;width:680px;height:106px;padding:0 28px;display:flex;gap:20px;align-items:center;border-color:${c}88;${inn(bt(2)+i*.9,.5)}">${icBox(n,c,60)}<span style="font:800 28px 'Inter Display'">${l}</span></div>`});
+ h+=`<div class="abs" style="left:0;right:0;top:820px;text-align:center;${inn(bt(3),.6)}"><span style="font:800 38px 'Inter Display'">Empty screen → finished report, in <span class="hl">real Power BI Desktop</span></span></div>`;
+ return h+ch3(0);
+};
+
+SC.l3title=(p,t)=>{
+ let h=BG+`<div class="abs" style="inset:0;background:radial-gradient(900px 500px at 50% 35%,rgba(255,181,71,.12),transparent 70%)"></div>`;
+ h+=`<div class="abs" style="left:0;right:0;top:150px;text-align:center"><div class="kick" style="${inn(.1)}">Lesson 03 · Foundations</div><div class="disp" style="font:900 96px/1 'Inter Display';margin-top:22px;letter-spacing:-.02em;${inn(.3,.8,30)}">Your first report in <span style="color:${C.aml}">15 minutes</span></div></div>`;
+ const O=[['laptop','Get Power BI Desktop and open it',C.cy],['table','Load a CSV and check the data',C.pu],['chart','Build 4 visuals, connect them, save',C.gr]];
+ O.forEach(([n,l,col],i)=>{h+=`<div class="abs card" style="left:${170+i*540}px;top:440px;width:500px;height:240px;padding:32px;border-color:${col}88;${pop(bt(i+1),.6)}">${icBox(n,col,80)}<div style="font:800 30px/1.25 'Inter Display';margin-top:22px">${l}</div></div>`});
+ return h+ch3(1);
+};
+
+SC.l3install=(p,t)=>{
+ let h=BG+head('Step 1','Get Power BI Desktop');
+ const showHome=S.t>=bt(5);
+ if(!showHome){
+  h+=`<div class="abs" style="left:0;right:0;top:250px;text-align:center;${inn(.5,.5)}"><span class="chip grn" style="font-size:24px">${ic('check',22,C.grl)} Free</span><span class="chip" style="font-size:24px">${ic('win',22,C.cyl)} Windows 10 or 11</span></div>`;
+  const W=[['Microsoft Store','Updates itself every month','Recommended',C.gr,bt(1)],['Download from Microsoft','You install each update yourself','',C.cy,bt(1)+.8]];
+  W.forEach(([n,a1,tag,col,s],i)=>{const rec=S.t>=bt(2)&&i==0;h+=`<div class="abs card" style="left:${300+i*680}px;top:340px;width:640px;height:250px;padding:34px;border-color:${rec?col:col+'66'};box-shadow:${rec?`0 0 50px ${col}44`:'none'};${inn(s,.6)}"><div style="display:flex;gap:18px;align-items:center">${icBox(i?'download':'box',col,70)}<div style="font:900 34px 'Inter Display'">${n}</div></div><div style="font:600 24px Inter;color:${C.mut};margin-top:22px;opacity:${ap(bt(2),.5)}">${a1}</div>${tag?`<div style="margin-top:18px;${pop(bt(2)+.5,.4)}"><span class="chip grn" style="font-size:20px">${ic('star',18,C.grl)} ${tag}</span></div>`:''}</div>`});
+  h+=`<div class="abs card" style="left:300px;top:630px;width:640px;padding:24px 30px;display:flex;gap:16px;align-items:center;border-color:${C.rd}88;${inn(bt(3),.5)}">${icBox('laptop',C.rd,56)}<span style="font:700 24px/1.3 Inter">Mac? No macOS version. Use a Windows VM or PC.</span></div>`;
+  h+=`<div class="abs card" style="left:980px;top:630px;width:640px;padding:24px 30px;display:flex;gap:16px;align-items:center;border-color:${C.pu}88;${inn(bt(4),.5)}">${icBox('lock',C.pu,56)}<span style="font:700 24px/1.3 Inter">No sign-in needed to build. Sign in to publish.</span></div>`;
+ } else {
+  const st=bt(5);
+  h=BG+`<div class="abs" style="left:260px;top:100px;${inn(st)}"><span class="kick">Real software</span><span style="font:800 40px 'Inter Display';margin-left:22px">Power BI Desktop · home</span></div>`;
+  const second=st+(be(5)-st)*.55;
+  h+=shotBox(S.t<second?'img/l03_home.png':'img/l03_blank.png',S.t<second?st:second,ap(st,.6));
+  const HS=S.t<second?[[288,150,82,82,ap(st+1,.4)*(1-ap(second-.25,.25)),'Blank report',C.am,'right']]:[];
+  h+=dimHoles(HS);HS.forEach(([x,y,w,hh,o,l,c,sd])=>{h+=spot(x,y,w,hh,o,l,c,260,170,1400,sd)});
+ }
+ return h+ch3(2);
+};
+
+SC.l3data=(p,t)=>{
+ let h=BG+head('The data','tidewell_sales.csv');
+ const cols=['OrderID','OrderDate','Region','Category','Product','Customer','Units','UnitPrice','Revenue'];
+ const rows=[['10001','2025-01-01','South','Accessories','Water Filter','Smith LLC','1','49','49'],['10002','2025-01-01','East','Tents','Trailhead 2P Tent','Smith LLC','5','189','945'],['10003','2025-01-01','North','Clothing','Thermal Fleece','…','3','79','237'],['…','…','…','…','…','…','…','…','…']];
+ const grp=i=>i<2?0:i<6?1:2;const gc=[C.cy,C.pu,C.am];const gs=[bt(2),bt(2)+1.5,bt(3)];
+ const W=[130,150,120,150,230,170,100,120,130];
+ let x=120;
+ h+=`<div class="abs" style="left:120px;top:250px;font:600 22px Inter;color:${C.mut};${inn(bt(1),.5)}">1,989 rows · 9 columns · one row = one order</div>`;
+ cols.forEach((c,i)=>{const g=grp(i),on=S.t>=gs[g];h+=`<div class="abs" style="left:${x}px;top:300px;width:${W[i]}px;"><div style="padding:14px 10px;border-radius:10px 10px 0 0;background:${on?gc[g]+'33':'rgba(120,170,240,.1)'};border:2px solid ${on?gc[g]:'rgba(120,170,240,.2)'};font:800 19px 'DejaVu Sans Mono';color:${on?C.ink:C.mut}">${c}</div>${rows.map((r,j)=>`<div style="padding:12px 10px;border-bottom:1px solid rgba(120,170,240,.12);font:500 18px 'DejaVu Sans Mono';color:${C.ink};white-space:nowrap;overflow:hidden;${inn(bt(1)+.3+j*.25,.4)}">${r[i]}</div>`).join('')}</div>`;x+=W[i]+6});
+ h+=`<div class="abs" style="left:1150px;top:610px;width:620px;${inn(bt(3)+2,.5)}"><span class="chip amb" style="font-size:22px">${ic('calc',20,C.aml)} Revenue = Units × UnitPrice</span></div>`;
+ h+=`<div class="abs card" style="left:120px;top:720px;width:1650px;padding:22px 30px;display:flex;gap:18px;align-items:center;${inn(bt(4),.5)}">${icBox('wand',C.gr,56)}<span style="font:700 25px Inter">Generated with Python + Faker (seed 300): realistic, but no real customers</span></div>`;
+ return h+ch3(3);
+};
+
+SC.l3mistakes=(p,t)=>{
+ let h=BG+head('Watch out','4 common mistakes');
+ const M=[['Building before checking the data','Confirm row count and columns first'],['Changing a visual by accident','Click empty canvas before the next field'],['One key number in a big chart','Use a card'],['A line chart for regions','Lines for time · columns for categories']];
+ M.forEach(([m,f],i)=>{const s=bt(i+1);const fx=ap(s+2.4,.5);h+=`<div class="abs card" style="left:150px;top:${260+i*165}px;width:1620px;height:140px;padding:0 34px;display:flex;align-items:center;gap:28px;${inn(s,.5)}">
+  <span style="font:900 44px 'Inter Display';color:${C.am};width:44px">${i+1}</span>
+  <div style="display:flex;align-items:center;gap:16px;width:660px">${icBox('x',C.rd,64)}<span style="font:700 28px/1.25 'Inter Display';color:${fx>.5?C.mut:C.ink};text-decoration:${fx>.5?'line-through':'none'};text-decoration-color:${C.rd}">${m}</span></div>
+  <svg width="60" height="30" style="opacity:${fx}"><path d="M4 15H50M38 4l12 11-12 11" stroke="${C.gr}" stroke-width="4" fill="none"/></svg>
+  <div style="display:flex;align-items:center;gap:16px;opacity:${fx};transform:translateX(${(1-fx)*20}px)">${icBox('check',C.gr,64)}<span style="font:800 26px/1.25 'Inter Display';color:${C.grl}">${f}</span></div></div>`});
+ return h+ch3(9);
+};
+
+SC.l3quiz=(p,t)=>{
+ let h=BG+head('Knowledge check','Four quick questions');
+ const Q=[['Clean a CSV before it reaches the report: which button?','TRANSFORM DATA'],['Best visual for a single total?','CARD'],['Revenue by month?','LINE CHART'],['Filter the whole page to one category?','SLICER']];
+ const rv=bt(6);
+ Q.forEach(([q,a],i)=>{const on=S.t>=rv+i*1.4;h+=`<div class="abs card" style="left:150px;top:${260+i*135}px;width:1620px;height:112px;padding:0 36px;display:flex;align-items:center;justify-content:space-between;border-color:${on?C.am:'rgba(120,170,240,.25)'};${inn(bt(i+1),.5)}"><div style="display:flex;gap:22px;align-items:center"><span style="font:900 40px 'Inter Display';color:${C.am}">${i+1}</span><span style="font:700 29px 'Inter Display'">${q}</span></div>${on?verdict(a,C.am,rv+i*1.4):`<span style="font:800 30px Inter;color:${C.dim}">?</span>`}</div>`});
+ h+=countdown(5,960,880);
+ return h+ch3(10);
+};
+
+SC.l3summary=(p,t)=>{
+ let h=BG+head('Recap','What you learned');
+ const R=[['laptop','Desktop: free on Windows','The Store version keeps itself updated',C.cy],['table','Get data → Text/CSV','Load, or Transform data to clean first · check the rows',C.pu],['chart','Pick the visual for the question','Card · column · line · slicer · visuals filter each other',C.gr]];
+ R.forEach(([n,l,d,col],i)=>{h+=`<div class="abs card" style="left:150px;top:${250+i*150}px;width:1100px;height:128px;padding:0 30px;display:flex;gap:26px;align-items:center;border-color:${col}88;${inn(bt(i+1),.5)}">${icBox(n,col,72)}<div><div style="font:800 30px 'Inter Display'">${l}</div><div style="font:600 22px Inter;color:${C.mut};margin-top:6px">${d}</div></div></div>`});
+ h+=`<div class="abs card" style="left:1300px;top:250px;width:470px;height:428px;padding:34px;border-color:${C.am};${pop(bt(4),.6)}"><div class="kick">Next · Lesson 4</div><div style="font:900 44px/1.1 'Inter Display';margin-top:16px">Requirements and KPIs</div><div style="margin-top:22px">${['Stakeholder request','3 measurable KPIs','Report sketch'].map((w,i)=>`<span class="chip" style="font-size:20px;${pop(bt(4)+.8+i*.3,.4)}">${w}</span>`).join('')}</div></div>`;
+ h+=`<div class="abs" style="left:150px;top:740px;display:flex;gap:24px">${[['thumb','Like',C.cy],['share','Share',C.gr],['play','Subscribe',C.rd]].map(([n,l,col],i)=>`<div class="card" style="padding:20px 36px;display:flex;gap:14px;align-items:center;border-color:${col}aa;${pop(bt(5)+.6+i*1.1,.5)}">${ic(n,34,col)}<span style="font:800 32px 'Inter Display'">${l}</span></div>`).join('')}</div>`;
+ return h+ch3(11);
+};
+
+SC.l3getdata=(p,t)=>realScene('Real software','Get data → Text/CSV',[
+ [0,'img/l03_blank.png',[[169,72,41,73,'Get data',C.am,'below']]],
+ [bt(1),'img/l03_menu.png',[[170,444,212,33,'Text/CSV',C.am,'right']]],
+ [bt(2),'img/l03_popup.png',[[1240,896,100,32,'No thanks (for now)',C.am,'above'],[1143,896,90,32,'New experience: preview',C.pu,'left']]],
+ [bt(3),'img/l03_open.png',[[197,456,540,26,'C:\\Tidewell\\tidewell_sales.csv',C.cy,'below'],[756,490,52,22,'Open',C.am,'right']]],
+ [bt(4),'img/l03_preview.png',[[782,268,214,22,'Delimiter: Comma',C.cy,'right'],[551,300,704,22,'First row = headers',C.pu,'above']]],
+ [bt(5),'img/l03_preview.png',[[1095,795,62,22,'Load: as it is',C.gr,'below'],[1177,795,110,22,'Transform data: Power Query',C.am,'right']]],
+],4,'tidewell_sales.csv');
+
+SC.l3check=(p,t)=>realScene('Real software','Check the data',[
+ [0,'img/l03_fields.png',[[1745,236,172,240,'1 table · 9 fields',C.cy,'left']]],
+ [bt(1),'img/l03_fields.png',[[1745,334,172,26,'Σ OrderID',C.rd,'left'],[1745,405,172,74,'Σ = summed by default',C.am,'left']]],
+ [bt(3),'img/l03_fields.png',[[0,200,40,40,'Table view',C.cy,'right']]],
+ [bt(4),'img/l03_table.png',[[0,1010,250,22,'1,989 rows ✓',C.gr,'above']]],
+],5);
+
+const IMG3=n=>`img/l03_${n}.png`;
+const ROW3=y=>[1772,y-12,142,24];
+SC.l3card=(p,t)=>realScene('Visual 1','A card for total revenue',[
+ [0,'img/l03_fields.png',[]],
+ [bt(1),'img/l03_fields.png',[[...ROW3(418),'Tick Revenue',C.am,'left']]],
+ [bt(1)+(be(1)-bt(1))*.55,IMG3('h1_revenue_column'),[[48,195,192,193,'Default: a column chart',C.cy,'right']]],
+ [bt(2),IMG3('h1_revenue_column'),[[1567,382,24,24,'Card',C.am,'left']]],
+ [bt(2)+(be(2)-bt(2))*.7,IMG3('h2_card'),[[48,195,192,193,'Now a card',C.gr,'right']]],
+ [bt(3),IMG3('h3_card_placed'),[[322,270,150,60,'Sum of Revenue',C.am,'below']]],
+],6);
+
+SC.l3column=(p,t)=>realScene('Visual 2','A column chart by region',[
+ [0,IMG3('h3_card_placed'),[]],
+ [bt(1),IMG3('h3_card_placed'),[[296,880,32,40,'Click empty canvas',C.cy,'right']]],
+ [bt(2),IMG3('i1_table'),[[...ROW3(394),'Region',C.am,'left'],[...ROW3(418),'Revenue',C.am,'left']]],
+ [bt(2)+(be(2)-bt(2))*.45,IMG3('i1_table'),[[144,480,206,210,'Text field first → a table',C.cy,'right']]],
+ [bt(2)+(be(2)-bt(2))*.75,IMG3('i1_column'),[[1651,270,24,24,'Clustered column chart',C.am,'left']]],
+ [bt(3),IMG3('i2_column_placed'),[[390,490,52,418,'East: highest',C.gr,'right'],[736,690,52,218,'Central: lowest',C.rd,'left']]],
+],6);
+
+SC.l3line=(p,t)=>realScene('Visual 3','A line chart over time',[
+ [0,IMG3('i2_column_placed'),[]],
+ [bt(1),IMG3('i2_column_placed'),[[...ROW3(322),'OrderDate',C.am,'left'],[...ROW3(418),'Revenue',C.am,'left']]],
+ [bt(2),IMG3('j1_date_revenue'),[[1567,298,24,24,'Line chart',C.am,'left']]],
+ [bt(2)+(be(2)-bt(2))*.6,IMG3('j3_line_placed'),[[838,401,519,535,'Lines show trends over time',C.pu,'left']]],
+ [bt(3),IMG3('j3_line_placed'),[[1092,672,36,36,'One point: the year 2025',C.cy,'left']]],
+ [bt(3)+(be(3)-bt(3))*.5,IMG3('j4_drilltab'),[[1212,379,24,22,'Go to the next level',C.am,'below']]],
+ [bt(3)+(be(3)-bt(3))*.8,IMG3('j5_months'),[[1000,430,90,90,'Summer peak',C.gr,'left']]],
+],6);
+
+SC.l3slicer=(p,t)=>realScene('Visual 4','A slicer, and interactions',[
+ [0,IMG3('j5_months'),[]],
+ [bt(1),IMG3('j5_months'),[[...ROW3(274),'Category',C.am,'left'],[1623,382,24,24,'Slicer',C.am,'left']]],
+ [bt(1)+(be(1)-bt(1))*.7,IMG3('k2_slicer_placed'),[[62,218,244,718,'Slicer',C.gr,'right']]],
+ [bt(2),IMG3('k4_tents'),[[62,320,130,30,'Tents',C.am,'right'],[322,270,150,60,'646K: tents only',C.gr,'below']]],
+ [bt(3),IMG3('k4_tents'),[[319,401,1038,535,'Every visual filtered',C.cy,'above']]],
+ [bt(4),IMG3('k5_crossfilter'),[[390,490,52,418,'Click East',C.am,'right'],[322,270,150,60,'323K: East only',C.gr,'below']]],
+],7);
+
+SC.l3save=(p,t)=>realScene('Last step','Save the PBIX file',[
+ [0,IMG3('l1_save_dialog'),[]],
+ [bt(1),IMG3('l2_save_typed'),[[740,386,440,32,'Tidewell sales',C.am,'below'],[1034,690,64,32,'Save',C.gr,'right']]],
+ [bt(2),IMG3('l3_saved'),[[96,4,280,24,'Saved: Tidewell sales.pbix',C.gr,'below']]],
+],8);
