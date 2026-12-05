@@ -1,0 +1,115 @@
+# PL-300 Explained · Lesson 2 · The Power BI ecosystem
+# Facts: Microsoft Learn "Power BI service per-user and capacity-based licenses" and "Features for free users" (checked Dec 5, 2026).
+LESSON = "LESSON 02"
+
+SEGMENTS = [
+ dict(id="cold", scene="l2cold", beats=[
+  "Last lesson, you learned what an analyst does. Now imagine you've built Tidewell's first sales report, on your own laptop.",
+  "The CEO loves it, and asks three questions.",
+  "Can the whole leadership team see it?",
+  "Can they open it on their phones?",
+  "And will it be up to date every morning, without you doing anything?",
+  "A file on your laptop can't do any of that. That's why Power BI isn't one app. It's an ecosystem of tools that work together.",
+ ]),
+ dict(id="title", scene="l2title", beats=[
+  "Lesson two. The Power BI ecosystem.",
+  "By the end of this lesson, you'll be able to name each part of Power BI and say what it's for.",
+  "Explain what a semantic model is, and how reports, dashboards, and apps differ.",
+  "And choose the right licence for who needs to build, share, and view.",
+ ]),
+ dict(id="map", scene="l2map", beats=[
+  "Here's the big picture, from left to right.",
+  "It starts with your data sources. Excel files, databases, and cloud services.",
+  "In Power BI Desktop, you connect to that data, clean it, model it, and design reports.",
+  "Then you publish to the Power BI service, in the cloud. That's where you share, refresh, and secure your work.",
+  "People view it in a web browser, or in the Power BI mobile app on their phones.",
+  "And underneath it all sits Microsoft Fabric, the analytics platform that Power BI is part of.",
+  "Build in Desktop. Share in the service. View anywhere. Let's look at each part.",
+ ]),
+ dict(id="desktop", scene="l2desktop", beats=[
+  "Power BI Desktop is a free Windows application, and it's where analysts do most of their building.",
+  "Here it is, with Microsoft's built-in sample data loaded. Down the left side are the views you'll use all the time.",
+  "Report view is the canvas, where you design pages of visuals.",
+  "Table view shows the actual rows in each table, so you can check your data.",
+  "Model view shows your tables and the relationships between them. This is where a semantic model takes shape.",
+  "DAX query view lets you write and test DAX queries against the model, and TMDL view shows the model's definition as code. We'll use both later in the course.",
+  "Behind these views, Desktop also includes Power Query, for getting and cleaning data. It gets a whole masterclass of its own.",
+ ]),
+ dict(id="semantic", scene="l2semantic", beats=[
+  "Now, the most important idea in this lesson: the semantic model.",
+  "A semantic model is your data, prepared for analysis. The tables, the relationships between them, and the business calculations, like total sales or profit margin.",
+  "You may still hear it called a dataset. That's its old name. Microsoft renamed it to semantic model.",
+  "Here's why it matters. One well-built semantic model can feed many reports. Sales, finance, and operations can all build on the same trusted numbers.",
+  "Remember the three different revenue numbers from the course intro? One shared semantic model is how you make sure that never happens again.",
+ ]),
+ dict(id="service", scene="l2service", beats=[
+  "When you publish from Desktop, your report and its semantic model go to the Power BI service, at app dot power B I dot com.",
+  "In the service, work is organized in workspaces. Think of a workspace as a shared folder for a team, with roles that control who can edit and who can only view.",
+  "The service is also where you schedule data refresh, so the report is up to date every morning without anyone touching it.",
+  "And it's where you secure the data, so each person only sees what they're allowed to see.",
+ ]),
+ dict(id="rda", scene="l2rda", beats=[
+  "In the service, you'll meet three ways to deliver content. Reports, dashboards, and apps. They're easy to mix up, so let's compare them.",
+  "A report is one or more interactive pages, built on a single semantic model. You can filter it, slice it, and drill into it. You build reports in Desktop, or in the service.",
+  "A dashboard is a single page of tiles, made only in the service. You pin tiles to it from one or more reports, to monitor the most important numbers at a glance.",
+  "And an app is a package. It bundles the reports and dashboards from a workspace, so you can hand them to a large audience in one tidy place.",
+  "So: reports to explore, dashboards to monitor, and apps to distribute.",
+ ]),
+ dict(id="mobile", scene="l2mobile", beats=[
+  "For people on the move, there's the Power BI mobile app, for iOS and Android.",
+  "It shows the same reports and dashboards from the service. In Desktop, you can even design a separate mobile layout for each report page, so it fits a phone screen. That's a skill on the exam, and we'll practice it later.",
+ ]),
+ dict(id="fabric", scene="l2fabric", beats=[
+  "And finally, Microsoft Fabric. Fabric is Microsoft's all in one analytics platform. Power BI is one of its experiences, alongside data engineering, data warehousing, and data science.",
+  "All of Fabric shares one data lake, called OneLake. That lets Power BI use a storage mode called Direct Lake, which reads data straight from OneLake. You'll learn when to choose it in masterclass two.",
+  "Fabric runs on capacity, which is computing power an organization pays for, measured in sizes like F two or F sixty four. Capacity matters for licensing, as you're about to see.",
+ ]),
+ dict(id="licences", scene="l2licences", beats=[
+  "So who needs which licence? Power BI Desktop itself is free. The licences are about the Power BI service.",
+  "A free licence lets you use the service for content you create for yourself. You can't share it, or collaborate with others.",
+  "A Pro licence lets you publish, share, and collaborate. By default, the people you share with also need Pro.",
+  "Premium Per User, or PPU, adds most premium features to Pro. But content in a PPU workspace can only be shared with other PPU users.",
+  "And here's the key exam rule. If a workspace is on a Fabric capacity of F sixty four or larger, or a Power BI Premium capacity, then people with a free licence can view the content shared with them. The people who create and share it still need Pro or PPU.",
+  "Prices change over time, so always check Microsoft's current pricing. On the exam, what matters is which licence allows what.",
+ ]),
+ dict(id="mistakes", scene="l2mistakes", beats=[
+  "Four common mistakes to avoid.",
+  "Emailing PBIX files around, instead of publishing. Files go out of date, and you lose control of who sees what.",
+  "Calling a dashboard a report. On the exam, the difference matters: dashboards are single-page, service-only, and built from pinned tiles.",
+  "Forgetting about viewers' licences. Sharing fails if the viewer has a free licence and the content isn't on the right capacity.",
+  "And building a separate model for every report. Reuse one trusted semantic model wherever you can.",
+ ]),
+ dict(id="quiz", scene="l2quiz", beats=[
+  "Knowledge check. Four scenarios.",
+  "One. Where do you build a semantic model and write DAX measures?",
+  "Two. Leaders want one page that combines key tiles from three different reports. What do you create?",
+  "Three. Two hundred people with free licences need to view reports. What makes that possible?",
+  "Four. You need to hand a whole set of reports to the sales team, in one place. What do you publish?",
+  "@PAUSE5",
+  "One, Power BI Desktop. Two, a dashboard. Three, a workspace on a Fabric capacity of F sixty four or larger, or a Premium capacity. And four, an app.",
+ ]),
+ dict(id="summary", scene="l2summary", beats=[
+  "Let's recap.",
+  "Build in Desktop. Share, refresh, and secure in the service. View anywhere, including the mobile app. And Fabric is the platform underneath.",
+  "A semantic model is your data prepared for analysis, and one model can feed many reports.",
+  "Reports explore, dashboards monitor, apps distribute. And licences decide who can build, share, and view.",
+  "In lesson three, you'll install Power BI Desktop and build your first report, in about fifteen minutes.",
+  "If this helped you, please like the video, share it with someone learning Power BI, and subscribe for the next lesson.",
+ ]),
+]
+
+CHAPTERS = [
+ ('cold', "Why one app isn't enough"),
+ ('title', 'Lesson goals'),
+ ('map', 'The Power BI ecosystem map'),
+ ('desktop', 'Power BI Desktop and its views'),
+ ('semantic', 'What a semantic model is'),
+ ('service', 'The Power BI service'),
+ ('rda', 'Reports vs dashboards vs apps'),
+ ('mobile', 'Power BI mobile'),
+ ('fabric', 'Microsoft Fabric and OneLake'),
+ ('licences', 'Free, Pro, PPU and capacity licences'),
+ ('mistakes', '4 common mistakes'),
+ ('quiz', 'Knowledge check'),
+ ('summary', 'Recap and next lesson'),
+]

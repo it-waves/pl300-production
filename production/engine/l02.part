@@ -1,0 +1,175 @@
+
+// ===== LESSON 02 · THE POWER BI ECOSYSTEM =====
+const L2C=['Problem','Goals','Map','Desktop','Model','Service','Deliver','Fabric','Licences','Check','Recap'];
+const ch2=i=>chrome(i,LBL,L2C);
+const node=(x,y,w,h,icon,title,sub,col,o,glow=false)=>`<div class="abs card" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;padding:24px;text-align:center;border-color:${col}${o>0?'':'44'};opacity:${.15+.85*o};transform:translateY(${(1-o)*20}px);box-shadow:${glow?`0 0 50px ${col}44`:'none'}"><div style="display:flex;justify-content:center">${icBox(icon,col,78)}</div><div style="font:800 28px 'Inter Display';margin-top:16px">${title}</div><div style="font:600 20px/1.3 Inter;color:${C.mut};margin-top:6px">${sub}</div></div>`;
+
+SC.l2cold=(p,t)=>{
+ let h=BG;
+ // laptop with report
+ const o=ap(.2,.7);
+ h+=`<div class="abs" style="left:150px;top:230px;width:760px;opacity:${o}"><div style="height:440px;border-radius:20px 20px 6px 6px;border:3px solid #3a5070;background:#0b1830;padding:26px;position:relative"><div class="kick" style="color:${C.cyl}">Tidewell · Sales report</div>
+  <svg width="700" height="330" style="margin-top:14px">${[120,170,140,210,190,240].map((v,i)=>{const k=ease((S.t-.6-i*.1)/1);return `<rect x="${20+i*110}" y="${300-v*k}" width="70" height="${v*k}" rx="8" fill="${i>3?C.am:C.cy}"/>`}).join('')}</svg>
+  <div class="abs" style="right:24px;top:22px;font:700 18px Inter;color:${C.mut}">${ic('laptop',20,C.mut)} my-laptop / sales.pbix</div></div><div style="height:22px;margin:0 -40px;border-radius:0 0 18px 18px;background:#1a2c48"></div></div>`;
+ const Q=[['users','Can the whole leadership team see it?'],['laptop','Can they open it on their phones?'],['refresh','Up to date every morning, automatically?']];
+ Q.forEach(([n,q],i)=>{const s=bt(i+2);const no=S.t>=bt(5);h+=`<div class="abs card" style="left:1000px;top:${250+i*150}px;width:780px;padding:24px 28px;display:flex;gap:20px;align-items:center;border-color:${no?'rgba(248,113,113,.7)':'rgba(192,132,252,.6)'};${inn(s,.5)}">${icBox(n,C.pu,62)}<span style="font:700 28px 'Inter Display'">${q}</span>${no?`<span style="margin-left:auto;${pop(bt(5)+i*.3,.4)}">${icBox('x',C.rd,48)}</span>`:''}</div>`});
+ h+=`<div class="abs" style="left:150px;top:850px;width:1630px;text-align:center;${inn(bt(5)+1.5,.6)}"><span style="font:800 38px 'Inter Display'">Power BI isn't one app. It's an <span class="hl">ecosystem</span>.</span></div>`;
+ return h+ch2(0);
+};
+
+SC.l2title=(p,t)=>{
+ let h=BG+`<div class="abs" style="inset:0;background:radial-gradient(900px 500px at 50% 35%,rgba(76,201,240,.14),transparent 70%)"></div>`;
+ h+=`<div class="abs" style="left:0;right:0;top:150px;text-align:center"><div class="kick" style="${inn(.1)}">Lesson 02 · Foundations</div><div class="disp" style="font:900 104px/1 'Inter Display';margin-top:22px;letter-spacing:-.02em;${inn(.3,.8,30)}">The Power BI <span style="color:${C.aml}">ecosystem</span></div></div>`;
+ const O=[['hub','Name each part of Power BI and what it does',C.cy],['layers','Semantic models, reports, dashboards and apps',C.pu],['tag','Choose the right licence to build, share and view',C.gr]];
+ O.forEach(([n,l,col],i)=>{h+=`<div class="abs card" style="left:${170+i*540}px;top:440px;width:500px;height:240px;padding:32px;border-color:${col}88;${pop(bt(i+1),.6)}">${icBox(n,col,80)}<div style="font:800 30px/1.25 'Inter Display';margin-top:22px">${l}</div></div>`});
+ return h+ch2(1);
+};
+
+SC.l2map=(p,t)=>{
+ let h=BG+head('Big picture','How the parts fit together');
+ const a=i=>ap(bt(i),.6);
+ // sources
+ h+=`<div class="abs card" style="left:80px;top:300px;width:300px;height:420px;padding:24px;opacity:${.15+.85*a(1)}"><div class="kick" style="color:${C.cyl}">Data sources</div>${[['table','Excel & CSV'],['db','Databases'],['globe','Cloud services']].map(([n,l],i)=>`<div style="display:flex;gap:14px;align-items:center;margin-top:24px;${inn(bt(1)+.3+i*.4,.5)}">${icBox(n,C.cy,58)}<span style="font:700 24px Inter">${l}</span></div>`).join('')}</div>`;
+ h+=node(470,330,330,360,'laptop','Power BI Desktop','Connect · clean · model · design',C.am,a(2),S.t>=bt(2)&&S.t<bt(3));
+ h+=node(890,330,330,360,'globe','Power BI service','Share · refresh · secure',C.pu,a(3),S.t>=bt(3)&&S.t<bt(4));
+ h+=node(1310,300,300,200,'app','Web browser','app.powerbi.com',C.gr,a(4));
+ h+=node(1310,520,300,200,'laptop','Mobile app','iOS · Android',C.gr,a(4));
+ // arrows with labels
+ const arr=(x1,x2,y,lab,s,col)=>{const k=ap(s,.6);return `<svg class="abs" style="left:${x1}px;top:${y-20}px;opacity:${k}" width="${x2-x1}" height="40"><path d="M4 20H${x2-x1-8}M${x2-x1-22} 8l14 12-14 12" stroke="${col}" stroke-width="4" fill="none" stroke-dasharray="10 8" stroke-dashoffset="${-t*30}"/></svg><div class="abs" style="left:${x1}px;top:${y-58}px;width:${x2-x1}px;text-align:center;font:800 18px Inter;color:${col};opacity:${k}">${lab}</div>`};
+ h+=arr(385,465,510,'',bt(2),C.cyl)+arr(805,885,510,'Publish',bt(3),C.am)+arr(1225,1305,420,'View',bt(4),C.gr)+arr(1225,1305,620,'',bt(4),C.gr);
+ // fabric base
+ const f=ap(bt(5),.7);
+ h+=`<div class="abs" style="left:80px;top:760px;width:1530px;height:90px;border-radius:18px;background:linear-gradient(90deg,rgba(52,211,153,.16),rgba(76,201,240,.16));border:2px solid rgba(52,211,153,.6);display:flex;align-items:center;justify-content:center;gap:16px;opacity:${f};transform:translateY(${(1-f)*20}px)">${ic('layers',34,C.gr)}<span style="font:800 30px 'Inter Display'">Microsoft Fabric</span><span style="font:600 22px Inter;color:${C.mut}">the analytics platform underneath · OneLake</span></div>`;
+ h+=`<div class="abs" style="left:1660px;top:300px;width:200px;display:flex;flex-direction:column;gap:14px;opacity:${ap(bt(6),.6)}">${[['Build','Desktop',C.am],['Share','Service',C.pu],['View','Anywhere',C.gr]].map(([a1,b1,c],i)=>`<div class="card" style="padding:16px;text-align:center;border-color:${c};${pop(bt(6)+i*.6,.4)}"><div style="font:900 28px 'Inter Display';color:${c}">${a1}</div><div style="font:600 18px Inter;color:${C.mut}">${b1}</div></div>`).join('')}</div>`;
+ return h+ch2(2);
+};
+
+// Desktop views with real captures
+const RAIL=[[0,160,40,40,'Report view'],[0,200,40,40,'Table view'],[0,240,40,40,'Model view'],[0,280,40,40,'DAX query view'],[0,320,40,40,'TMDL view']];
+SC.l2desktop=(p,t)=>{
+ let h=BG;
+ h+=`<div class="abs" style="left:260px;top:100px;${inn(.1)}"><span class="kick">Real software</span><span style="font:800 40px 'Inter Display';margin-left:22px">Power BI Desktop</span><span class="chip grn" style="margin-left:20px;font-size:20px;vertical-align:6px">Free · Windows</span></div>`;
+ const seq=[[0,'img/l02_loaded.png'],[bt(3),'img/l02_table.png'],[bt(4),'img/l02_model.png'],[bt(5),'img/l02_dax.png'],[bt(5)+(be(5)-bt(5))*.55,'img/l02_tmdl.png'],[bt(6),'img/l02_loaded.png']];
+ let cur=seq[0];seq.forEach(s=>{if(S.t>=s[0])cur=s});
+ h+=shotBox(cur[1],cur[0],ap(.3,.7));
+ const HS=[];
+ if(S.t>=bt(1)&&S.t<bt(3)) HS.push([0,158,44,204,ap(bt(1)+1.2,.5)*(1-ap(bt(2)+.3,.3)),'The views',C.am,'left']);
+ if(S.t>=bt(2)&&S.t<bt(3)) HS.push([...RAIL[0].slice(0,4),ap(bt(2),.4),'Report view',C.am,'left']);
+ if(S.t>=bt(3)&&S.t<bt(4)) HS.push([...RAIL[1].slice(0,4),ap(bt(3)+.3,.4),'Table view',C.cy,'left']);
+ if(S.t>=bt(4)&&S.t<bt(5)) HS.push([...RAIL[2].slice(0,4),ap(bt(4)+.3,.4),'Model view',C.pu,'left']);
+ if(S.t>=bt(5)&&S.t<seq[4][0]) HS.push([...RAIL[3].slice(0,4),ap(bt(5)+.3,.4),'DAX query view',C.gr,'left']);
+ if(S.t>=seq[4][0]&&S.t<bt(6)) HS.push([...RAIL[4].slice(0,4),ap(seq[4][0]+.2,.4),'TMDL view',C.gr,'left']);
+ if(S.t>=bt(6)) HS.push([528,70,62,78,ap(bt(6)+.6,.5),'Transform data opens Power Query',C.am,'below']);
+ h+=dimHoles(HS);HS.forEach(([x,y,w,hh,o,l,c,sd])=>{h+=spot(x,y,w,hh,o,l,c,260,170,1400,sd)});
+ return h+ch2(3);
+};
+
+SC.l2semantic=(p,t)=>{
+ let h=BG+head('Key idea','The semantic model');
+ // model in the middle
+ const T=[['Sales',700,430,C.am],['Products',470,330,C.cy],['Customers',470,530,C.cy],['Date',930,330,C.cy],['Region',930,530,C.cy]];
+ let svg='';const k=ap(bt(1),.8);
+ T.slice(1).forEach(([n,x,y],i)=>{svg+=`<path d="M${x+90} ${y+30}L${T[0][1]+90} ${T[0][2]+30}" stroke="${C.cy}" stroke-width="3" stroke-opacity="${.7*k}" stroke-dasharray="8 6" stroke-dashoffset="${-t*20}"/>`});
+ h+=`<svg class="abs" style="left:0;top:0" width="1920" height="1080">${svg}</svg>`;
+ T.forEach(([n,x,y,col],i)=>{h+=`<div class="abs card" style="left:${x}px;top:${y}px;width:180px;height:60px;display:flex;align-items:center;justify-content:center;gap:10px;font:800 22px 'Inter Display';border-color:${col};${pop(bt(1)+.3+i*.25,.45)}">${ic('table',22,col)}${n}</div>`});
+ h+=`<div class="abs" style="left:610px;top:620px;width:360px;display:flex;flex-wrap:wrap;justify-content:center;gap:0;opacity:${ap(bt(1)+2.5,.5)}">${['Total Sales','Profit Margin','Orders'].map(m=>`<span class="chip amb" style="font-size:18px">${ic('calc',16,C.aml)} ${m}</span>`).join('')}</div>`;
+ h+=`<div class="abs" style="left:400px;top:250px;width:780px;height:470px;border:2px dashed rgba(255,181,71,.5);border-radius:28px;opacity:${k}"></div><div class="abs" style="left:420px;top:262px;font:800 22px Inter;color:${C.aml};opacity:${k}">SEMANTIC MODEL</div>`;
+ // renamed note
+ h+=`<div class="abs" style="left:400px;top:760px;width:780px;text-align:center;${inn(bt(2),.5)}"><span class="chip" style="font-size:22px"><s style="color:${C.mut}">Dataset</s> → Semantic model <span style="color:${C.mut}">(new name)</span></span></div>`;
+ // many reports
+ const R=[['Sales report',C.am],['Finance report',C.pu],['Operations report',C.gr]];
+ R.forEach(([n,col],i)=>{const s=bt(3)+.4+i*.5;const y=300+i*150;h+=`<svg class="abs" style="left:1180px;top:${y+20};opacity:${ap(s,.5)}" width="200" height="40"></svg><div class="abs card" style="left:1390px;top:${y}px;width:400px;height:110px;padding:0 26px;display:flex;gap:18px;align-items:center;border-color:${col};${inn(s,.5)}">${icBox('chart',col,58)}<span style="font:800 26px 'Inter Display'">${n}</span></div>`});
+ let ln='';R.forEach((r,i)=>{const s=bt(3)+.4+i*.5;ln+=`<path d="M1180 485 C 1290 485, 1290 ${355+i*150}, 1385 ${355+i*150}" stroke="${r[1]}" stroke-width="3" fill="none" opacity="${ap(s,.5)}" stroke-dasharray="8 6" stroke-dashoffset="${-t*25}"/>`});
+ h+=`<svg class="abs" style="left:0;top:0" width="1920" height="1080">${ln}</svg>`;
+ h+=`<div class="abs" style="left:0;right:0;top:880px;text-align:center;${inn(bt(4),.6)}"><span class="chip grn" style="font-size:26px;padding:12px 26px">${ic('check',24,C.grl)} One trusted model → one revenue number for everyone</span></div>`;
+ return h+ch2(4);
+};
+
+SC.l2service=(p,t)=>{
+ let h=BG+head('In the cloud','The Power BI service');
+ // browser frame
+ const o=ap(.2,.6);
+ h+=`<div class="abs card" style="left:180px;top:250px;width:1560px;height:500px;padding:0;overflow:hidden;opacity:${o}"><div style="height:52px;background:rgba(150,190,240,.08);display:flex;align-items:center;gap:10px;padding:0 20px"><span style="width:12px;height:12px;border-radius:50%;background:#f87171"></span><span style="width:12px;height:12px;border-radius:50%;background:#ffb547"></span><span style="width:12px;height:12px;border-radius:50%;background:#34d399"></span><span style="margin-left:20px;padding:6px 18px;border-radius:999px;background:rgba(5,11,22,.6);font:600 20px 'DejaVu Sans Mono';color:${C.cyl}">app.powerbi.com</span></div>
+  <div style="display:flex;gap:30px;padding:36px">
+   <div class="card" style="width:460px;padding:28px;${inn(bt(1),.5)}"><div class="kick" style="color:${C.pu}">Workspace · Sales team</div>${[['chart','Sales report'],['db','Sales semantic model'],['board','Leadership dashboard']].map(([n,l],i)=>`<div style="display:flex;gap:14px;align-items:center;margin-top:22px">${icBox(n,C.pu,50)}<span style="font:700 23px Inter">${l}</span></div>`).join('')}
+    <div style="margin-top:26px;display:flex;gap:8px;flex-wrap:wrap">${[['Admin',C.rd],['Member',C.am],['Contributor',C.cy],['Viewer',C.gr]].map(([r,c],i)=>`<span class="chip" style="font-size:16px;border-color:${c};color:${c};${pop(bt(1)+2+i*.3,.4)}">${r}</span>`).join('')}</div></div>
+   <div class="card" style="flex:1;padding:28px;${inn(bt(2),.5)}"><div class="kick" style="color:${C.cyl}">Scheduled refresh</div><div style="display:flex;gap:20px;align-items:center;margin-top:20px">${icBox('refresh',C.cy,64)}<div><div style="font:800 28px 'Inter Display'">Every day · 6:00</div><div style="font:600 20px Inter;color:${C.mut}">Data is fresh before anyone arrives</div></div></div>
+    <div class="kick" style="color:${C.grl};margin-top:40px;${inn(bt(3),.5)}">Security</div><div style="display:flex;gap:20px;align-items:center;margin-top:20px;${inn(bt(3),.5)}">${icBox('lock',C.gr,64)}<div><div style="font:800 28px 'Inter Display'">Each person sees only their data</div><div style="font:600 20px Inter;color:${C.mut}">Workspace roles · row-level security</div></div></div></div>
+  </div></div>`;
+ return h+ch2(5);
+};
+
+SC.l2rda=(p,t)=>{
+ let h=BG+head('Deliver','Reports vs dashboards vs apps');
+ const D=[['chart','Report','Explore',['One or more interactive pages','Built on one semantic model','Filter, slice, drill','Desktop or service'],C.cy],['board','Dashboard','Monitor',['A single page of tiles','Service only','Tiles pinned from one or more reports','Key numbers at a glance'],C.am],['box','App','Distribute',['A package of reports + dashboards','From one workspace','For a large audience','One tidy place to go'],C.gr]];
+ D.forEach(([n,l,v,pts,col],i)=>{const s=bt(i+1);h+=`<div class="abs card" style="left:${120+i*570}px;top:270px;width:540px;height:560px;padding:34px;border-color:${S.t>=s?col:'rgba(120,170,240,.2)'};opacity:${.2+.8*ap(s,.6)}">
+  <div style="display:flex;gap:18px;align-items:center">${icBox(n,col,84)}<div><div style="font:900 40px 'Inter Display'">${l}</div><div style="font:800 22px Inter;color:${col};letter-spacing:.1em;text-transform:uppercase">to ${v.toLowerCase()}</div></div></div>
+  <div style="margin-top:28px">${pts.map((x,j)=>`<div style="display:flex;gap:12px;align-items:flex-start;margin-top:16px;${inn(s+.6+j*.5,.4)}">${ic('check',24,col)}<span style="font:600 24px/1.3 Inter">${x}</span></div>`).join('')}</div></div>`});
+ h+=`<div class="abs" style="left:0;right:0;top:870px;text-align:center;${inn(bt(4),.6)}"><span style="font:800 34px 'Inter Display'">Reports <span style="color:${C.cyl}">explore</span> · dashboards <span style="color:${C.aml}">monitor</span> · apps <span style="color:${C.grl}">distribute</span></span></div>`;
+ return h+ch2(6);
+};
+
+SC.l2mobile=(p,t)=>{
+ let h=BG+head('On the move','Power BI mobile');
+ const ph=(x,s,w=300,hh=580,land=false)=>`<div class="abs" style="left:${x}px;top:280px;width:${w}px;height:${hh}px;border-radius:40px;border:4px solid #3a5070;background:#0b1830;padding:30px 20px;${pop(s,.6)}"><div style="width:80px;height:8px;border-radius:4px;background:#3a5070;margin:0 auto 22px"></div>
+  <div class="card" style="padding:16px;margin-bottom:14px"><div style="font:600 15px Inter;color:${C.mut}">Revenue</div><div style="font:900 34px 'Inter Display'">$48.2M</div></div>
+  <div class="card" style="padding:16px;margin-bottom:14px"><svg width="220" height="120">${[50,80,64,96,88,110].map((v,i)=>`<rect x="${6+i*36}" y="${115-v*ease((S.t-s-.3-i*.08)/.8)}" width="24" height="${v*ease((S.t-s-.3-i*.08)/.8)}" rx="4" fill="${i>3?C.am:C.cy}"/>`).join('')}</svg></div>
+  <div class="card" style="padding:16px"><div style="font:600 15px Inter;color:${C.mut}">Orders today</div><div style="font:900 30px 'Inter Display'">1,284</div></div></div>`;
+ h+=ph(360,.3)+`<div class="abs" style="left:300px;top:880px;width:420px;text-align:center;font:700 22px Inter;color:${C.mut};opacity:${ap(.6,.5)}">iOS · Android</div>`;
+ h+=`<div class="abs card" style="left:820px;top:300px;width:900px;padding:34px;${inn(bt(1),.6)}"><div class="kick" style="color:${C.grl}">Designed in Desktop</div><div style="font:800 34px 'Inter Display';margin-top:10px">A separate mobile layout for each page</div><div style="display:flex;gap:30px;align-items:center;margin-top:30px"><div style="width:360px;height:200px;border-radius:12px;border:2px solid ${C.cy};display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:10px">${Array.from({length:6},(_,i)=>`<div style="border-radius:6px;background:rgba(76,201,240,.18)"></div>`).join('')}</div><svg width="60" height="30"><path d="M4 15H50M38 4l12 11-12 11" stroke="${C.am}" stroke-width="4" fill="none"/></svg><div style="width:110px;height:200px;border-radius:14px;border:2px solid ${C.gr};display:flex;flex-direction:column;gap:8px;padding:10px">${Array.from({length:3},()=>`<div style="flex:1;border-radius:6px;background:rgba(52,211,153,.2)"></div>`).join('')}</div></div>
+  <div style="margin-top:26px"><span class="chip amb" style="font-size:20px">${ic('target',18,C.aml)} Exam skill: design reports for mobile devices</span></div></div>`;
+ return h+ch2(6);
+};
+
+SC.l2fabric=(p,t)=>{
+ let h=BG+head('The platform','Microsoft Fabric');
+ const E=[['Data Factory',C.cy],['Data Engineering',C.cyl],['Data Warehouse',C.pu],['Data Science',C.pu],['Real-Time Intelligence',C.am],['Power BI',C.am]];
+ E.forEach(([n,col],i)=>{const pb=n=='Power BI';h+=`<div class="abs card" style="left:${150+i*275}px;top:290px;width:250px;height:150px;padding:20px;text-align:center;border-color:${pb?col:col+'66'};box-shadow:${pb?`0 0 40px ${col}55`:'none'};${pop(.4+i*.3,.5)}"><div style="display:flex;justify-content:center">${icBox(pb?'chart':'layers',col,56)}</div><div style="font:800 21px/1.2 'Inter Display';margin-top:12px">${n}</div></div>`});
+ const o=ap(bt(1),.7);
+ h+=`<div class="abs" style="left:150px;top:470px;width:1620px;height:110px;border-radius:20px;background:linear-gradient(90deg,rgba(52,211,153,.2),rgba(76,201,240,.2));border:2px solid ${C.gr};display:flex;align-items:center;justify-content:center;gap:18px;opacity:${o}">${ic('db',40,C.gr)}<span style="font:900 36px 'Inter Display'">OneLake</span><span style="font:600 24px Inter;color:${C.mut}">one data lake for the whole organization</span></div>`;
+ h+=`<div class="abs" style="left:150px;top:600px;width:800px;${inn(bt(1)+3,.6)}"><div class="card" style="padding:22px 28px;border-color:${C.am}"><div style="font:800 26px 'Inter Display'">${ic('bolt',24,C.am)} Direct Lake</div><div style="font:600 21px Inter;color:${C.mut};margin-top:6px">Power BI reads Delta tables straight from OneLake · Masterclass 2</div></div></div>`;
+ const k=ap(bt(2),.6);
+ h+=`<div class="abs card" style="left:990px;top:600px;width:780px;padding:22px 28px;border-color:${C.pu};opacity:${k};transform:translateY(${(1-k)*20}px)"><div style="font:800 26px 'Inter Display'">${ic('server',24,C.pu)} Capacity</div><div style="display:flex;gap:12px;margin-top:14px;align-items:flex-end">${[['F2',30],['F4',40],['F8',52],['…',52],['F64',110],['…',110]].map(([n,v],i)=>`<div style="text-align:center"><div style="width:70px;height:${v}px;border-radius:8px;background:${n=='F64'?C.am:'rgba(192,132,252,.35)'};${pop(bt(2)+.5+i*.2,.4)}"></div><div style="font:800 18px Inter;margin-top:6px;color:${n=='F64'?C.aml:C.mut}">${n}</div></div>`).join('')}<div style="font:600 20px/1.35 Inter;color:${C.mut};margin-left:14px">Computing power an organization pays for. Sizes matter for licensing.</div></div></div>`;
+ return h+ch2(7);
+};
+
+SC.l2licences=(p,t)=>{
+ let h=BG+head('Licences','Who can build, share and view?');
+ h+=`<div class="abs" style="left:0;right:0;top:230px;text-align:center;${inn(.4,.5)}"><span class="chip grn" style="font-size:22px">${ic('laptop',20,C.grl)} Power BI Desktop is free · licences are about the service</span></div>`;
+ const L=[['Free','Content for yourself only','No sharing or collaboration',C.dim,bt(1)],['Pro','Publish, share, collaborate','Viewers also need Pro (by default)',C.cy,bt(2)],['Premium Per User (PPU)','Pro + most premium features','Share only with other PPU users',C.pu,bt(3)]];
+ L.forEach(([n,a1,b1,col,s],i)=>{h+=`<div class="abs card" style="left:${120+i*450}px;top:310px;width:420px;height:300px;padding:30px;border-color:${col};${inn(s,.6)}"><div style="font:900 32px/1.15 'Inter Display';color:${col==C.dim?C.ink:col}">${n}</div><div style="display:flex;gap:10px;margin-top:24px">${ic('check',24,C.gr)}<span style="font:700 23px/1.3 Inter">${a1}</span></div><div style="display:flex;gap:10px;margin-top:16px">${ic('x',24,C.rd)}<span style="font:600 22px/1.3 Inter;color:${C.mut}">${b1}</span></div></div>`});
+ const k=ap(bt(4),.6);
+ h+=`<div class="abs card" style="left:1470px;top:310px;width:330px;height:300px;padding:28px;border-color:${C.am};box-shadow:0 0 50px rgba(255,181,71,.25);opacity:${k};transform:scale(${.9+.1*k})"><div class="kick">Exam rule</div><div style="font:900 30px/1.15 'Inter Display';margin-top:10px">Capacity F64+ or Premium</div><div style="font:700 21px/1.35 Inter;margin-top:16px">${ic('users',20,C.grl)} Free users can <b style="color:${C.grl}">view</b> shared content</div><div style="font:600 19px/1.35 Inter;color:${C.mut};margin-top:10px">Creators still need Pro or PPU</div></div>`;
+ h+=`<div class="abs" style="left:120px;top:660px;width:1680px;${inn(bt(4)+3,.6)}"><div class="card" style="padding:24px 34px;display:flex;align-items:center;gap:20px">${ic('target',30,C.aml)}<span style="font:700 26px Inter">Free viewers + Pro creators + workspace on <b style="color:${C.aml}">F64+ / Premium</b> capacity = everyone can see the report</span></div></div>`;
+ h+=`<div class="abs" style="left:0;right:0;top:830px;text-align:center;${inn(bt(5),.6)}"><span class="chip" style="font-size:22px">${ic('tag',20,C.cyl)} Prices change: check Microsoft's current pricing · the exam tests what each licence allows</span></div>`;
+ return h+ch2(8);
+};
+
+SC.l2mistakes=(p,t)=>{
+ let h=BG+head('Watch out','4 common mistakes');
+ const M=[['Emailing PBIX files around','Publish to the service'],['Calling a dashboard a report','Dashboard = one page of pinned tiles, service only'],['Forgetting viewers\' licences','Pro for viewers, or F64+ / Premium capacity'],['A new model for every report','Reuse one trusted semantic model']];
+ M.forEach(([m,f],i)=>{const s=bt(i+1);const fx=ap(s+2.6,.5);h+=`<div class="abs card" style="left:150px;top:${260+i*165}px;width:1620px;height:140px;padding:0 34px;display:flex;align-items:center;gap:28px;${inn(s,.5)}">
+  <span style="font:900 44px 'Inter Display';color:${C.am};width:44px">${i+1}</span>
+  <div style="display:flex;align-items:center;gap:16px;width:640px">${icBox('x',C.rd,64)}<span style="font:700 28px/1.25 'Inter Display';color:${fx>.5?C.mut:C.ink};text-decoration:${fx>.5?'line-through':'none'};text-decoration-color:${C.rd}">${m}</span></div>
+  <svg width="60" height="30" style="opacity:${fx}"><path d="M4 15H50M38 4l12 11-12 11" stroke="${C.gr}" stroke-width="4" fill="none"/></svg>
+  <div style="display:flex;align-items:center;gap:16px;opacity:${fx};transform:translateX(${(1-fx)*20}px)">${icBox('check',C.gr,64)}<span style="font:800 26px/1.25 'Inter Display';color:${C.grl}">${f}</span></div></div>`});
+ return h+ch2(9);
+};
+
+SC.l2quiz=(p,t)=>{
+ let h=BG+head('Knowledge check','Four scenarios');
+ const Q=[['Where do you build a semantic model and write DAX?','POWER BI DESKTOP',C.am],['One page combining key tiles from three reports?','DASHBOARD',C.am],['200 free-licence users must view reports. What enables it?','F64+ / PREMIUM CAPACITY',C.am],['Hand a whole set of reports to the sales team?','APP',C.gr]];
+ const rv=bt(6);
+ Q.forEach(([q,a,col],i)=>{const on=S.t>=rv+i*1.4;h+=`<div class="abs card" style="left:150px;top:${260+i*135}px;width:1620px;height:112px;padding:0 36px;display:flex;align-items:center;justify-content:space-between;border-color:${on?col:'rgba(120,170,240,.25)'};${inn(bt(i+1),.5)}"><div style="display:flex;gap:22px;align-items:center"><span style="font:900 40px 'Inter Display';color:${C.am}">${i+1}</span><span style="font:700 29px 'Inter Display'">${q}</span></div>${on?verdict(a,col,rv+i*1.4):`<span style="font:800 30px Inter;color:${C.dim}">?</span>`}</div>`});
+ h+=countdown(5,960,880);
+ return h+ch2(9);
+};
+
+SC.l2summary=(p,t)=>{
+ let h=BG+head('Recap','What you learned');
+ const R=[['hub','Build · share · view','Desktop builds, the service shares, view anywhere; Fabric underneath',C.cy],['layers','Semantic model','Data prepared for analysis: one model, many reports',C.pu],['tag','Deliver + licence','Reports explore, dashboards monitor, apps distribute; licences decide access',C.gr]];
+ R.forEach(([n,l,d,col],i)=>{h+=`<div class="abs card" style="left:150px;top:${250+i*150}px;width:1100px;height:128px;padding:0 30px;display:flex;gap:26px;align-items:center;border-color:${col}88;${inn(bt(i+1),.5)}">${icBox(n,col,72)}<div><div style="font:800 30px 'Inter Display'">${l}</div><div style="font:600 22px Inter;color:${C.mut};margin-top:6px">${d}</div></div></div>`});
+ h+=`<div class="abs card" style="left:1300px;top:250px;width:470px;height:428px;padding:34px;border-color:${C.am};${pop(bt(4),.6)}"><div class="kick">Next · Lesson 3</div><div style="font:900 44px/1.1 'Inter Display';margin-top:16px">Your first report in 15 minutes</div><div style="margin-top:22px">${['Install Desktop','Load a CSV','Build visuals'].map((w,i)=>`<span class="chip" style="font-size:20px;${pop(bt(4)+.8+i*.3,.4)}">${w}</span>`).join('')}</div></div>`;
+ h+=`<div class="abs" style="left:150px;top:740px;display:flex;gap:24px">${[['thumb','Like',C.cy],['share','Share',C.gr],['play','Subscribe',C.rd]].map(([n,l,col],i)=>`<div class="card" style="padding:20px 36px;display:flex;gap:14px;align-items:center;border-color:${col}aa;${pop(bt(5)+.6+i*1.1,.5)}">${ic(n,34,col)}<span style="font:800 32px 'Inter Display'">${l}</span></div>`).join('')}</div>`;
+ return h+ch2(10);
+};

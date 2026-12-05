@@ -150,8 +150,5 @@
 - Added MB/s, Gbps, ApplicationIntent=ReadOnly, vCore(s), kestrel.local, brightwell.local, kv-lumora-prod for the Practice Exam Explained videos.
 - Added IDPS, OPENROWSET, OLTP, HCX, RDMA, MPI, SSISDB, DWUs, Standard_E16ads_v5, denyWriteAndDelete, denyDelete, daysAfterLastAccessTimeGreaterThan, enableAutoTierToHotFromCool, BlobCreated; single-letter hot-area rows now spoken as 'the letter X'.
 - Exam 3: 'were last read'/'they're read again'/'was last read' -> red; verb 'records'/'record' (exemption records, records latency, logs record flows) forced to ɹəkˈɔɹd; 'setting lives in' -> livs.
-
-## PL-300 (Dec 5, 2026)
-- Added: PL-300 ("P L three hundred"), Power BI ("Power B I"), DAX ("dacks"), Copilot, KPI/KPIs, RLS/OLS, PBIX, SSMS, OneLake, DirectQuery, DirectLake, Associate (noun).
-- Checked on G2P: semantic, Query, paginated, Fabric, Excel, analytics, descriptive, diagnostic, predictive, prescriptive, drillthrough, decomposition, influencers, project (verb).
-- Rule kept for this course: "read" always "reed"; verb "live/lives" spoken "leave/leaves" (owner's standard).
+- L02: "app dot powerbi dot com" was read "power-bye" → script now says "app dot power B I dot com" (caption shows app.powerbi.com). Added PPU ("P P U"), iOS ("I O S").
+- 2026-12-05 PL-300 L02: "TMDL" and "CEO" were missing from pron_dict before TTS; added as "T M D L" / "C E O", regenerated the cold and desktop segments.
