@@ -130,8 +130,7 @@ ClickByName 'Tents' 4; Start-Sleep 6
 Away; Shot 'k4_tents'
 ClickByName 'Tents' 4; Start-Sleep 4
 # cross-filter: click a column
-$e = RectOf 'East'; $pa = RectOf 'Plot area'
-if ($e -and $pa) { $cx=$e[0]+[int]($e[2]/2); $cy=$pa[1]+$pa[3]-25; Write-Host "East column at $cx,$cy"; [U]::Click($cx,$cy); Start-Sleep 6; Away; Shot 'k5_crossfilter'; [U]::Click($cx,$cy); Start-Sleep 4 }
+[U]::Click(414, 700); Start-Sleep 6; Away; Shot 'k5_crossfilter'; [U]::Click(414, 700); Start-Sleep 4
 Blank; Away; Shot 'k6_final'
 
 # --- save
