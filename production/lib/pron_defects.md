@@ -152,3 +152,4 @@
 - Exam 3: 'were last read'/'they're read again'/'was last read' -> red; verb 'records'/'record' (exemption records, records latency, logs record flows) forced to ɹəkˈɔɹd; 'setting lives in' -> livs.
 - L02: "app dot powerbi dot com" was read "power-bye" → script now says "app dot power B I dot com" (caption shows app.powerbi.com). Added PPU ("P P U"), iOS ("I O S").
 - 2026-12-05 PL-300 L02: "TMDL" and "CEO" were missing from pron_dict before TTS; added as "T M D L" / "C E O", regenerated the cold and desktop segments.
+- 2026-12-05 PL-300 L03 (recap) and L04 (title, three, sketch): "KPIs" was hand-written as "K P Is", which bypasses pron_dict ("KPIs" -> "K P eyes") and risks "is". Fixed by writing "KPIs" and letting the dictionary handle it; both videos re-rendered and re-uploaded. Rule: never hand-spell plural acronyms; use the dictionary entry.

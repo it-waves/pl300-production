@@ -1,0 +1,40 @@
+Connect Power BI Desktop to an Excel workbook, a whole folder of CSV files and a web page, step by step in the real software. Combine 12 monthly files into one table, pull a table from a public web page, check what you loaded, then add a new file and refresh. Lesson 5 of the complete PL-300 Power BI Data Analyst course, and the start of Masterclass 2: Get or connect to data (exam skill: identify and connect to data sources).
+
+IN THIS LESSON
+• Excel workbook: the Navigator, previewing sheets and named tables, ticking what to load
+• The "new Get Data experience" pop-up (preview): No thanks keeps the familiar dialogs
+• Get data → More…: the full connector list, grouped by type, with search
+• Folder connector: the file list (Content, Name, Extension, dates, Folder Path)
+• Combine & Load: the sample file, delimiter, and why every file needs the same columns
+• Web connector: URL, Anonymous access for public pages, HTML tables vs suggested tables
+• Check in Table view: Source.Name shows which file each row came from; row counts
+• Add a new month's file to the folder and Refresh: the new rows arrive with no new query
+• When to use the SharePoint folder connector instead
+• 4 common mistakes, and how to avoid them
+
+BUILD IT YOURSELF
+1. Excel: make a workbook with two sheets. Products (Product, Category, UnitPrice, UnitCost) and Targets (Month, RevenueTarget, AOVTarget: one row per month, 110000 and 700). Home → Excel workbook → pick the file → tick both sheets → Load.
+2. Folder: save several CSV files with identical columns (for example one per month: OrderID, OrderDate, Region, Category, Product, Customer, Units, UnitPrice, Revenue) into one folder. Get data → More… → Folder → Connect → folder path → OK → Combine → Combine & Load → OK.
+3. Web: Get data → Web → https://en.wikipedia.org/wiki/List_of_national_parks_of_the_United_States → OK → Anonymous → Connect → tick the parks table → Load.
+4. Table view: check each table's row count at the bottom of the screen.
+5. Drop another CSV with the same columns into the folder, then Home → Refresh, and watch the row count grow.
+Our files were generated with Python (the sales data with the Faker library, seed 300); the Wikipedia table is live web content, so its rows can change over time.
+
+KNOWLEDGE CHECK ANSWERS
+1. 36 CSVs with the same columns and a new file every month: which connector? → Folder (then Combine)
+2. Where do you preview and tick Excel sheets? → The Navigator
+3. When combining files, what does Power BI use to learn the format? → A sample file
+4. A public web page with a table: which access option? → Anonymous
+
+COURSE
+PL-300 Explained: The Only Course You'll Need. Start with the course intro, then watch the lessons in order.
+Previous: Lesson 4 · Requirements and KPIs
+Next: Lesson 6 · Databases, shared models and source settings
+
+CHAPTERS
+{CHAPTERS}
+
+❤ If our lessons have helped you, consider buying us a coffee. Your support means more than you know and helps us keep education free. Thank you for being part of this journey!
+☕ https://ko-fi.com/devopssimplifiedhq
+
+#PL300 #PowerBI #PowerQuery #DataAnalyst #MicrosoftCertified

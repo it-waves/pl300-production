@@ -1,0 +1,119 @@
+
+// ===== LESSON 05 · FILES, FOLDERS AND THE WEB =====
+const L5C=['Sources','Goals','Excel','Folder','Combine','Web','Check','Refresh','Exam','Mistakes','Quiz','Recap'];
+const ch5=i=>chrome(i,LBL,L5C);
+const I5=n=>`img/l05_${n}.png`;
+const real5=(kick,title,steps,ci,chip)=>{const r=realScene(kick,title,steps,ci,chip);return r.replace(ch3(ci),'')+ch5(ci)};
+const mid=(i,f)=>bt(i)+(be(i)-bt(i))*f;
+
+SC.l5cold=(p,t)=>{
+ let h=BG+head('Tidewell','Data lives in many places');
+ const S3=[['table','Excel workbook','Products · monthly targets',C.gr,bt(1)],['folder','A folder of CSV files','One new sales file every month',C.cy,bt(2)],['globe','A web page','Public list of US national parks',C.pu,bt(3)]];
+ S3.forEach(([n,l,d,c,s],i)=>{h+=`<div class="abs card" style="left:${150+i*560}px;top:290px;width:520px;height:330px;padding:34px;border-color:${c};${pop(s,.6)}">${icBox(n,c,90)}<div style="font:900 34px 'Inter Display';margin-top:26px">${l}</div><div style="font:600 23px Inter;color:${C.mut};margin-top:10px">${d}</div></div>`});
+ // converge arrows
+ const k=ap(bt(4),.8);
+ h+=`<svg class="abs" style="left:0;top:0" width="1920" height="1080">${[410,970,1530].map(x=>`<path d="M${x} 630 C ${x} 720, 960 700, 960 770" stroke="${C.am}" stroke-width="4" fill="none" stroke-dasharray="10 8" stroke-dashoffset="${-t*30}" opacity="${k}"/>`).join('')}</svg>`;
+ h+=`<div class="abs card" style="left:760px;top:780px;width:400px;padding:22px;text-align:center;border-color:${C.am};${pop(bt(4)+.6,.5)}"><span style="font:900 30px 'Inter Display'">Power BI Desktop</span></div>`;
+ return h+ch5(0);
+};
+
+SC.l5title=(p,t)=>{
+ let h=BG+`<div class="abs" style="inset:0;background:radial-gradient(900px 500px at 50% 35%,rgba(76,201,240,.13),transparent 70%)"></div>`;
+ h+=`<div class="abs" style="left:0;right:0;top:140px;text-align:center"><div class="kick" style="${inn(.1)}">Lesson 05 · Masterclass 2: Get or connect to data</div><div class="disp" style="font:900 96px/1 'Inter Display';margin-top:22px;letter-spacing:-.02em;${inn(.3,.8,30)}">Files, folders and <span style="color:${C.aml}">the web</span></div></div>`;
+ const O=[['table','Connect to Excel and pick sheets',C.gr],['folder','Combine a folder of CSVs into one table',C.cy],['globe','Pull a table from a web page',C.pu]];
+ O.forEach(([n,l,col],i)=>{h+=`<div class="abs card" style="left:${170+i*540}px;top:440px;width:500px;height:240px;padding:32px;border-color:${col}88;${pop(bt(i+1),.6)}">${icBox(n,col,80)}<div style="font:800 30px/1.25 'Inter Display';margin-top:22px">${l}</div></div>`});
+ return h+ch5(1);
+};
+
+SC.l5excel=(p,t)=>real5('Real software','Excel workbook',[
+ [0,I5('a_blank'),[[217,72,42,73,'Excel workbook',C.am,'below']]],
+ [bt(1),I5('b1_after_excel_click'),[[1240,896,100,32,'No thanks',C.am,'above']]],
+ [mid(1,.6),I5('b2_open_dialog'),[[196,458,540,26,'tidewell_reference.xlsx',C.cy,'below']]],
+ [bt(2),I5('b3_navigator'),[[556,296,292,72,'2 sheets: Products, Targets',C.cy,'left']]],
+ [bt(3),I5('b3b_products'),[[556,318,292,26,'Click = preview · tick = include',C.am,'left'],[868,262,408,306,'Preview',C.pu,'right']]],
+ [mid(3,.65),I5('b4_ticked'),[[556,318,292,50,'Both ticked',C.gr,'left']]],
+ [bt(4),I5('b5_loaded'),[[1752,240,160,50,'Products · Targets',C.gr,'left']]],
+],2,'tidewell_reference.xlsx');
+
+SC.l5folder=(p,t)=>real5('Real software','Folder connector',[
+ [0,I5('b5_loaded'),[]],
+ [bt(1),I5('c1_menu'),[[170,620,212,28,'More...',C.am,'right']]],
+ [mid(1,.55),I5('c3_getdata_dialog'),[[648,290,175,180,'Connectors by type',C.cy,'right']]],
+ [bt(2),I5('c4_search_folder'),[[648,256,172,26,'Search: folder',C.cy,'left'],[840,284,120,26,'Folder',C.am,'right'],[1114,796,76,24,'Connect',C.gr,'above']]],
+ [mid(2,.7),I5('c5_folder_path'),[[638,486,456,26,'C:\\Tidewell\\Monthly',C.cy,'below']]],
+ [bt(3),I5('c6_folder_list'),[[548,245,60,272,'Content = file data',C.am,'left'],[614,245,92,272,'12 files',C.cy,'right']]],
+ [bt(4),I5('c7_combine_menu'),[[1000,794,78,24,'Combine',C.am,'left'],[1000,840,200,22,'Combine & Load',C.gr,'below']]],
+],3,'C:\\Tidewell\\Monthly');
+
+SC.l5combine=(p,t)=>real5('Real software','Combine files',[
+ [0,I5('c8_combine_dialog'),[[550,298,222,24,'Sample file: first file',C.am,'below'],[784,354,216,24,'Comma delimited',C.cy,'right']]],
+ [bt(1),I5('c8_combine_dialog'),[[551,389,812,378,'Same columns in every file',C.pu,'above']]],
+ [bt(2),I5('c8_combine_dialog'),[[1222,792,66,24,'OK',C.gr,'left']]],
+ [mid(2,.4),I5('c9_loaded'),[[1752,240,160,24,'Monthly: 12 files, 1 table',C.gr,'left']]],
+],4);
+
+SC.l5web=(p,t)=>real5('Real software','Web connector',[
+ [0,I5('c9_loaded'),[[169,72,41,73,'Get data',C.am,'below']]],
+ [mid(0,.5),I5('c1_menu'),[[170,478,212,28,'Web',C.am,'right']]],
+ [bt(1),I5('d2_url'),[[640,466,60,22,'Basic',C.cy,'left'],[636,514,406,26,'Page address (URL)',C.am,'below']]],
+ [bt(2),I5('d3_after_ok'),[[608,410,178,30,'Anonymous',C.gr,'left'],[1146,602,58,24,'Connect',C.am,'below']]],
+ [bt(3),I5('d4b_nav'),[[580,295,280,190,'HTML tables + suggested tables',C.cy,'left']]],
+ [mid(3,.55),I5('d5_parks_ticked'),[[600,320,250,22,'Tick the table',C.am,'left'],[882,262,480,494,'Preview',C.pu,'right']]],
+],5,'en.wikipedia.org');
+
+SC.l5exam=(p,t)=>{
+ let h=BG+head('PL-300 · skill 1.1','Identify and connect to data sources');
+ const R=[['Many files, same columns, new ones keep arriving','Folder connector → Combine',C.cy,bt(1)],['Files stored in SharePoint or OneDrive for work','SharePoint folder connector',C.pu,bt(2)],['A public web page with a table','Web connector · Anonymous',C.gr,bt(3)]];
+ R.forEach(([q,a,c,s],i)=>{h+=`<div class="abs card" style="left:150px;top:${270+i*175}px;width:1620px;height:145px;padding:0 36px;display:flex;align-items:center;gap:30px;border-color:${c}88;${inn(s,.5)}">${icBox('search',c,64)}<span style="font:700 29px 'Inter Display';flex:1">${q}</span><svg width="60" height="30"><path d="M4 15H50M38 4l12 11-12 11" stroke="${c}" stroke-width="4" fill="none"/></svg><span class="chip" style="font-size:24px;border-color:${c};color:${c};${pop(s+1.2,.4)}">${a}</span></div>`});
+ return h+ch5(8);
+};
+
+SC.l5mistakes=(p,t)=>{
+ let h=BG+head('Watch out','4 common mistakes');
+ const M=[['Importing 12 files one by one','Use the Folder connector'],['Different layouts in one folder','Same columns in every file'],['Other files left in the folder','Keep it clean, or filter by extension'],['Trusting a web page forever','Layout changes can break refresh']];
+ M.forEach(([m,f],i)=>{const s=bt(i+1);const fx=ap(s+2.2,.5);h+=`<div class="abs card" style="left:150px;top:${260+i*165}px;width:1620px;height:140px;padding:0 34px;display:flex;align-items:center;gap:28px;${inn(s,.5)}">
+  <span style="font:900 44px 'Inter Display';color:${C.am};width:44px">${i+1}</span>
+  <div style="display:flex;align-items:center;gap:16px;width:640px">${icBox('x',C.rd,64)}<span style="font:700 28px/1.25 'Inter Display';color:${fx>.5?C.mut:C.ink};text-decoration:${fx>.5?'line-through':'none'};text-decoration-color:${C.rd}">${m}</span></div>
+  <svg width="60" height="30" style="opacity:${fx}"><path d="M4 15H50M38 4l12 11-12 11" stroke="${C.gr}" stroke-width="4" fill="none"/></svg>
+  <div style="display:flex;align-items:center;gap:16px;opacity:${fx};transform:translateX(${(1-fx)*20}px)">${icBox('check',C.gr,64)}<span style="font:800 26px/1.25 'Inter Display';color:${C.grl}">${f}</span></div></div>`});
+ return h+ch5(9);
+};
+
+SC.l5quiz=(p,t)=>{
+ let h=BG+head('Knowledge check','Four quick questions');
+ const Q=[['36 CSVs, same columns, 1 new file a month: which connector?','FOLDER'],['Where do you preview and tick Excel sheets?','NAVIGATOR'],['Combining files: what teaches Power BI the format?','A SAMPLE FILE'],['Public web page with a table: which access option?','ANONYMOUS']];
+ const rv=bt(6);
+ Q.forEach(([q,a],i)=>{const on=S.t>=rv+i*1.4;h+=`<div class="abs card" style="left:150px;top:${260+i*135}px;width:1620px;height:112px;padding:0 36px;display:flex;align-items:center;justify-content:space-between;border-color:${on?C.am:'rgba(120,170,240,.25)'};${inn(bt(i+1),.5)}"><div style="display:flex;gap:22px;align-items:center"><span style="font:900 40px 'Inter Display';color:${C.am}">${i+1}</span><span style="font:700 29px 'Inter Display'">${q}</span></div>${on?verdict(a,C.am,rv+i*1.4):`<span style="font:800 30px Inter;color:${C.dim}">?</span>`}</div>`});
+ h+=countdown(5,960,880);
+ return h+ch5(10);
+};
+
+SC.l5summary=(p,t)=>{
+ let h=BG+head('Recap','What you learned');
+ const R=[['table','Excel workbook → Navigator','Preview, tick sheets and tables, Load',C.gr],['folder','Folder → Combine','Same columns · Refresh picks up new files',C.cy],['globe','Web → Anonymous','Finds HTML tables and suggested tables',C.pu]];
+ R.forEach(([n,l,d,col],i)=>{h+=`<div class="abs card" style="left:150px;top:${250+i*150}px;width:1100px;height:128px;padding:0 30px;display:flex;gap:26px;align-items:center;border-color:${col}88;${inn(bt(i+1),.5)}">${icBox(n,col,72)}<div><div style="font:800 30px 'Inter Display'">${l}</div><div style="font:600 22px Inter;color:${C.mut};margin-top:6px">${d}</div></div></div>`});
+ h+=`<div class="abs card" style="left:1300px;top:250px;width:470px;height:428px;padding:34px;border-color:${C.am};${pop(bt(4),.6)}"><div class="kick">Next · Lesson 6</div><div style="font:900 40px/1.12 'Inter Display';margin-top:16px">Databases, shared models and source settings</div><div style="margin-top:22px">${['SQL Server','Semantic model','Privacy levels'].map((w,i)=>`<span class="chip" style="font-size:20px;${pop(bt(4)+.8+i*.3,.4)}">${w}</span>`).join('')}</div></div>`;
+ h+=`<div class="abs" style="left:150px;top:740px;display:flex;gap:24px">${[['thumb','Like',C.cy],['share','Share',C.gr],['play','Subscribe',C.rd]].map(([n,l,col],i)=>`<div class="card" style="padding:20px 36px;display:flex;gap:14px;align-items:center;border-color:${col}aa;${pop(bt(5)+.6+i*1.1,.5)}">${ic(n,34,col)}<span style="font:800 32px 'Inter Display'">${l}</span></div>`).join('')}</div>`;
+ return h+ch5(11);
+};
+
+SC.l5check=(p,t)=>real5('Real software','Check what you loaded',[
+ [0,I5('e1_monthly_table'),[[0,200,40,40,'Table view',C.cy,'right']]],
+ [bt(1),I5('e1_monthly_table'),[[20,200,52,800,'Source.Name: which file',C.pu,'right'],[0,1010,250,22,'Monthly: 1,989 rows ✓',C.gr,'above']]],
+ [bt(2),I5('e2_parks_table'),[[20,198,1640,22,'Columns from the web page',C.cy,'below'],[0,1010,420,22,'64 rows',C.gr,'above']]],
+ [bt(3),I5('e3_targets_table'),[[20,240,420,320,'One row per month',C.gr,'right']]],
+],6);
+
+SC.l5refresh=(p,t)=>{
+ let h;
+ if(S.t<bt(2)){
+  h=BG+head('The payoff','A new month arrives');
+  const files=['2025-01','2025-02','2025-03','…','2025-11','2025-12'];
+  h+=`<div class="abs card" style="left:560px;top:250px;width:800px;padding:30px;${inn(.3,.5)}"><div style="display:flex;gap:14px;align-items:center">${icBox('folder',C.cy,56)}<span style="font:800 28px 'DejaVu Sans Mono'">C:\\Tidewell\\Monthly</span></div>${files.map(f=>`<div style="font:600 24px 'DejaVu Sans Mono';color:${C.mut};margin-top:12px;padding-left:20px">sales_${f}.csv</div>`).join('')}<div style="font:800 24px 'DejaVu Sans Mono';color:${C.grl};margin-top:12px;padding-left:20px;${pop(bt(1)+1,.6)}">+ sales_2026-01.csv <span class="chip grn" style="font-size:18px">NEW</span></div></div>`;
+  return h+ch5(7);
+ }
+ return real5('Real software','Refresh',[
+  [bt(2),I5('f0_report'),[[588,72,42,73,'Refresh',C.am,'below']]],
+  [bt(3),I5('f3_monthly_after'),[[0,1010,260,22,'Monthly: 2,144 rows (+155)',C.gr,'above']]],
+ ],7);
+};
