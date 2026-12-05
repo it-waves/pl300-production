@@ -1,0 +1,32 @@
+name: capture
+on:
+  push:
+    branches: [main]
+    paths: ['capture/**', '.github/workflows/capture.yml']
+permissions:
+  contents: write
+jobs:
+  capture:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Capture
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          $s = Get-ChildItem capture/*.ps1 | Sort-Object LastWriteTime | Select-Object -Last 1
+          & $s.FullName
+          exit 0
+      - name: Save results to a separate branch
+        if: always()
+        shell: pwsh
+        run: |
+          git config user.name 'capture-bot'; git config user.email 'capture-bot@users.noreply.github.com'
+          $sha = git rev-parse --short HEAD
+          New-Item -ItemType Directory -Force "captures/$sha" | Out-Null
+          Copy-Item -Path (Join-Path (Resolve-Path out) "*") -Destination "captures/$sha/" -Force
+          git checkout --orphan captures-$sha
+          git rm -rq --cached . ; git add -f "captures/$sha"
+          git commit -m "capture $sha [skip ci]"
+          git push -f origin captures-$sha
