@@ -9,7 +9,6 @@ $rec = Rec 'l02_capture' 240
 Start-Sleep 2
 Shot 'a_home'
 [U]::Click(328, 186); Start-Sleep 30     # Blank report
-ClickByName 'Close' 3 | Out-Null
 [U]::Click(640, 33); Start-Sleep 2        # teaching bubble, if any
 [U]::SetCursorPos(900, 860)
 Shot 'b_report_empty'
