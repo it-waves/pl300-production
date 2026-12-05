@@ -32,10 +32,18 @@ $rec = Start-Process $ff -ArgumentList '-y','-f','gdigrab','-framerate','30','-d
 Start-Sleep 4
 [U]::Click(1889, 77)      # close the sign-in tip
 Start-Sleep 3
+[U]::Click(1894, 58)      # close the event banner
+Start-Sleep 2
+[U]::SetCursorPos(1300, 860)
+Start-Sleep 2
 Shot 'home_clean'
 Start-Sleep 6
 [U]::Click(328, 233)      # Blank report
 Start-Sleep 30
+[U]::Click(640, 33)       # close the Direct Lake teaching bubble
+Start-Sleep 2
+[U]::SetCursorPos(900, 860)
+Start-Sleep 2
 Shot 'report_view'
 [U]::SetCursorPos(960, 540)
 Start-Sleep 25
