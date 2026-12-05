@@ -45,37 +45,54 @@ DumpNames 'names_expanded.txt'
 ClickByName 'Table view' 5; Start-Sleep 8; Away; Shot 'g2_table_view'
 ClickByName 'Report view' 5; Start-Sleep 6; Away
 
+# --- field rows in the Data pane (checkbox x=1791, first row y=274, 24px apart)
+$F=@{Category=0;Customer=1;OrderDate=2;OrderID=3;Product=4;Region=5;Revenue=6;UnitPrice=7;Units=8}
+function Tick($f, $shift=0) { $y = 274 + 24*($F[$f]+$shift); "tick $f at 1791,$y"; [U]::SetCursorPos(1791,$y); Start-Sleep 1; [U]::Click(1791, $y) }
+function Blank { [U]::Click(1250, 900); Start-Sleep 3 }
+
 # --- visual 1: Revenue -> card
-ClickByName 'Revenue' 6; Start-Sleep 8
+Tick 'Revenue'; Start-Sleep 8
 Away; Shot 'h1_revenue_column'
 DumpNames 'names_visual1.txt'
-ClickAny @('Card','Card (new)','Card visual') 5; Start-Sleep 6
+ClickAny @('Card','Card (new)') 5; Start-Sleep 6
 Away; Shot 'h2_card'
 
 # --- visual 2: Region + Revenue -> column
-[U]::Click(1500, 930); Start-Sleep 3
-ClickByName 'Region' 6; Start-Sleep 5
-ClickByName 'Revenue' 6; Start-Sleep 8
+Blank; Shot 'i0_blank'
+Tick 'Region'; Start-Sleep 5
+Tick 'Revenue'; Start-Sleep 8
 Away; Shot 'i_column'
-DumpNames 'names_visual2.txt'
 
 # --- visual 3: OrderDate + Revenue -> line
-[U]::Click(1500, 930); Start-Sleep 3
-ClickByName 'OrderDate' 6; Start-Sleep 5
-ClickByName 'Revenue' 6; Start-Sleep 8
+Blank
+Tick 'OrderDate'; Start-Sleep 6
+Away; Shot 'j0_date'
+DumpNames 'names_date.txt'
+Tick 'Revenue'; Start-Sleep 8
 Away; Shot 'j1_date_revenue'
 ClickAny @('Line chart') 5; Start-Sleep 6
 Away; Shot 'j2_line'
 DumpNames 'names_visual3.txt'
 
 # --- visual 4: Category -> slicer
-[U]::Click(1500, 930); Start-Sleep 3
-ClickByName 'Category' 6; Start-Sleep 6
-ClickAny @('Slicer','Slicer (new)','Button slicer') 5; Start-Sleep 6
+Blank
+Tick 'Category'; Start-Sleep 6
+ClickAny @('Slicer','Slicer (new)') 5; Start-Sleep 6
 Away; Shot 'k1_slicer'
 DumpNames 'names_visual4.txt'
-ClickByName 'Tents' 5; Start-Sleep 6
+ClickByName 'Tents' 4; Start-Sleep 6
 Away; Shot 'k2_tents'
+
+# --- save
+Blank
+[System.Windows.Forms.SendKeys]::SendWait('^s'); Start-Sleep 6
+Shot 'l1_save_dialog'
+DumpNames 'names_save.txt'
+[System.Windows.Forms.SendKeys]::SendWait('C:\Tidewell\Tidewell sales.pbix'); Start-Sleep 2
+Shot 'l2_save_typed'
+[System.Windows.Forms.SendKeys]::SendWait('{ENTER}'); Start-Sleep 12
+Away; Shot 'l3_saved'
+"pbix: $(Test-Path 'C:\Tidewell\Tidewell sales.pbix')"
 
 $rec.WaitForExit(5000) | Out-Null
 Stop-Transcript
