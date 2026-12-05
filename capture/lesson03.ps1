@@ -46,53 +46,93 @@ ClickByName 'Table view' 5; Start-Sleep 8; Away; Shot 'g2_table_view'
 ClickByName 'Report view' 5; Start-Sleep 6; Away
 
 # --- field rows in the Data pane (checkbox x=1791, first row y=274, 24px apart)
-$F=@{Category=0;Customer=1;OrderDate=2;OrderID=3;Product=4;Region=5;Revenue=6;UnitPrice=7;Units=8}
-function Tick($f, $shift=0) { $y = 274 + 24*($F[$f]+$shift); "tick $f at 1791,$y"; [U]::SetCursorPos(1791,$y); Start-Sleep 1; [U]::Click(1791, $y) }
-function Blank { [U]::Click(1250, 900); Start-Sleep 3 }
+$FieldRow=@{Category=0;Customer=1;OrderDate=2;OrderID=3;Product=4;Region=5;Revenue=6;UnitPrice=7;Units=8}
+function Tick($field) { $y = 274 + 24*$FieldRow[$field]; "tick $field at 1791,$y"; [U]::SetCursorPos(1791,$y); Start-Sleep 1; [U]::Click(1791, $y) }
+function Blank { [U]::Click(1300, 920); Start-Sleep 3 }
+function Drag($x1,$y1,$x2,$y2) {
+  [U]::SetCursorPos($x1,$y1); Start-Sleep -Milliseconds 400; [U]::mouse_event(2,0,0,0,0); Start-Sleep -Milliseconds 200
+  for ($i=1; $i -le 25; $i++) { [U]::SetCursorPos([int]($x1+($x2-$x1)*$i/25), [int]($y1+($y2-$y1)*$i/25)); Start-Sleep -Milliseconds 30 }
+  Start-Sleep -Milliseconds 200; [U]::mouse_event(4,0,0,0,0); Start-Sleep 1
+}
+function SelRect {
+  $ab = FindByName 'Visual action buttons' 3; if (-not $ab) { return $null }
+  $b = $ab.Current.BoundingRectangle
+  $cond = New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::ControlTypeProperty, [System.Windows.Automation.ControlType]::Group)
+  $best=$null; $bd=1e9
+  foreach ($g in (Root).FindAll([System.Windows.Automation.TreeScope]::Descendants, $cond)) {
+    $r=$g.Current.BoundingRectangle; $n=$g.Current.Name
+    if ($n -eq 'Power BI Report' -or $n -eq 'Visual action buttons' -or $r.Width -lt 60 -or $r.X -gt 1360 -or $r.Y -lt 190) { continue }
+    $d=[math]::Abs($r.X-($b.X-11))+[math]::Abs($r.Y-($b.Y-11)); if ($d -lt $bd) { $bd=$d; $best=$r }
+  }
+  return $best
+}
+# page px (1280x720) -> screen
+function PX($v) { [int](41 + $v*1316/1280) }
+function PY($v) { [int](195 + $v*742/720) }
+function Place($tx,$ty,$tw,$th) {
+  $r = SelRect; if (-not $r) { "no selection rect"; return }
+  "rect $($r.X),$($r.Y),$($r.Width),$($r.Height)"
+  $gx=[int]($r.X+$r.Width/2); $gy=[int]($r.Y+5)
+  Drag $gx $gy ([int]((PX $tx)+$r.Width/2)) ((PY $ty)+5)
+  Start-Sleep 2
+  $r2 = SelRect; if (-not $r2) { "lost selection"; return }
+  "moved $($r2.X),$($r2.Y)"
+  Drag ([int]($r2.X+$r2.Width-2)) ([int]($r2.Y+$r2.Height-2)) (PX ($tx+$tw)) (PY ($ty+$th))
+  Start-Sleep 2
+}
 
-# --- visual 1: Revenue -> card
+# --- visual 1: Revenue -> card (wide, top)
 Tick 'Revenue'; Start-Sleep 8
 Away; Shot 'h1_revenue_column'
-DumpNames 'names_visual1.txt'
-ClickAny @('Card','Card (new)') 5; Start-Sleep 6
+ClickByName 'Card' 5; Start-Sleep 6
 Away; Shot 'h2_card'
+Place 270 20 990 160; Away; Shot 'h3_card_placed'
 
-# --- visual 2: Region + Revenue -> column
-Blank; Shot 'i0_blank'
+# --- visual 2: Region + Revenue -> column (bottom left)
+Blank; Away; Shot 'i0_blank'
 Tick 'Region'; Start-Sleep 5
 Tick 'Revenue'; Start-Sleep 8
-Away; Shot 'i_column'
+Away; Shot 'i1_column'
+Place 270 200 480 500; Away; Shot 'i2_column_placed'
 
-# --- visual 3: OrderDate + Revenue -> line
+# --- visual 3: OrderDate + Revenue -> line (bottom right)
 Blank
 Tick 'OrderDate'; Start-Sleep 6
 Away; Shot 'j0_date'
 DumpNames 'names_date.txt'
 Tick 'Revenue'; Start-Sleep 8
 Away; Shot 'j1_date_revenue'
-ClickAny @('Line chart') 5; Start-Sleep 6
+ClickByName 'Line chart' 5; Start-Sleep 6
 Away; Shot 'j2_line'
+Place 770 200 490 500; Away; Shot 'j3_line_placed'
 DumpNames 'names_visual3.txt'
 
-# --- visual 4: Category -> slicer
+# --- visual 4: Category -> slicer (left column)
 Blank
 Tick 'Category'; Start-Sleep 6
-ClickAny @('Slicer','Slicer (new)') 5; Start-Sleep 6
+ClickByName 'Slicer' 5; Start-Sleep 6
 Away; Shot 'k1_slicer'
-DumpNames 'names_visual4.txt'
+Place 20 20 230 680; Away; Shot 'k2_slicer_placed'
+Blank; Away; Shot 'k3_report'
+DumpNames 'names_report_done.txt'
 ClickByName 'Tents' 4; Start-Sleep 6
-Away; Shot 'k2_tents'
+Away; Shot 'k4_tents'
+ClickByName 'Tents' 4; Start-Sleep 4
+# cross-filter: click a column
+[U]::Click((PX 330), (PY 640)); Start-Sleep 6
+Away; Shot 'k5_crossfilter'
+[U]::Click((PX 330), (PY 640)); Start-Sleep 4
+Blank; Away; Shot 'k6_final'
 
 # --- save
-Blank
 [System.Windows.Forms.SendKeys]::SendWait('^s'); Start-Sleep 6
 Shot 'l1_save_dialog'
 DumpNames 'names_save.txt'
-[System.Windows.Forms.SendKeys]::SendWait('C:\Tidewell\Tidewell sales.pbix'); Start-Sleep 2
+[System.Windows.Forms.SendKeys]::SendWait('Tidewell sales'); Start-Sleep 2
 Shot 'l2_save_typed'
 [System.Windows.Forms.SendKeys]::SendWait('{ENTER}'); Start-Sleep 12
 Away; Shot 'l3_saved'
-"pbix: $(Test-Path 'C:\Tidewell\Tidewell sales.pbix')"
+"pbix in Documents: $(Test-Path "$env:USERPROFILE\Documents\Tidewell sales.pbix")"
 
 $rec.WaitForExit(5000) | Out-Null
 Stop-Transcript
