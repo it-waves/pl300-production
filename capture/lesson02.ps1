@@ -23,8 +23,12 @@ Start-Sleep 20
 Shot 'c2_navigator'
 # Navigator: tick the financials table, then Load
 [U]::SetCursorPos(570, 331); Start-Sleep 1; [U]::Click(570, 331); Start-Sleep 4
+$cb = FindByName 'Level 2, financials' 10
+$on = $false
+if ($cb) { try { $tp = $cb.GetCurrentPattern([System.Windows.Automation.TogglePattern]::Pattern); if ($tp.Current.ToggleState -ne 'On') { $tp.Toggle() }; Start-Sleep 2; $on = ($tp.Current.ToggleState -eq 'On'); "toggle state: $($tp.Current.ToggleState)" } catch { "toggle failed: $_" } }
+if (-not $on) { [System.Windows.Forms.SendKeys]::SendWait(' '); Start-Sleep 3; "sent space" }
 Shot 'c3_financials_ticked'
-[U]::SetCursorPos(1162, 837); Start-Sleep 1; [U]::Click(1162, 837)
+[U]::SetCursorPos(1162, 837); Start-Sleep 1; $okL = ClickByName 'Load' 5; if (-not $okL) { [U]::Click(1162, 837) }
 Start-Sleep 60
 [U]::SetCursorPos(900, 860)
 Shot 'd_sample_loaded'
