@@ -95,7 +95,7 @@ Away; Shot 'e3_targets_table'
 Copy-Item "$PSScriptRoot\data\extra\sales_2026-01.csv" 'C:\Tidewell\Monthly\' -Force
 ClickByName 'Report view' 5; Start-Sleep 5
 Away; Shot 'f0_report'
-ClickAny @('Refresh') 5; Start-Sleep 8
+[U]::Click(608, 86); Start-Sleep 8
 Shot 'f1_refreshing'
 Start-Sleep 40
 Away; Shot 'f2_refreshed'
