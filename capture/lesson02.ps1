@@ -36,7 +36,7 @@ DumpNames 'names_loaded.txt'
 foreach ($v in @(@('Table view',220),@('Model view',260),@('DAX query view',300),@('TMDL view',340),@('Report view',180))) {
   if (-not (ClickByName $v[0] 4)) { [U]::Click(20, $v[1]) }
   [U]::SetCursorPos(1000, 1000); Start-Sleep 7
-  [System.Windows.Forms.SendKeys]::SendWait('{ESC}'); Start-Sleep 2
+  if ($v[0] -eq 'DAX query view') { [U]::Click(1170, 286); Start-Sleep 3 } else { [System.Windows.Forms.SendKeys]::SendWait('{ESC}'); Start-Sleep 2 }
   [U]::SetCursorPos(1000, 1000); Start-Sleep 2; Shot ("e_" + ($v[0] -replace ' ','_'))
 }
 $rec.WaitForExit(120000) | Out-Null
