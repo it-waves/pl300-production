@@ -1,0 +1,163 @@
+OrderID,OrderDate,Region,Category,Product,Customer,Units,UnitPrice,Revenue
+11503,2025-10-01,North,Backpacks,Canyon 55L Pack,"Nelson, Taylor and Chambers",3,179,537
+11504,2025-10-01,West,Tents,Trailhead 2P Tent,Houston and Sons,5,189,945
+11505,2025-10-01,East,Footwear,Trail Runner,Bryan-Lopez,4,129,516
+11506,2025-10-01,South,Tents,Basecamp 6P Tent,Santiago LLC,5,459,2295
+11507,2025-10-01,North,Footwear,Trail Runner,Gomez Ltd,4,129,516
+11508,2025-10-02,East,Footwear,Alpine Hiking Boot,Preston and Sons,2,189,378
+11509,2025-10-02,East,Clothing,Thermal Fleece,Lopez Inc,5,79,395
+11510,2025-10-02,East,Backpacks,Canyon 55L Pack,"Bush, Williams and Lyons",1,179,179
+11511,2025-10-03,South,Accessories,Water Filter,"Williams, Hanna and Johnson",4,49,196
+11512,2025-10-03,West,Clothing,Quick-Dry Shirt,Alvarez Inc,2,39,78
+11513,2025-10-03,West,Clothing,Thermal Fleece,"Calderon, Smith and Roberts",2,79,158
+11514,2025-10-04,East,Backpacks,Canyon 55L Pack,Huff PLC,3,179,537
+11515,2025-10-04,South,Tents,Basecamp 6P Tent,Bennett LLC,3,459,1377
+11516,2025-10-04,North,Tents,Trailhead 2P Tent,Preston and Sons,4,189,756
+11517,2025-10-04,Central,Accessories,Water Filter,"Martinez, Martinez and Newman",5,49,245
+11518,2025-10-05,East,Tents,Summit 4P Tent,Butler-Tran,3,329,987
+11519,2025-10-05,West,Clothing,Storm Shell Jacket,Brown-Bird,2,159,318
+11520,2025-10-05,North,Footwear,Trail Runner,Lopez Inc,1,129,129
+11521,2025-10-05,West,Accessories,Trekking Poles,Ellis LLC,5,69,345
+11522,2025-10-05,West,Clothing,Thermal Fleece,Craig-Pearson,4,79,316
+11523,2025-10-05,East,Backpacks,Canyon 55L Pack,"Jones, Watson and Johnson",5,179,895
+11524,2025-10-06,North,Tents,Summit 4P Tent,"Jones, Watson and Johnson",5,329,1645
+11525,2025-10-06,West,Backpacks,Canyon 55L Pack,Taylor-Robinson,4,179,716
+11526,2025-10-06,Central,Footwear,Alpine Hiking Boot,"Jordan, Wright and Travis",6,189,1134
+11527,2025-10-07,South,Clothing,Thermal Fleece,"Wright, Mccall and Stewart",1,79,79
+11528,2025-10-07,North,Tents,Basecamp 6P Tent,Ford-Perkins,5,459,2295
+11529,2025-10-07,South,Clothing,Storm Shell Jacket,Brown-Bird,3,159,477
+11530,2025-10-07,South,Footwear,Trail Runner,"Cruz, Barrett and Reid",3,129,387
+11531,2025-10-07,Central,Tents,Summit 4P Tent,"Harrison, Smith and Cowan",3,329,987
+11532,2025-10-07,South,Clothing,Quick-Dry Shirt,Mcbride-Lowery,4,39,156
+11533,2025-10-07,East,Backpacks,Canyon 55L Pack,Williams Ltd,2,179,358
+11534,2025-10-07,South,Tents,Basecamp 6P Tent,"Ellis, Brandt and Smith",4,459,1836
+11535,2025-10-08,Central,Backpacks,Ridge 35L Pack,"Harrison, Smith and Cowan",1,119,119
+11536,2025-10-08,East,Footwear,Alpine Hiking Boot,"Williams, Cunningham and Wilson",3,189,567
+11537,2025-10-08,East,Clothing,Thermal Fleece,Pineda LLC,1,79,79
+11538,2025-10-08,West,Footwear,Alpine Hiking Boot,Henry Group,3,189,567
+11539,2025-10-08,West,Accessories,Water Filter,Miller LLC,3,49,147
+11540,2025-10-08,Central,Accessories,Headlamp 400,Rodriguez-Benjamin,11,35,385
+11541,2025-10-09,East,Footwear,Trail Runner,Dennis Group,3,129,387
+11542,2025-10-09,West,Backpacks,Ridge 35L Pack,"Martinez, Martinez and Newman",4,119,476
+11543,2025-10-09,East,Footwear,Alpine Hiking Boot,Sullivan-Roth,6,189,1134
+11544,2025-10-09,North,Tents,Basecamp 6P Tent,Duncan-Welch,5,459,2295
+11545,2025-10-09,East,Tents,Trailhead 2P Tent,Harper-Brown,1,189,189
+11546,2025-10-09,North,Backpacks,Ridge 35L Pack,"Harrison, Smith and Cowan",2,119,238
+11547,2025-10-09,North,Backpacks,Canyon 55L Pack,Taylor-Meyer,1,179,179
+11548,2025-10-09,Central,Clothing,Quick-Dry Shirt,Pineda LLC,2,39,78
+11549,2025-10-10,Central,Footwear,Alpine Hiking Boot,"Davis, Hernandez and Martinez",1,189,189
+11550,2025-10-10,East,Accessories,Headlamp 400,"Davis, Hernandez and Martinez",4,35,140
+11551,2025-10-10,West,Tents,Summit 4P Tent,"Fleming, Reyes and Farrell",1,329,329
+11552,2025-10-11,Central,Backpacks,Ridge 35L Pack,Murillo-Anderson,2,119,238
+11553,2025-10-11,West,Accessories,Trekking Poles,Mcbride-Lowery,4,69,276
+11554,2025-10-11,West,Clothing,Quick-Dry Shirt,Patterson-Wood,2,39,78
+11555,2025-10-12,West,Footwear,Alpine Hiking Boot,Daniels Group,5,189,945
+11556,2025-10-12,West,Tents,Basecamp 6P Tent,Ball Group,2,459,918
+11557,2025-10-12,Central,Accessories,Trekking Poles,Foster-Smith,5,69,345
+11558,2025-10-12,West,Backpacks,Canyon 55L Pack,Huff PLC,1,179,179
+11559,2025-10-13,North,Accessories,Headlamp 400,Phillips Ltd,5,35,175
+11560,2025-10-13,North,Tents,Trailhead 2P Tent,"Potter, Smith and Fry",3,189,567
+11561,2025-10-13,East,Footwear,Trail Runner,"English, Lopez and Herman",1,129,129
+11562,2025-10-13,West,Clothing,Thermal Fleece,Ellis LLC,1,79,79
+11563,2025-10-13,West,Tents,Trailhead 2P Tent,Daniels Group,4,189,756
+11564,2025-10-13,South,Clothing,Storm Shell Jacket,Richardson-Stevens,3,159,477
+11565,2025-10-14,North,Footwear,Alpine Hiking Boot,Smith LLC,1,189,189
+11566,2025-10-14,North,Accessories,Headlamp 400,Riley-Martinez,4,35,140
+11567,2025-10-14,East,Backpacks,Ridge 35L Pack,Mcbride-Lowery,4,119,476
+11568,2025-10-14,North,Accessories,Trekking Poles,"Nelson, Taylor and Chambers",5,69,345
+11569,2025-10-14,East,Clothing,Quick-Dry Shirt,Williams-Weber,2,39,78
+11570,2025-10-14,Central,Clothing,Quick-Dry Shirt,Santiago LLC,4,39,156
+11571,2025-10-15,West,Backpacks,Canyon 55L Pack,Newton Ltd,3,179,537
+11572,2025-10-15,East,Tents,Summit 4P Tent,"Jordan, Wright and Travis",4,329,1316
+11573,2025-10-15,East,Clothing,Quick-Dry Shirt,Patterson-Wood,3,39,117
+11574,2025-10-15,South,Clothing,Storm Shell Jacket,Rodriguez-Benjamin,4,159,636
+11575,2025-10-15,East,Accessories,Headlamp 400,Williams-Weber,6,35,210
+11576,2025-10-15,North,Footwear,Alpine Hiking Boot,Foster-Smith,3,189,567
+11577,2025-10-15,South,Tents,Trailhead 2P Tent,Mcbride-Lowery,3,189,567
+11578,2025-10-16,North,Footwear,Alpine Hiking Boot,Ball Group,1,189,189
+11579,2025-10-16,North,Footwear,Alpine Hiking Boot,Riley-Martinez,3,189,567
+11580,2025-10-16,East,Tents,Basecamp 6P Tent,Marshall Ltd,4,459,1836
+11581,2025-10-16,East,Backpacks,Ridge 35L Pack,Lopez Inc,3,119,357
+11582,2025-10-16,North,Tents,Trailhead 2P Tent,Gonzalez Group,4,189,756
+11583,2025-10-17,West,Tents,Trailhead 2P Tent,"Williams, Hanna and Johnson",6,189,1134
+11584,2025-10-17,North,Tents,Summit 4P Tent,Wilson LLC,7,329,2303
+11585,2025-10-17,West,Accessories,Headlamp 400,Bryan-Lopez,4,35,140
+11586,2025-10-17,West,Clothing,Storm Shell Jacket,Lee-Erickson,2,159,318
+11587,2025-10-18,North,Clothing,Storm Shell Jacket,"Davis, Hernandez and Martinez",6,159,954
+11588,2025-10-18,West,Footwear,Alpine Hiking Boot,Prince PLC,4,189,756
+11589,2025-10-18,West,Clothing,Quick-Dry Shirt,"Nelson, Taylor and Chambers",1,39,39
+11590,2025-10-18,East,Footwear,Trail Runner,Bird LLC,4,129,516
+11591,2025-10-18,North,Accessories,Water Filter,"Cox, Smith and Anderson",3,49,147
+11592,2025-10-18,East,Clothing,Quick-Dry Shirt,Huff PLC,3,39,117
+11593,2025-10-19,South,Tents,Basecamp 6P Tent,Butler-Tran,3,459,1377
+11594,2025-10-19,East,Accessories,Water Filter,Richardson-Stevens,7,49,343
+11595,2025-10-19,Central,Backpacks,Canyon 55L Pack,Martinez LLC,4,179,716
+11596,2025-10-19,Central,Clothing,Thermal Fleece,Barnes-Ross,4,79,316
+11597,2025-10-19,North,Clothing,Thermal Fleece,Padilla Inc,3,79,237
+11598,2025-10-19,East,Backpacks,Ridge 35L Pack,Smith-Werner,2,119,238
+11599,2025-10-19,North,Backpacks,Ridge 35L Pack,"Johnson, Schmidt and Le",1,119,119
+11600,2025-10-20,West,Footwear,Trail Runner,"Fleming, Reyes and Farrell",3,129,387
+11601,2025-10-20,North,Clothing,Storm Shell Jacket,Williams Ltd,3,159,477
+11602,2025-10-20,North,Tents,Summit 4P Tent,"Rodriguez, Rush and Kirby",2,329,658
+11603,2025-10-20,South,Accessories,Trekking Poles,"Williams, Cunningham and Wilson",4,69,276
+11604,2025-10-20,North,Clothing,Quick-Dry Shirt,Harper-Brown,4,39,156
+11605,2025-10-21,East,Clothing,Storm Shell Jacket,"Davis, Hernandez and Martinez",1,159,159
+11606,2025-10-21,Central,Tents,Summit 4P Tent,"Fleming, Reyes and Farrell",2,329,658
+11607,2025-10-21,South,Clothing,Quick-Dry Shirt,"Harrison, Smith and Cowan",7,39,273
+11608,2025-10-21,South,Accessories,Headlamp 400,"Yates, Miller and Mckenzie",7,35,245
+11609,2025-10-21,Central,Accessories,Water Filter,Wilson LLC,6,49,294
+11610,2025-10-22,West,Footwear,Alpine Hiking Boot,"English, Lopez and Herman",6,189,1134
+11611,2025-10-22,East,Backpacks,Canyon 55L Pack,Miller LLC,2,179,358
+11612,2025-10-22,West,Clothing,Thermal Fleece,Foster-Smith,4,79,316
+11613,2025-10-22,West,Clothing,Thermal Fleece,Prince PLC,2,79,158
+11614,2025-10-23,West,Clothing,Storm Shell Jacket,"Banks, Knight and Rogers",5,159,795
+11615,2025-10-23,West,Accessories,Trekking Poles,Rodriguez-Benjamin,4,69,276
+11616,2025-10-23,East,Backpacks,Canyon 55L Pack,"Calderon, Smith and Roberts",6,179,1074
+11617,2025-10-23,South,Backpacks,Ridge 35L Pack,Ellis LLC,2,119,238
+11618,2025-10-23,Central,Backpacks,Canyon 55L Pack,Montgomery LLC,5,179,895
+11619,2025-10-24,East,Backpacks,Ridge 35L Pack,Moyer-Brown,5,119,595
+11620,2025-10-24,East,Backpacks,Ridge 35L Pack,Butler-Tran,5,119,595
+11621,2025-10-24,West,Footwear,Alpine Hiking Boot,"Douglas, Gonzales and Campbell",2,189,378
+11622,2025-10-24,West,Tents,Basecamp 6P Tent,Bryan-Lopez,6,459,2754
+11623,2025-10-24,South,Tents,Basecamp 6P Tent,Norton-Nguyen,4,459,1836
+11624,2025-10-24,West,Tents,Summit 4P Tent,Newton Ltd,5,329,1645
+11625,2025-10-25,Central,Tents,Trailhead 2P Tent,Young-Ortiz,4,189,756
+11626,2025-10-25,Central,Accessories,Trekking Poles,"Cox, Smith and Anderson",1,69,69
+11627,2025-10-25,North,Clothing,Thermal Fleece,Chapman and Sons,6,79,474
+11628,2025-10-25,East,Tents,Summit 4P Tent,Butler-Tran,6,329,1974
+11629,2025-10-26,North,Clothing,Storm Shell Jacket,"Davis, Hernandez and Martinez",1,159,159
+11630,2025-10-26,Central,Clothing,Quick-Dry Shirt,Bullock Inc,5,39,195
+11631,2025-10-26,East,Tents,Trailhead 2P Tent,"Tran, Coleman and White",2,189,378
+11632,2025-10-26,North,Tents,Trailhead 2P Tent,"Banks, Knight and Rogers",6,189,1134
+11633,2025-10-26,South,Backpacks,Ridge 35L Pack,Montgomery LLC,7,119,833
+11634,2025-10-26,Central,Footwear,Alpine Hiking Boot,"Morrow, Henderson and Riley",3,189,567
+11635,2025-10-26,South,Footwear,Trail Runner,Bullock Inc,7,129,903
+11636,2025-10-26,East,Footwear,Alpine Hiking Boot,Duncan-Welch,2,189,378
+11637,2025-10-27,South,Tents,Trailhead 2P Tent,Chapman and Sons,2,189,378
+11638,2025-10-27,East,Clothing,Storm Shell Jacket,Patterson-Wood,5,159,795
+11639,2025-10-27,East,Clothing,Thermal Fleece,"Fleming, Reyes and Farrell",8,79,632
+11640,2025-10-28,North,Accessories,Water Filter,Martinez LLC,1,49,49
+11641,2025-10-28,West,Clothing,Storm Shell Jacket,Barnes-Ross,3,159,477
+11642,2025-10-28,West,Clothing,Thermal Fleece,Patterson-Wood,5,79,395
+11643,2025-10-28,North,Footwear,Trail Runner,Lopez Inc,4,129,516
+11644,2025-10-28,West,Tents,Basecamp 6P Tent,Morris and Sons,4,459,1836
+11645,2025-10-28,East,Accessories,Water Filter,Lopez Inc,4,49,196
+11646,2025-10-28,Central,Footwear,Alpine Hiking Boot,"Banks, Knight and Rogers",3,189,567
+11647,2025-10-29,West,Clothing,Thermal Fleece,"Williams, Gonzalez and Jones",4,79,316
+11648,2025-10-29,North,Backpacks,Ridge 35L Pack,Morgan-Barr,3,119,357
+11649,2025-10-29,West,Tents,Basecamp 6P Tent,Lopez Inc,5,459,2295
+11650,2025-10-29,West,Tents,Basecamp 6P Tent,Young-Ortiz,4,459,1836
+11651,2025-10-29,South,Tents,Summit 4P Tent,"English, Lopez and Herman",3,329,987
+11652,2025-10-30,East,Accessories,Headlamp 400,Smith LLC,1,35,35
+11653,2025-10-30,West,Accessories,Headlamp 400,"English, Lopez and Herman",6,35,210
+11654,2025-10-30,South,Clothing,Quick-Dry Shirt,Perry-Murray,2,39,78
+11655,2025-10-30,North,Tents,Basecamp 6P Tent,Crawford-Robles,4,459,1836
+11656,2025-10-30,West,Tents,Basecamp 6P Tent,Daniels Group,7,459,3213
+11657,2025-10-30,South,Clothing,Storm Shell Jacket,Huff PLC,4,159,636
+11658,2025-10-31,East,Tents,Basecamp 6P Tent,"Rodriguez, Rush and Kirby",2,459,918
+11659,2025-10-31,South,Footwear,Alpine Hiking Boot,Ellison-Thomas,2,189,378
+11660,2025-10-31,South,Accessories,Water Filter,Ryan-Wells,4,49,196
+11661,2025-10-31,East,Tents,Summit 4P Tent,"Gonzalez, Hopkins and Olson",1,329,329
+11662,2025-10-31,East,Tents,Trailhead 2P Tent,Taylor-Robinson,3,189,567
+11663,2025-10-31,Central,Accessories,Headlamp 400,Lee-Erickson,6,35,210
+11664,2025-10-31,South,Footwear,Alpine Hiking Boot,"Ayala, Hendricks and Williams",2,189,378
