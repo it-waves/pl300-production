@@ -59,24 +59,38 @@ DumpNames 'names_after_connect.txt'
 ClickAny @('OK') 4; Start-Sleep 15
 Away; Shot 'c3_navigator'
 DumpNames 'names_nav.txt'
-ClickByName 'dbo.Sales' 5; Start-Sleep 2; Keys ' '; Start-Sleep 6
+[U]::Click(640, 332); Start-Sleep 3; Keys ' '; Start-Sleep 5
+Away; Shot 'c4a_products'
 Away; Shot 'c4_sales_ticked'
-ClickByName 'dbo.Products' 5; Start-Sleep 2; Keys ' '; Start-Sleep 6
+[U]::Click(632, 357); Start-Sleep 3; Keys ' '; Start-Sleep 6
 Away; Shot 'c5_both'
 ClickByName 'Load' 6; Start-Sleep 40
 Away; Shot 'c6_loaded'
 
+# ===== save a PBIX for the service demo
+[U]::Click(309, 925); Start-Sleep 2
+Keys '^s'; Start-Sleep 6; Keys 'Tidewell Sales'; Start-Sleep 2; Keys '{ENTER}'; Start-Sleep 15
+Away; Shot 'c7_saved'
+$pb = "$env:USERPROFILE\Documents\Tidewell Sales.pbix"; Write-Host "pbix exists: $(Test-Path $pb)"
+if (Test-Path $pb) { Copy-Item $pb "$O\Tidewell Sales.pbix" }
+
 # ===== Data source settings
-ClickByName 'File' 5; Start-Sleep 4
-Shot 'd1_file'
-ClickAny @('Options and settings') 5; Start-Sleep 3
-Shot 'd2_options_menu'
+ClickByName 'File' 5; Start-Sleep 5
+Away; Shot 'd1_file'
+DumpNames 'names_file.txt'
+ClickAny @('Options and settings') 5; Start-Sleep 4
+Away; Shot 'd2_options_menu'
+DumpNames 'names_opts.txt'
 ClickAny @('Data source settings') 5; Start-Sleep 6
 Away; Shot 'd3_dss'
 DumpNames 'names_dss.txt'
 ClickAny @('Edit Permissions...','Edit Permissions') 5; Start-Sleep 5
 Away; Shot 'd4_edit_perms'
 DumpNames 'names_perms.txt'
+ClickAny @('Edit...','Edit') 4; Start-Sleep 5
+Away; Shot 'd5_edit_creds'
+Keys '{ESC}'; Start-Sleep 3
+Away; Shot 'd6_after_esc'
 
 $rec.WaitForExit(5000) | Out-Null
 Stop-Transcript
