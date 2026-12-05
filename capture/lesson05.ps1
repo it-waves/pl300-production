@@ -52,9 +52,9 @@ Keys 'C:\Tidewell\Monthly'; Start-Sleep 2
 ClickAny @('OK') 5; Start-Sleep 15
 Away; Shot 'c6_folder_list'
 DumpNames 'names_folder_list.txt'
-ClickAny @('Combine & Load','Combine') 5; Start-Sleep 5
+ClickAny @('Combine') 5; Start-Sleep 4
 Shot 'c7_combine_menu'
-ClickAny @('Combine & Load') 4; Start-Sleep 12
+[U]::Click(1087, 851); Start-Sleep 15
 Away; Shot 'c8_combine_dialog'
 DumpNames 'names_combine.txt'
 ClickAny @('OK') 5; Start-Sleep 45
