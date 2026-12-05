@@ -48,7 +48,7 @@ ClickByName 'Report view' 5; Start-Sleep 6; Away
 # --- field rows in the Data pane (checkbox x=1791, first row y=274, 24px apart)
 $FieldRow=@{Category=0;Customer=1;OrderDate=2;OrderID=3;Product=4;Region=5;Revenue=6;UnitPrice=7;Units=8}
 function Tick($field) { $y = 274 + 24*$FieldRow[$field]; "tick $field at 1791,$y"; [U]::SetCursorPos(1791,$y); Start-Sleep 1; [U]::Click(1791, $y) }
-function Blank { [U]::Click(1347, 930); Start-Sleep 3 }
+function Blank { [U]::Click(309, 925); Start-Sleep 3 }
 function Drag($x1,$y1,$x2,$y2) {
   [U]::SetCursorPos($x1,$y1); Start-Sleep -Milliseconds 400; [U]::mouse_event(2,0,0,0,0); Start-Sleep -Milliseconds 200
   for ($i=1; $i -le 25; $i++) { [U]::SetCursorPos([int]($x1+($x2-$x1)*$i/25), [int]($y1+($y2-$y1)*$i/25)); Start-Sleep -Milliseconds 30 }
