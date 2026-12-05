@@ -55,29 +55,30 @@ function Drag($x1,$y1,$x2,$y2) {
   Start-Sleep -Milliseconds 200; [U]::mouse_event(4,0,0,0,0); Start-Sleep 1
 }
 function SelRect {
-  $ab = FindByName 'Visual action buttons' 3; if (-not $ab) { "no action buttons"; return $null }
+  $ab = FindByName 'Visual action buttons' 3
+  if (-not $ab) { Write-Host "SelRect: no action buttons, using default"; return @(48,195,192,193) }
   $b = $ab.Current.BoundingRectangle
+  $x=[int]$b.X-11; $y=[int]$b.Y-11; $w=[int]$b.Width+22; $h=193
   $cond = New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::ControlTypeProperty, [System.Windows.Automation.ControlType]::Group)
   foreach ($g in (Root).FindAll([System.Windows.Automation.TreeScope]::Descendants, $cond)) {
-    $r=$g.Current.BoundingRectangle; $n=$g.Current.Name
-    if ($n -eq 'Power BI Report' -or $n -eq 'Visual action buttons') { continue }
-    if ([math]::Abs($r.X-($b.X-11)) -le 4 -and [math]::Abs($r.Y-($b.Y-11)) -le 4 -and [math]::Abs($r.Width-($b.Width+22)) -le 6) { return $r }
+    $r=$g.Current.BoundingRectangle
+    if ([math]::Abs($r.X-$x) -le 4 -and [math]::Abs($r.Y-$y) -le 4 -and [math]::Abs($r.Width-$w) -le 6 -and $g.Current.Name -ne 'Visual action buttons') { $h=[int]$r.Height; Write-Host "SelRect group '$($g.Current.Name)'"; break }
   }
-  "no exact group for buttons at $($b.X),$($b.Y),$($b.Width)"; return $null
+  Write-Host "SelRect $x,$y,$w,$h (buttons $($b.X),$($b.Y),$($b.Width))"
+  return @($x,$y,$w,$h)
 }
 # page px (1280x720) -> screen
 function PX($v) { [int](41 + $v*1316/1280) }
 function PY($v) { [int](195 + $v*742/720) }
 function Place($tx,$ty,$tw,$th) {
-  $r = SelRect; if (-not $r) { "no selection rect"; return }
-  "rect $($r.X),$($r.Y),$($r.Width),$($r.Height)"
-  $gx=[int]($r.X+$r.Width*0.3); $gy=[int]($r.Y+$r.Height*0.5)
-  Drag $gx $gy ([int]((PX $tx)+$r.Width*0.3)) ([int]((PY $ty)+$r.Height*0.5))
+  $r = SelRect; $x,$y,$w,$h = $r
+  Drag ($x+30) ($y+22) ((PX $tx)+30) ((PY $ty)+22)
   Start-Sleep 2
-  $r2 = SelRect; if (-not $r2) { "lost selection"; return }
-  "moved $($r2.X),$($r2.Y)"
-  Drag ([int]($r2.X+$r2.Width-2)) ([int]($r2.Y+$r2.Height-2)) (PX ($tx+$tw)) (PY ($ty+$th))
+  $r2 = SelRect; $x2,$y2,$w2,$h2 = $r2
+  Write-Host "after move: $x2,$y2 (target $(PX $tx),$(PY $ty))"
+  Drag ($x2+$w2-2) ($y2+$h2-2) (PX ($tx+$tw)) (PY ($ty+$th))
   Start-Sleep 2
+  $r3 = SelRect
 }
 
 # --- visual 1: Revenue -> card (wide, top)
