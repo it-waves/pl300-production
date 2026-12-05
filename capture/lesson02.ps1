@@ -33,8 +33,9 @@ Start-Sleep 60
 [U]::SetCursorPos(900, 860)
 Shot 'd_sample_loaded'
 DumpNames 'names_loaded.txt'
-foreach ($v in @(@('Table view',220),@('Model view',260),@('DAX query view',300),@('TMDL view',340),@('Report view',180))) {
+foreach ($v in @(@('Table view',220),@('Model view',260),@('DAX query view',300),@('TMDL View',340),@('Report view',180))) {
   if (-not (ClickByName $v[0] 4)) { [U]::Click(20, $v[1]) }
+  if ($v[0] -eq 'TMDL View') { Start-Sleep 2; [U]::Click(20, 340); Start-Sleep 2 }
   [U]::SetCursorPos(1000, 1000); Start-Sleep 7
   if ($v[0] -eq 'DAX query view') { [U]::Click(1170, 286); Start-Sleep 3 } else { [System.Windows.Forms.SendKeys]::SendWait('{ESC}'); Start-Sleep 2 }
   [U]::SetCursorPos(1000, 1000); Start-Sleep 2; Shot ("e_" + ($v[0] -replace ' ','_'))
