@@ -82,21 +82,26 @@ Away; Shot 'd6_loaded'
 DumpNames 'names_all_loaded.txt'
 
 # ===== 4. Check in Table view
+function ClickText($name) { $el = FindByName $name 5; if (-not $el) { Write-Host "no $name"; return }; $r=$el.Current.BoundingRectangle; $x=[int]($r.X+$r.Width+70); $y=[int]($r.Y+$r.Height/2); Write-Host "text-click $name at $x,$y"; [U]::Click($x,$y) }
 ClickByName 'Table view' 5; Start-Sleep 6
-ClickAny @('Monthly') 5; Start-Sleep 6
+ClickText 'Monthly'; Start-Sleep 6
 Away; Shot 'e1_monthly_table'
-DumpNames 'names_tableview.txt'
-ClickAny @('List of national parks of the United States') 5; Start-Sleep 6
+ClickText 'List of national parks of the United States'; Start-Sleep 6
 Away; Shot 'e2_parks_table'
-ClickAny @('Targets') 5; Start-Sleep 6
+ClickText 'Targets'; Start-Sleep 6
 Away; Shot 'e3_targets_table'
 
 # ===== 5. Add a new month to the folder, then Refresh
 Copy-Item "$PSScriptRoot\data\extra\sales_2026-01.csv" 'C:\Tidewell\Monthly\' -Force
-ClickAny @('Monthly') 5; Start-Sleep 4
-ClickByName 'Home' 4; Start-Sleep 2
-ClickAny @('Refresh') 5; Start-Sleep 40
-Away; Shot 'f1_refreshed'
+ClickByName 'Report view' 5; Start-Sleep 5
+Away; Shot 'f0_report'
+ClickAny @('Refresh') 5; Start-Sleep 8
+Shot 'f1_refreshing'
+Start-Sleep 40
+Away; Shot 'f2_refreshed'
+ClickByName 'Table view' 5; Start-Sleep 6
+ClickText 'Monthly'; Start-Sleep 6
+Away; Shot 'f3_monthly_after'
 
 $rec.WaitForExit(5000) | Out-Null
 Stop-Transcript
