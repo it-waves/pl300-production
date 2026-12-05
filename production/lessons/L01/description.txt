@@ -1,0 +1,45 @@
+Learn the difference between data, information and insight, and the 4 types of analytics (descriptive, diagnostic, predictive and prescriptive), with real examples from Tidewell Global. Lesson 1 of the complete PL-300 Power BI Data Analyst course. No experience needed.
+
+IN THIS LESSON
+• Data = raw, recorded facts (one order row)
+• Information = data organized and summarized, with context (tent sales by region and month)
+• Insight = the meaning you can act on (sales fell after a price rise, so test a lower price)
+• The 4 types of analytics and where Power BI helps:
+  – Descriptive: What happened? → cards, tables, charts
+  – Diagnostic: Why did it happen? → drill down, drillthrough, decomposition tree, key influencers
+  – Predictive: What is likely next? → forecast on a line chart
+  – Prescriptive: What should we do? → evidence for the people who decide
+• 4 common mistakes, and how to avoid them
+• How these ideas appear in PL-300 scenario questions
+
+PRACTICE TASK
+Write four questions about your own job (or Tidewell), one of each type. Next to each, list the data you'd need to answer it.
+
+KNOWLEDGE CHECK ANSWERS
+1. How many orders did we ship last week? → Descriptive
+2. Why did product returns spike in June? → Diagnostic
+3. Which customers are likely to stop buying next month? → Predictive
+4. Which warehouse should restock first to cut delays? → Prescriptive
+
+COURSE
+PL-300 Explained: The Only Course You'll Need. Start with the course intro, then watch the lessons in order.
+Next: Lesson 2 · The Power BI ecosystem (Desktop, service, mobile and Microsoft Fabric)
+
+CHAPTERS
+0:00 The CEO's question
+0:30 Lesson goals
+0:56 Data, information, insight: the weather analogy
+1:43 Data vs information vs insight at Tidewell
+2:50 Quick check
+3:28 The 4 types of analytics
+4:44 The analytics staircase
+5:17 4 common mistakes
+6:02 How this appears on PL-300
+6:38 Knowledge check
+7:17 Practice task
+7:33 Recap and next lesson
+
+❤ If our lessons have helped you, consider buying us a coffee. Your support means more than you know and helps us keep education free. Thank you for being part of this journey!
+☕ https://ko-fi.com/devopssimplifiedhq
+
+#PL300 #PowerBI #DataAnalytics #DataAnalyst #MicrosoftCertified

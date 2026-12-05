@@ -1,0 +1,240 @@
+
+// ===== PL-300 COURSE INTRO SCENES =====
+const C={cy:'#4cc9f0',cyl:'#7dd8f5',am:'#ffb547',aml:'#ffd28a',gr:'#34d399',grl:'#86efc5',rd:'#f87171',rdl:'#fca5a5',pu:'#c084fc',ink:'#e6eef8',mut:'#9fb6d3',dim:'#5d7391'};
+const fmtM=v=>'$'+v.toFixed(1)+'M';
+const head=(kick,title,s=.1)=>`<div class="abs" style="left:0;right:0;top:118px;text-align:center;${inn(s)}"><div class="kick">${kick}</div><div class="h2" style="margin-top:12px">${words(title,s+.15)}</div></div>`;
+// soft bar chart backdrop
+const bars=(x,y,w,h,n,o,col)=>{let g='';for(let i=0;i<n;i++){const v=.35+.6*Math.abs(Math.sin(i*1.7+.4));const k=ease((S.t-.2-i*.06)/1.2);const bh=h*v*k;g+=`<rect x="${x+i*(w/n)+4}" y="${y+h-bh}" width="${w/n-10}" height="${bh}" rx="6" fill="${col}" opacity="${o}"/>`}return g};
+
+// 1 · HOOK — three answers to one question
+SC.phook=(p,t)=>{
+ let h=BG;
+ // meeting header
+ h+=`<div class="abs" style="left:0;right:0;top:118px;text-align:center;${inn(.2,.8)};opacity:${ap(.2,.8)*(1-ap(bt(6),.6))}"><div class="kick">Quarterly review · Monday 9:00</div><div class="h2" style="margin-top:12px">${words('What was revenue last quarter?',.4)}</div></div>`;
+ const P=[['users','Sales director',48.2,C.cy,bt(1)],['receipt','Finance',51.7,C.pu,bt(2)],['chart','Marketing spreadsheet',46.9,C.am,bt(3)]];
+ const conflict=ap(bt(4),.6), merge=ease((S.t-bt(6))/1.4);
+ P.forEach(([n,l,v,col,s],i)=>{
+  const x0=210+i*520, x=x0+(735-x0)*merge, y=330+40*merge;
+  const k=ease((S.t-s-.2)/1.4); const val=v*k;
+  const shake=conflict>0&&merge<.05?Math.sin(S.t*28+i)*3*clamp(1-(S.t-bt(4))/1.2):0;
+  const bc=conflict>0?`rgba(248,113,113,${.4+.4*conflict})`:`${col}88`;
+  h+=`<div class="abs card" style="left:${x+shake}px;top:${y}px;width:450px;height:330px;padding:36px;opacity:${ap(s,.6)*(1-merge)};transform:translateY(${(1-ap(s,.6))*30}px) scale(${1-.25*merge});border-color:${bc}">
+   <div style="display:flex;gap:18px;align-items:center">${icBox(n,col,72)}<div style="font:700 28px 'Inter Display'">${l}</div></div>
+   <div class="mono" style="font:800 92px 'Inter Display';margin-top:44px;color:${col};letter-spacing:-.02em">${fmtM(val)}</div>
+   <div style="font:600 22px Inter;color:${C.mut};margin-top:10px">Q3 revenue</div></div>`;
+  if(i<2) h+=`<div class="abs" style="left:${x0+468}px;top:440px;width:40px;text-align:center;font:900 64px 'Inter Display';color:${C.rd};${pop(bt(4)+i*.25,.5)};opacity:${conflict*(1-merge)}">≠</div>`;
+ });
+ h+=`<div class="abs disp" style="left:0;right:0;top:730px;text-align:center;font:800 50px 'Inter Display';${inn(bt(4),.6)};opacity:${ap(bt(4),.6)*(1-merge)}">Same company. Same quarter. <span style="color:${C.rdl}">Three answers.</span></div>`;
+ h+=`<div class="abs" style="left:0;right:0;top:820px;text-align:center;font:600 32px Inter;color:${C.mut};${inn(bt(5),.6)};opacity:${ap(bt(5),.6)*(1-merge)}">Which is right? Why do they disagree? Nobody can say.</div>`;
+ // resolution
+ const r=ap(bt(6)+.9,.8);
+ h+=`<div class="abs card" style="left:560px;top:300px;width:800px;padding:44px;text-align:center;border-color:rgba(52,211,153,.8);box-shadow:0 0 60px rgba(52,211,153,.18);opacity:${r};transform:scale(${.9+.1*back(clamp((S.t-bt(6)-.9)/.8))})">
+  <div style="display:flex;justify-content:center">${icBox('check',C.gr,96)}</div>
+  <div style="font:800 54px 'Inter Display';margin-top:24px">One trusted answer</div>
+  <div style="font:600 28px Inter;color:${C.grl};margin-top:12px">Built by a Power BI data analyst</div></div>`;
+ h+=`<div class="abs" style="left:0;right:0;top:760px;display:flex;justify-content:center;gap:18px;opacity:${ap(bt(6)+2.2,.6)}">${['Scattered data','Cleaned','Modelled','Trusted'].map((w,i)=>`<span class="chip ${i==3?'grn':''}" style="font-size:24px;padding:10px 20px;${pop(bt(6)+2.2+i*.35,.45)}">${w}</span>${i<3?`<span style="font:700 28px Inter;color:${C.dim};align-self:center">→</span>`:''}`).join('')}</div>`;
+ return h+chrome(0,IP);
+};
+const IP='COURSE INTRO';
+
+// 2 · TITLE
+SC.ptitle=(p,t)=>{
+ let h=BG+`<div class="abs" style="inset:0;background:radial-gradient(900px 520px at 50% 52%,rgba(76,201,240,.16),transparent 70%)"></div>`;
+ h+=`<svg class="abs" style="left:0;top:0;opacity:.22" width="1920" height="1080">${bars(180,640,1560,330,26,.55,'#4cc9f0')}</svg>`;
+ const d=ap(.1,1.2);
+ h+=`<svg class="abs" style="left:0;top:0" width="1920" height="1080"><rect x="${960-780*d}" y="270" width="${1560*d}" height="520" rx="30" fill="rgba(5,11,22,.55)" stroke="rgba(76,201,240,.45)" stroke-width="2"/></svg>`;
+ h+=`<div class="abs" style="left:0;right:0;top:318px;text-align:center"><div class="kick" style="${inn(.4)}">Microsoft Certified · Power BI Data Analyst Associate</div>
+ <div class="disp" style="font:900 150px/1 'Inter Display';margin-top:34px;letter-spacing:-.02em;${inn(.7,.9,40)}"><span style="background:${C.am};color:#0a0f1c;padding:0 26px;border-radius:24px">PL-300</span> Explained</div>
+ <div style="font:600 42px 'Inter Display';color:#9fe3f8;margin-top:44px;${inn(bt(1),.8)}">The only course you'll need</div>
+ <div style="display:flex;justify-content:center;gap:14px;margin-top:30px">${['Prepare','Model','Visualize','Secure'].map((w,i)=>`<span class="chip" style="font-size:22px;padding:9px 18px;${pop(bt(1)+1.4+i*.3,.45)}">${w}</span>`).join('')}</div></div>`;
+ return h+chrome(-1,IP);
+};
+
+// 3 · WHAT THE ANALYST DOES — five-step pipeline
+const STEPS=[['plug','Connect','Get the data',['Excel','CSV','Databases','Cloud'],C.cy],['wrench','Clean & shape','Power Query',['Types','Nulls','Duplicates','Columns'],C.cyl],['tree','Model','Semantic model + DAX',['Relationships','Measures','Date table'],C.pu],['chart','Visualize','Reports & dashboards',['Visuals','Slicers','Story'],C.am],['shield','Share & secure','Power BI service',['Workspaces','Apps','Security'],C.gr]];
+SC.pwhat=(p,t)=>{
+ let h=BG+head('The job','What a Power BI data analyst does');
+ const X=i=>170+i*395, Y=470;
+ // connectors with packets
+ let svg='';
+ for(let i=0;i<4;i++){const a=ap(bt(i+2),.8);const P=[[X(i)+120,Y],[X(i)+200,Y],[X(i+1)-80,Y],[X(i+1)-120+0,Y]];
+  svg+=`<path d="M${X(i)+120} ${Y}H${X(i+1)-120}" stroke="rgba(150,190,240,.18)" stroke-width="3"/><path d="M${X(i)+120} ${Y}H${X(i)+120+(X(i+1)-X(i)-240)*a}" stroke="${STEPS[i+1][4]}" stroke-width="3"/>`;
+  if(a>.95) svg+=packets(P,3,.45,STEPS[i+1][4],1,5,i*.2);}
+ h+=`<svg class="abs" style="left:0;top:0" width="1920" height="1080">${svg}</svg>`;
+ STEPS.forEach(([n,l,sub,ch,col],i)=>{const s=bt(i+1);const on=S.t>=s;const cur=on&&S.t<bt(i+2);
+  h+=`<div class="abs" style="left:${X(i)-150}px;top:${Y-120}px;width:300px;text-align:center;opacity:${.25+.75*ap(s,.6)}">
+   <div style="display:flex;justify-content:center;transform:scale(${on?1+.08*Math.max(0,1-(S.t-s)/0.6)*Math.sin((S.t-s)*10):1})">${icBox(n,on?col:'#3a5070',140)}</div>
+   <div style="font:800 34px 'Inter Display';margin-top:24px;color:${on?C.ink:C.dim}">${i+1}. ${l}</div>
+   <div style="font:600 23px Inter;color:${on?col:C.dim};margin-top:6px">${sub}</div>
+   <div style="margin-top:16px;display:flex;flex-wrap:wrap;justify-content:center;gap:0">${ch.map((c,j)=>`<span class="chip" style="font-size:17px;padding:6px 11px;margin:4px;${pop(s+.6+j*.25,.4)};border-color:${col}66;color:${col}">${c}</span>`).join('')}</div></div>`;
+  if(cur) h+=`<div class="abs" style="left:${X(i)-160}px;top:${Y-140}px;width:320px;height:420px;border-radius:26px;border:2px solid ${col}55;box-shadow:0 0 50px ${col}22;opacity:${ap(s,.5)}"></div>`;
+ });
+ // mapping to exam domains
+ const m=ap(bt(6),.7);
+ const D=[[0,1,'Prepare the data',C.cy],[2,2,'Model the data',C.pu],[3,3,'Visualize & analyze',C.am],[4,4,'Manage & secure',C.gr]];
+ D.forEach(([a,b,l,col],i)=>{const x1=X(a)-140,x2=X(b)+140;const k=ap(bt(6)+.4+i*.35,.6);
+  h+=`<div class="abs" style="left:${x1}px;top:840px;width:${x2-x1}px;opacity:${m*k}"><div style="height:14px;border:3px solid ${col};border-top:none;border-radius:0 0 12px 12px"></div><div style="text-align:center;font:800 26px 'Inter Display';color:${col};margin-top:12px">${l}</div></div>`});
+ h+=`<div class="abs" style="left:0;right:0;top:960px;text-align:center;font:700 26px Inter;color:${C.mut};opacity:${ap(bt(6)+2,.6)}">The five steps of the job are the four skill areas of the exam</div>`;
+ return h+chrome(1,IP);
+};
+
+// 4 · REAL SOFTWARE — Power BI Desktop
+const RV={canvas:[135,160,1443,812],panes:[[1672,168,34,104,'Filters'],[1705,168,182,500,'Visualizations'],[1886,168,32,90,'Data']]};
+const shotBox=(src,s,o,ox=260,oy=170,w=1400)=>`<div class="abs" style="left:${ox}px;top:${oy}px;width:${w}px;height:${w*1032/1920}px;border-radius:18px;overflow:hidden;box-shadow:0 40px 100px rgba(0,0,0,.6),0 0 0 2px rgba(120,170,240,.35);opacity:${o};transform:scale(${.96+.04*eo(clamp((S.t-s)/.8))})"><img src="${src}" style="width:100%;height:100%;display:block"></div>`;
+// highlight a region of the screenshot (coords in 1920x1080 screenshot space) with a light 10% dim elsewhere
+// one light 10% dim for the whole screenshot, with a cutout per highlight (coords in 1920x1032 screenshot space)
+const dimHoles=(R,ox=260,oy=170,W=1400)=>{const k=W/1920,Hh=W*1032/1920;const o=Math.max(0,...R.map(r=>r[4]));if(o<=0)return '';
+ let d=`M0 0H${W}V${Hh}H0Z`;R.filter(r=>r[4]>0).forEach(([x,y,w,h])=>{d+=`M${x*k-6} ${y*k-6}h${w*k+12}v${h*k+12}h${-(w*k+12)}Z`});
+ return `<svg class="abs" style="left:${ox}px;top:${oy}px" width="${W}" height="${Hh}"><path d="${d}" fill="rgba(0,0,0,${.10*o})" fill-rule="evenodd"/></svg>`};
+const spot=(x,y,w,h2,o,label,col=C.am,ox=260,oy=170,W=1400,side='below')=>{if(o<=0)return '';const k=W/1920;const X=ox+x*k,Y=oy+y*k,WW=w*k,HH=h2*k;
+ let g=`<div class="abs" style="left:${X-6}px;top:${Y-6}px;width:${WW+12}px;height:${HH+12}px;border:4px solid ${col};border-radius:12px;box-shadow:0 0 30px ${col}88;opacity:${o}"></div>`;
+ if(label){let ly=Y+HH+18,lx=X,tr='';if(side=='inside'){ly=Y+24;lx=X+24}else if(side=='above'){ly=Y-62}else if(side=='left'){ly=Y+HH/2-24;lx=X-18;tr='translateX(-100%)'}else if(side=='right'){ly=Y+HH/2-24;lx=X+WW+18}
+  g+=`<div class="abs" style="left:${lx}px;top:${ly}px;opacity:${o};transform:${tr} translateY(${(1-o)*10}px)"><span style="display:inline-block;padding:10px 18px;border-radius:12px;background:${col};color:#0a0f1c;font:800 22px 'Inter Display';white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.45)">${label}</span></div>`}
+ return g;};
+SC.preal=(p,t)=>{
+ let h=BG;
+ h+=`<div class="abs" style="left:260px;top:100px;${inn(.1)}"><span class="kick">The real thing</span><span style="font:800 40px 'Inter Display';margin-left:22px">Power BI Desktop</span><span class="chip grn" style="margin-left:20px;font-size:20px;vertical-align:6px">Free · Windows</span></div>`;
+ const sw=S.t<bt(2)-.1?0:1; // 0 = start screen, 1 = report view
+ const a=ap(.3,.8);
+ if(!sw){
+  h+=shotBox('img/home_clean.png',.3,a);
+  const out=1-ap(bt(2)-.4,.3);
+  const HS=[[264,122,128,128,ap(bt(1)+.3,.5)*out,'Blank report',C.am,'below'],[560,122,128,128,ap(bt(1)+1.6,.5)*out,'Excel workbook',C.gr,'below'],[708,122,128,128,ap(bt(1)+2.6,.5)*out,'SQL Server',C.cy,'above']];
+  h+=dimHoles(HS);HS.forEach(([x,y,w,hh,o,l,c,sd])=>{h+=spot(x,y,w,hh,o,l,c,260,170,1400,sd)});
+ } else {
+  h+=shotBox('img/report_view.png',bt(2),ap(bt(2),.7));
+  const HS=[[...RV.canvas,ap(bt(2)+.9,.5)*(1-ap(bt(3)-.2,.3)),'Report canvas: your visuals go here',C.am,'inside']];
+  RV.panes.forEach(([x,y,w,hh,l],i)=>HS.push([x,y,w,hh,ap(bt(3)+.5+i*1.1,.5)*(1-ap(bt(4)-.2,.3)),l,[C.cy,C.pu,C.gr][i],['left','left','right'][i]]));
+  h+=dimHoles(HS);HS.forEach(([x,y,w,hh,o,l,c,sd])=>{h+=spot(x,y,w,hh,o,l,c,260,170,1400,sd)});
+ }
+ const o5=ap(bt(4),.6);
+ h+=`<div class="abs" style="left:0;right:0;top:${170+1400*1032/1920+14}px;display:flex;justify-content:center;gap:18px;opacity:${o5}">${[['check','Real clicks',C.gr],['chart','Real results',C.cy],['alert','Real errors, and the fixes',C.am]].map(([n,l,c],i)=>`<div class="card" style="padding:16px 26px;display:flex;gap:14px;align-items:center;border-color:${c}99;${pop(bt(4)+.3+i*.6,.5)}">${ic(n,30,c)}<span style="font:800 26px 'Inter Display'">${l}</span></div>`).join('')}</div>`;
+ return h+chrome(1,IP);
+};
+
+// 5 · THE EXAM
+const ring=(cx,cy,r,k,col,w=16)=>{const L=2*Math.PI*r;return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="rgba(150,190,240,.14)" stroke-width="${w}"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${L}" stroke-dashoffset="${L*(1-k)}" transform="rotate(-90 ${cx} ${cy})"/>`};
+SC.pexam=(p,t)=>{
+ let h=BG+head('The exam','PL-300: Microsoft Power BI Data Analyst');
+ h+=`<div class="abs" style="left:0;right:0;top:250px;text-align:center;${inn(bt(1),.6)}"><span class="chip amb" style="font-size:26px;padding:12px 24px">${ic('cap',26,C.aml)} Earns: Microsoft Certified · Power BI Data Analyst Associate</span></div>`;
+ const k1=ease((S.t-bt(2)-.2)/1.6), k2=ease((S.t-bt(2)-1.6)/1.6);
+ const tile=(x,inner,s,col)=>`<div class="abs card" style="left:${x}px;top:360px;width:380px;height:420px;padding:30px;text-align:center;border-color:${col}88;${inn(s,.6)}">${inner}</div>`;
+ h+=tile(150,`<svg width="320" height="230">${ring(160,115,92,k1,C.cy)}<text x="160" y="128" text-anchor="middle" font-family="Inter Display" font-weight="900" font-size="64" fill="#e6eef8">${Math.round(100*k1)}</text><text x="160" y="160" text-anchor="middle" font-family="Inter" font-weight="600" font-size="20" fill="#9fb6d3">minutes</text></svg><div style="font:800 30px 'Inter Display';margin-top:20px">Exam time</div><div style="font:500 22px Inter;color:${C.mut};margin-top:8px">100 minutes</div>`,bt(2),C.cy);
+ h+=tile(570,`<svg width="320" height="230">${ring(160,115,92,.7*k2,C.gr)}<text x="160" y="128" text-anchor="middle" font-family="Inter Display" font-weight="900" font-size="64" fill="#e6eef8">${Math.round(700*k2)}</text><text x="160" y="160" text-anchor="middle" font-family="Inter" font-weight="600" font-size="20" fill="#9fb6d3">out of 1,000</text></svg><div style="font:800 30px 'Inter Display';margin-top:20px">To pass</div><div style="font:500 22px Inter;color:${C.mut};margin-top:8px">700 or more</div>`,bt(2)+1.2,C.gr);
+ h+=tile(990,`<div style="display:flex;justify-content:center;margin-top:24px">${icBox('msg',C.am,130)}</div><div style="font:800 30px 'Inter Display';margin-top:40px">Scenario questions</div><div style="font:500 22px/1.4 Inter;color:${C.mut};margin-top:8px">A business problem.<br>You decide what to do.</div>`,bt(3),C.am);
+ h+=tile(1410-20,`<div style="display:flex;justify-content:center;margin-top:24px">${icBox('refresh',C.pu,130)}</div><div style="font:800 30px 'Inter Display';margin-top:40px">Renew every year</div><div style="font:500 22px/1.4 Inter;color:${C.mut};margin-top:8px">Free online assessment.<br>Price varies by country.</div>`,bt(4),C.pu);
+ h+=`<div class="abs" style="left:0;right:0;top:830px;text-align:center;${inn(bt(3)+3,.6)}"><span style="font:700 30px 'Inter Display'">This course teaches <span class="hl">judgement</span>, not just where to click.</span></div>`;
+ return h+chrome(2,IP);
+};
+
+// 6 · DOMAINS
+SC.pdomains=(p,t)=>{
+ let h=BG;
+ h+=`<div class="abs" style="left:0;right:0;top:104px;text-align:center;${inn(.1)}"><div class="kick">Skills measured as of April 20, 2026</div><div class="h2" style="margin-top:12px">${words('Four skill areas',.25)}</div></div>`;
+ const D=[['plug','Prepare the data','25–30%',30,['Get or connect to data','Profile and clean','Transform and load'],C.cy,'P'],['tree','Model the data','25–30%',30,['Design the model','DAX calculations','Optimize performance'],C.pu,'M'],['chart','Visualize and analyze the data','25–30%',30,['Create reports','Usability and storytelling','Patterns and trends'],C.am,'V'],['shield','Manage and secure Power BI','15–20%',20,['Workspaces and assets','Secure and govern'],C.gr,'S']];
+ D.forEach(([n,l,w,v,sub,col,code],i)=>{const s=bt(i+1);const k=ease((S.t-s-.3)/1.3);const y=250+i*158;const on=S.t>=s;
+  h+=`<div class="abs" style="left:170px;top:${y}px;width:1580px;display:flex;align-items:center;gap:30px;opacity:${.18+.82*ap(s,.5)}">${icBox(n,on?col:'#3a5070',96)}<div style="flex:1"><div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font:800 34px 'Inter Display'">${l}</span><span style="font:900 38px 'Inter Display';color:${col}">${w}</span></div>
+   <div style="margin-top:12px;height:20px;border-radius:10px;background:rgba(150,190,240,.12)"><div style="height:20px;border-radius:10px;width:${k*v/30*100}%;background:linear-gradient(90deg,${col}aa,${col})"></div></div>
+   <div style="margin-top:8px">${sub.map((x,j)=>`<span class="chip" style="font-size:17px;padding:5px 12px;border-color:${col}55;color:${col};${pop(s+.9+j*.3,.4)}">${x}</span>`).join('')}</div></div></div>`});
+ const c=Math.round(78*ease((S.t-bt(5)-.2)/1.6));
+ h+=`<div class="abs" style="left:0;right:0;top:900px;display:flex;justify-content:center;gap:26px;align-items:center;${inn(bt(5),.6)}"><span style="font:900 64px 'Inter Display';color:${C.aml}">${c}</span><span style="font:700 30px 'Inter Display'">skills, each mapped to a lesson</span><span class="mono" style="font:800 26px 'DejaVu Sans Mono';padding:10px 18px;border-radius:12px;border:2px solid ${C.am};color:${C.aml};${pop(bt(5)+2.5,.5)}">M2.2</span><span style="font:600 22px Inter;color:${C.mut};${pop(bt(5)+2.8,.5)}">← code on screen</span></div>`;
+ return h+chrome(2,IP);
+};
+
+// 7 · WHAT'S NEW
+SC.pnew=(p,t)=>{
+ let h=BG+head('Up to date','Newer skills on the current exam');
+ const N=[['spark','Copilot in Power BI','Narratives, new pages, model summaries',C.pu],['calc','Visual calculations','DAX that runs on the visual itself',C.cy],['layers','Direct Lake','From Microsoft Fabric',C.gr],['receipt','Paginated reports','When pixel-perfect pages win',C.am]];
+ N.forEach(([n,l,d,col],i)=>{const s=bt(1)+i*1.6;h+=`<div class="abs card" style="left:${150+i*412}px;top:330px;width:380px;height:360px;padding:34px;border-color:${col}88;${pop(s,.6)}">${icBox(n,col,96)}<div style="font:800 32px/1.15 'Inter Display';margin-top:30px">${l}</div><div style="font:500 23px/1.4 Inter;color:${C.mut};margin-top:12px">${d}</div></div>`});
+ h+=`<div class="abs" style="left:0;right:0;top:760px;text-align:center;${inn(bt(2),.6)}"><div class="card" style="display:inline-flex;gap:20px;align-items:center;padding:24px 36px;border-color:rgba(255,181,71,.6)">${ic('tag',36,C.am)}<span style="font:700 30px 'Inter Display'">Paid licence needed? <span style="color:${C.aml}">We say so up front</span>, then show it working for real.</span></div></div>`;
+ return h+chrome(2,IP);
+};
+
+// 8 · THE PATH — 9 masterclasses
+const MCS=[['Foundations','1–4',C.cy],['Get data','5–8',C.cy],['Power Query','9–14',C.cy],['Data modelling','15–19',C.pu],['DAX demystified','20–28',C.pu],['Build reports','29–34',C.am],['Story & analysis','35–40',C.am],['Manage & secure','41–44',C.gr],['Capstone & exam','45–48',C.aml]];
+SC.pmap=(p,t)=>{
+ let h=BG+head('The path','9 masterclasses · 48 lessons');
+ const pos=i=>{const r=Math.floor(i/5),c=i%5;const cc=r==0?c:4-c;return [230+cc*365,r==0?380:690]};
+ const grp=[[0],[1,2],[3,4],[5,6],[7],[8]];
+ const act=i=>{let s=99;grp.forEach((g,j)=>{if(g.includes(i))s=bt(j+1)});return s};
+ let svg='';
+ for(let i=0;i<8;i++){const [x1,y1]=pos(i),[x2,y2]=pos(i+1);const a=ease((S.t-act(i+1)+.2)/.8);
+  const d=i==4?`M${x1} ${y1+80} C ${x1+180} ${y1+80}, ${x2+180} ${y2-80}, ${x2} ${y2-80}`:`M${x1+(x2>x1?150:-150)} ${y1}L${x2+(x2>x1?-150:150)} ${y2}`;
+  svg+=`<path d="${d}" fill="none" stroke="rgba(150,190,240,.16)" stroke-width="4"/><path d="${d}" fill="none" stroke="${MCS[i+1][2]}" stroke-width="4" pathLength="1" stroke-dasharray="1" stroke-dashoffset="${1-a}"/>`;}
+ h+=`<svg class="abs" style="left:0;top:0" width="1920" height="1080">${svg}</svg>`;
+ MCS.forEach(([l,les,col],i)=>{const [x,y]=pos(i);const s=act(i);const on=S.t>=s;const cur=on&&(S.t<s+3.5);
+  h+=`<div class="abs card" style="left:${x-150}px;top:${y-80}px;width:300px;height:160px;padding:22px 24px;border-color:${on?col:'rgba(120,170,240,.18)'};box-shadow:${cur?`0 0 40px ${col}55`:'none'};opacity:${.35+.65*ap(s,.5)};transform:scale(${on?1+.06*Math.exp(-3*(S.t-s))*Math.sin((S.t-s)*9):1})">
+   <div style="display:flex;justify-content:space-between;align-items:center"><span class="mono" style="font:800 22px 'DejaVu Sans Mono';color:${on?col:C.dim}">MC${i+1}</span><span style="font:600 18px Inter;color:${C.mut}">Lessons ${les}</span></div>
+   <div style="font:800 29px/1.15 'Inter Display';margin-top:18px;color:${on?C.ink:C.dim}">${l}</div></div>`});
+ h+=`<div class="abs" style="left:0;right:0;top:880px;text-align:center;${inn(bt(7),.6)}"><span class="chip grn" style="font-size:28px;padding:14px 28px">${ic('check',26,C.grl)} Nothing assumed · every idea explained before it's used</span></div>`;
+ return h+chrome(3,IP);
+};
+
+// 9 · STORY — Tidewell Global
+SC.pstory=(p,t)=>{
+ let h=BG;
+ const lo=ap(bt(1),.8);
+ h+=`<div class="abs" style="left:0;right:0;top:110px;text-align:center;opacity:${lo};transform:translateY(${(1-lo)*20}px)"><div style="display:inline-flex;gap:22px;align-items:center">${icBox('wave',C.cy,96)}<div style="text-align:left"><div style="font:900 64px 'Inter Display';letter-spacing:.06em">TIDEWELL GLOBAL</div><div style="font:600 24px Inter;color:${C.mut}">Fictional company · outdoor and home goods</div></div></div>
+  <div style="margin-top:22px">${['North America','Europe','Africa','Asia-Pacific'].map((r,i)=>`<span class="chip" style="font-size:22px;padding:8px 18px;${pop(bt(1)+1.4+i*.35,.45)}">${ic('globe',20,C.cyl)} ${r}</span>`).join('')}</div></div>`;
+ const fix=ease((S.t-bt(3)-.3)/1.6);
+ const M=[['db','Sales database',C.cy,-6,560,480],['table','Budget workbook',C.gr,5,1010,450],['folder','Monthly CSV files',C.am,-4,700,690],['msg','Campaign feed',C.pu,7,1180,670]];
+ const T=[[960,520],[560,650],[1360,650],[960,740]];
+ M.forEach(([n,l,col,rot,x,y],i)=>{const s=bt(2)+1.2+i*1.1;const fx2=x+(T[i][0]-x)*fix, fy=y+(T[i][1]-y)*fix;const r2=rot*(1-fix);
+  h+=`<div class="abs card" style="left:${fx2-150}px;top:${fy-60}px;width:300px;padding:20px 22px;display:flex;gap:16px;align-items:center;transform:rotate(${r2}deg);opacity:${ap(s,.5)};border-color:${fix>.5?col+'aa':'rgba(248,113,113,.6)'}">${icBox(n,col,60)}<div><div style="font:800 24px 'Inter Display'">${l}</div><div style="font:600 17px Inter;color:${fix>.5?C.grl:C.rdl};margin-top:4px">${fix>.5?'cleaned · related':'doesn’t match'}</div></div></div>`});
+ if(fix>0){let svg='';[[0,1],[0,2],[0,3]].forEach(([a,b])=>{svg+=`<path d="M${T[a][0]} ${T[a][1]}L${T[b][0]} ${T[b][1]}" stroke="${C.cy}" stroke-opacity="${.6*fix}" stroke-width="3" stroke-dasharray="8 8" stroke-dashoffset="${-t*30}"/>`});h=h.replace(/(<div class="abs card")/,`<svg class="abs" style="left:0;top:0" width="1920" height="1080">${svg}</svg>$1`);}
+ h+=`<div class="abs" style="left:0;right:0;top:300px;text-align:center;opacity:${ap(bt(2),.5)*(1-fix)}"><span style="font:800 30px 'Inter Display';color:${C.rdl}">You're the new data analyst. The data is a mess.</span></div>`;
+ const b=ap(bt(4),.7);
+ h+=`<div class="abs card" style="left:560px;top:860px;width:800px;padding:22px 30px;display:flex;gap:20px;align-items:center;justify-content:center;border-color:rgba(52,211,153,.8);box-shadow:0 0 50px rgba(52,211,153,.2);opacity:${b};transform:scale(${.92+.08*back(clamp((S.t-bt(4))/.7))})">${ic('users',40,C.gr)}<span style="font:800 34px 'Inter Display'">Final lesson: the board sees <span style="color:${C.grl}">one number</span></span></div>`;
+ return h+chrome(4,IP);
+};
+
+// 10 · INSIDE EVERY LESSON — rhythm + Filter Lens preview
+const LROWS=[['Europe','Tents',420],['Africa','Lamps',180],['Europe','Chairs',310],['Asia-Pacific','Tents',260],['North America','Lamps',390],['Europe','Lamps',510],['Africa','Chairs',140],['North America','Tents',470]];
+SC.pinside=(p,t)=>{
+ let h=BG;
+ h+=`<div class="abs" style="left:110px;top:110px;${inn(.1)}"><div class="kick">Inside every lesson</div><div class="h2" style="margin-top:10px;font-size:44px">${words('The same clear rhythm',.25)}</div></div>`;
+ const R=[['alert','A real business problem',bt(1)],['bulb','Simple idea, then precise detail',bt(2)],['eye','Animations show what happens inside',bt(3)],['pause','Watch it in Power BI, then pause and try',bt(4)],['wrench','Common mistakes, made and fixed',bt(5)],['target','Exam angle + knowledge check',bt(6)]];
+ R.forEach(([n,l,s],i)=>{const on=S.t>=s;h+=`<div class="abs" style="left:110px;top:${270+i*112}px;width:700px;display:flex;gap:22px;align-items:center;opacity:${.25+.75*ap(s,.5)}">${icBox(n,on?C.am:'#3a5070',72)}<span style="font:700 29px 'Inter Display';color:${on?C.ink:C.dim}">${l}</span></div>`;
+  if(i<5)h+=`<div class="abs" style="left:145px;top:${270+i*112+74}px;width:2px;height:38px;background:${S.t>=R[i+1][2]?C.am:'rgba(150,190,240,.18)'}"></div>`});
+ // Filter Lens mini demo
+ const L0=bt(3)-.2, o=ap(L0,.6);
+ const sel=S.t>=bt(3)+2.2; const k=ease((S.t-bt(3)-2.2)/.8);
+ const tot=LROWS.reduce((a,r)=>a+r[2],0), eu=LROWS.filter(r=>r[0]=='Europe').reduce((a,r)=>a+r[2],0);
+ const shown=Math.round(sel?tot+(eu-tot)*k:tot);
+ h+=`<div class="abs card" style="left:930px;top:250px;width:880px;padding:30px;opacity:${o};transform:translateY(${(1-o)*24}px)">
+  <div style="display:flex;justify-content:space-between;align-items:center"><span class="kick" style="color:${C.cyl}">Filter Lens preview</span>
+   <span style="display:inline-flex;gap:10px;align-items:center;padding:8px 16px;border-radius:10px;border:2px solid ${sel?C.am:'rgba(150,190,240,.3)'};background:${sel?'rgba(255,181,71,.12)':'transparent'};font:700 20px Inter">${ic('filter',20,sel?C.am:C.mut)} Region: ${sel?'Europe':'All'}</span></div>
+  <div style="margin-top:20px;font:700 17px Inter;color:${C.mut};display:grid;grid-template-columns:1fr 1fr 120px;padding:0 14px 8px;border-bottom:1px solid rgba(150,190,240,.2)"><span>Region</span><span>Product</span><span style="text-align:right">Sales</span></div>
+  ${LROWS.map(([r,pn,v],i)=>{const keep=r=='Europe';const a=sel&&!keep?1-.82*k:1;return `<div style="display:grid;grid-template-columns:1fr 1fr 120px;padding:9px 14px;font:600 21px Inter;opacity:${a};border-radius:8px;background:${sel&&keep?`rgba(255,181,71,${.12*k})`:'transparent'}"><span>${r}</span><span style="color:${C.mut}">${pn}</span><span class="mono" style="text-align:right">${v}</span></div>`}).join('')}
+  <div style="margin-top:18px;padding:16px 20px;border-radius:14px;background:rgba(76,201,240,.08);border:1px solid rgba(76,201,240,.35);display:flex;justify-content:space-between;align-items:center"><span class="mono" style="font:700 22px 'DejaVu Sans Mono';color:${C.cyl}">Total Sales = SUM ( Sales[Amount] )</span><span style="font:900 40px 'Inter Display';color:${sel?C.aml:C.ink}">${shown.toLocaleString('en-US')}</span></div>
+  <div style="margin-top:12px;font:600 19px Inter;color:${C.mut};opacity:${ap(bt(3)+3.4,.5)}">The slicer leaves only Europe's rows, so the measure adds just those.</div></div>`;
+ return h+chrome(5,IP);
+};
+
+// 11 · WHAT YOU NEED
+SC.pneed=(p,t)=>{
+ let h=BG+head('Before you start','What you need');
+ const N=[['win','Windows PC + Power BI Desktop','Free · we install it together in lesson 3',C.cy,bt(1)],['laptop','On a Mac?','Use a Windows virtual machine: Desktop runs only on Windows',C.am,bt(2)],['users','Power BI service','Work or school account · a free trial covers most of it',C.pu,bt(3)],['heart','No experience needed','Curiosity, and about one masterclass a week',C.gr,bt(4)]];
+ N.forEach(([n,l,d,col,s],i)=>{const c=i%2,r=Math.floor(i/2);h+=`<div class="abs card" style="left:${190+c*790}px;top:${300+r*300}px;width:750px;height:260px;padding:36px;display:flex;gap:30px;align-items:center;border-color:${col}88;${inn(s,.6)}">${icBox(n,col,110)}<div><div style="font:800 34px/1.15 'Inter Display'">${l}</div><div style="font:500 25px/1.4 Inter;color:${C.mut};margin-top:12px">${d}</div></div></div>`});
+ return h+chrome(6,IP);
+};
+
+// 12 · HOW TO STUDY
+SC.pstudy=(p,t)=>{
+ let h=BG+head('How to study','Get the most from this course');
+ const S2=[['play','Watch in order','Each lesson builds on the one before'],['pause','Pause and practice','Doing is what makes it stick'],['target','Find your weak spots','Knowledge checks and practice exams point you to the exact lesson'],['receipt','Use the description','Steps, formulas and queries for every lesson']];
+ S2.forEach(([n,l,d],i)=>{h+=`<div class="abs card" style="left:300px;top:${270+i*170}px;width:1320px;height:145px;padding:24px 40px;display:flex;gap:34px;align-items:center;${inn(bt(i+1),.6)}"><div style="font:900 52px 'Inter Display';color:${C.am};width:50px">${i+1}</div>${icBox(n,C.cy,84)}<div><div style="font:800 34px 'Inter Display'">${l}</div><div style="font:500 25px Inter;color:${C.mut};margin-top:6px">${d}</div></div></div>`});
+ return h+chrome(6,IP);
+};
+
+// 13 · CTA — Lesson 1
+SC.pcta=(p,t)=>{
+ let h=BG+`<div class="abs" style="inset:0;background:radial-gradient(900px 520px at 50% 40%,rgba(76,201,240,.14),transparent 70%)"></div>`;
+ h+=`<div class="abs" style="left:0;right:0;top:130px;text-align:center;${inn(.2)}"><div class="kick">Next · Lesson 1</div><div class="h2" style="margin-top:12px">Data to decisions</div></div>`;
+ const W2=[['Data','raw facts',C.cy],['Information','facts with context',C.pu],['Insight','what to do about it',C.am]];
+ W2.forEach(([w,d,col],i)=>{const s=.9+i*1.3;h+=`<div class="abs card" style="left:${270+i*480}px;top:330px;width:420px;height:230px;padding:30px;text-align:center;border-color:${col}99;${pop(s,.6)}"><div style="font:900 52px 'Inter Display';color:${col}">${w}</div><div style="font:600 25px Inter;color:${C.mut};margin-top:16px">${d}</div></div>`;
+  if(i<2)h+=`<div class="abs" style="left:${690+i*480}px;top:420px;width:60px;text-align:center;font:800 44px Inter;color:${C.dim};opacity:${ap(s+.6,.4)}">→</div>`});
+ h+=`<div class="abs" style="left:0;right:0;top:660px;display:flex;justify-content:center;gap:28px">${[['thumb','Like',C.cy],['share','Share',C.gr],['play','Subscribe',C.rd]].map(([n,l,col],i)=>`<div class="card" style="padding:22px 40px;display:flex;gap:16px;align-items:center;border-color:${col}aa;${pop(bt(1)+.6+i*1.2,.55)}">${ic(n,38,col)}<span style="font:800 36px 'Inter Display'">${l}</span></div>`).join('')}</div>`;
+ h+=`<div class="abs" style="left:0;right:0;top:860px;text-align:center;font:800 46px 'Inter Display';color:${C.aml};${inn(bt(2),.7)}">Let's get started.</div>`;
+ return h+chrome(6,IP);
+};

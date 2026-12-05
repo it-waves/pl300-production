@@ -1,0 +1,45 @@
+Start here: the complete PL-300 Power BI Data Analyst course. This intro explains what a Power BI data analyst does, how the PL-300 exam works, and how this course takes you from zero experience to exam-ready, one lesson at a time.
+
+WHAT YOU'LL LEARN IN THIS COURSE
+• Connect to and clean real business data with Power Query
+• Build a star-schema semantic model and write DAX with confidence
+• Design clear, interactive reports and find patterns and trends
+• Publish, share and secure your work in the Power BI service, including row-level security
+• Newer exam skills: Copilot in Power BI, visual calculations, Direct Lake and paginated reports
+
+THE PL-300 EXAM
+• Earns: Microsoft Certified: Power BI Data Analyst Associate
+• 100 minutes · passing score 700 (out of 1,000)
+• Mostly scenario questions
+• Price varies by country · free yearly renewal online
+• Follows the official study guide (skills measured as of April 20, 2026):
+  – Prepare the data (25–30%)
+  – Model the data (25–30%)
+  – Visualize and analyze the data (25–30%)
+  – Manage and secure Power BI (15–20%)
+
+THE COURSE PATH · 9 masterclasses, 48 lessons
+1. Foundations of analytics and Power BI (Lessons 1–4)
+2. Get or connect to data (5–8)
+3. Power Query: profile, clean, transform (9–14)
+4. Data modelling (15–19)
+5. DAX demystified (20–28)
+6. Building reports (29–34)
+7. Storytelling, usability and analysis (35–40)
+8. Manage and secure Power BI (41–44)
+9. Capstone project and exam mastery (45–48)
+
+YOUR STORY: Tidewell Global
+You join Tidewell Global, a fictional company selling outdoor and home goods in four regions, as its new data analyst. Lesson by lesson, you turn messy, scattered data into one trusted, secure model and a report the leadership team uses.
+
+WHAT YOU NEED
+• A Windows computer and Power BI Desktop (free). On a Mac, use a Windows virtual machine.
+• Power BI service lessons need a work or school account; a free trial covers most of them. Paid features (such as Copilot) are flagged before we use them.
+• No experience with Power BI, databases or DAX needed.
+
+HOW TO STUDY
+Watch in order, pause and practice, and use the knowledge checks to find your weak spots. Each lesson's description lists its steps, formulas and queries.
+
+Next: Lesson 1 · Data to decisions: data, information and insight
+
+CHAPTERS

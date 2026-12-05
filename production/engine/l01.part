@@ -1,0 +1,176 @@
+
+// ===== LESSON 01 · DATA TO DECISIONS =====
+const L1C=['Problem','Goals','Concept','Tidewell','Check','4 types','Mistakes','Exam','Recap'];
+const ch1=i=>chrome(i,LBL,L1C);
+// countdown ring for pause beats
+const countdown=(i,x=960,y=900)=>{const b=S.beats[i];if(!b||S.t<b.t0||S.t>b.t1+.3)return '';const d=b.t1-b.t0;const k=clamp((S.t-b.t0)/d);const left=Math.ceil(d*(1-k));
+ return `<div class="abs" style="left:${x-70}px;top:${y-70}px;width:140px;height:140px;opacity:${ap(b.t0,.3)*(1-ap(b.t1,.3))}"><svg width="140" height="140">${ring(70,70,58,1-k,C.am,10)}<text x="70" y="84" text-anchor="middle" font-family="Inter Display" font-weight="900" font-size="44" fill="#ffd28a">${left}</text></svg><div style="text-align:center;font:700 18px Inter;color:${C.aml};margin-top:-6px;letter-spacing:.1em">PAUSE &amp; THINK</div></div>`};
+const ROWS1=Array.from({length:70},(_,i)=>{const r=k=>{const x=Math.sin((i+1)*91.7+k*37.3)*43758.5;return x-Math.floor(x)};const P=['Tents','Lamps','Chairs','Coolers','Backpacks','Rugs'],R=['Europe','Africa','North America','Asia-Pacific'];return [10400+i*3+Math.floor(r(1)*3),`2026-0${1+Math.floor(r(2)*3)}-${String(1+Math.floor(r(3)*27)).padStart(2,'0')}`,P[Math.floor(r(4)*6)],R[Math.floor(r(5)*4)],1+Math.floor(r(6)*4),[189,45,79,129,99,149][Math.floor(r(7)*6)]]});
+
+SC.l1cold=(p,t)=>{
+ let h=BG;
+ // CEO chat
+ h+=`<div class="abs card" style="left:110px;top:170px;width:700px;padding:30px;${inn(.2,.7)}"><div style="display:flex;gap:16px;align-items:center">${icBox('users',C.pu,64)}<div><div style="font:800 26px 'Inter Display'">CEO · Tidewell Global</div><div style="font:600 18px Inter;color:${C.mut}">Today 8:02</div></div></div>
+  <div style="margin-top:26px;padding:20px 24px;border-radius:18px 18px 18px 4px;background:rgba(192,132,252,.12);border:1px solid rgba(192,132,252,.4);font:600 30px/1.35 Inter;${inn(bt(1),.5)}">Sales are down this quarter.<br><b style="color:${C.aml}">Why?</b> And <b style="color:${C.aml}">what should we do</b> about it?</div>
+  <div style="margin-top:18px;display:flex;gap:14px;align-items:center;padding:14px 18px;border-radius:14px;background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.4);${inn(bt(2),.5)}">${ic('table',34,C.gr)}<div><div style="font:700 22px Inter">orders_q3.xlsx</div><div style="font:600 17px Inter;color:${C.mut}">48,000 rows</div></div></div></div>`;
+ // spreadsheet
+ const o=ap(bt(2),.6);const scroll=Math.max(0,S.t-bt(2))*38;
+ const cols=['Order','Date','Product','Region','Qty','Price'];const W=[120,150,140,170,70,90];
+ const hlc=S.t>=bt(3);
+ let rows='';ROWS1.forEach((r,i)=>{const y=i*40-(scroll%40)-(Math.floor(scroll/40)%1)*0;rows+=`<div style="display:flex;height:40px;align-items:center;border-bottom:1px solid rgba(150,190,240,.1);font:600 19px 'DejaVu Sans Mono';color:#c9d7ea">${r.map((c,j)=>`<span style="width:${W[j]}px;padding:0 10px;white-space:nowrap;overflow:hidden">${c}</span>`).join('')}</div>`});
+ h+=`<div class="abs card" style="left:900px;top:170px;width:920px;height:700px;padding:0;overflow:hidden;opacity:${o}">
+  <div style="display:flex;height:52px;align-items:center;background:rgba(76,201,240,.12);border-bottom:1px solid rgba(76,201,240,.35);font:800 19px Inter;color:${C.cyl}">${cols.map((c,j)=>`<span style="width:${W[j]}px;padding:0 10px;${hlc?`color:${C.aml}`:''}">${c}</span>`).join('')}</div>
+  <div style="height:648px;overflow:hidden"><div style="transform:translateY(${-scroll}px)">${rows}</div></div></div>`;
+ h+=`<div class="abs" style="left:900px;top:890px;width:920px;text-align:center;font:800 30px 'Inter Display';opacity:${ap(bt(2)+.5,.5)}">48,000 rows · <span style="color:${C.grl}">every one accurate</span></div>`;
+ // zero answers stamp
+ const s4=clamp((S.t-bt(4))/.5);
+ h+=`<div class="abs" style="left:1130px;top:420px;padding:16px 30px;border:5px solid ${C.rd};border-radius:16px;color:${C.rdl};font:900 54px 'Inter Display';transform:rotate(-8deg) scale(${s4>0?1.6-.6*back(s4):0});opacity:${clamp(s4*2)*(1-ap(bt(5),.5))};background:rgba(20,6,10,.6)">0 answers</div>`;
+ // bridge
+ const b5=ap(bt(5),.7);
+ h+=`<div class="abs" style="left:110px;top:640px;width:700px;display:flex;align-items:center;gap:20px;opacity:${b5}"><div class="card" style="padding:18px 26px;font:800 28px 'Inter Display'">Rows of data</div><svg width="160" height="40"><path d="M10 20H140M124 8l16 12-16 12" stroke="${C.am}" stroke-width="4" fill="none" stroke-dasharray="10 8" stroke-dashoffset="${-t*30}"/></svg><div class="card" style="padding:18px 26px;font:800 28px 'Inter Display';border-color:${C.gr}">A decision</div></div>`;
+ return h+ch1(0);
+};
+
+SC.l1title=(p,t)=>{
+ let h=BG+`<div class="abs" style="inset:0;background:radial-gradient(900px 500px at 50% 35%,rgba(76,201,240,.14),transparent 70%)"></div>`;
+ h+=`<div class="abs" style="left:0;right:0;top:150px;text-align:center"><div class="kick" style="${inn(.1)}">Lesson 01 · Foundations</div><div class="disp" style="font:900 110px/1 'Inter Display';margin-top:22px;letter-spacing:-.02em;${inn(.3,.8,30)}">Data to <span style="color:${C.aml}">decisions</span></div></div>`;
+ const O=[['layers','Tell data, information and insight apart',C.cy],['target','Classify questions into the 4 types of analytics',C.pu],['chart','See where Power BI helps at each step',C.gr]];
+ h+=`<div class="abs" style="left:0;right:0;top:420px;text-align:center;font:700 26px Inter;color:${C.mut};${inn(bt(1),.5)}">By the end of this lesson, you'll be able to:</div>`;
+ O.forEach(([n,l,col],i)=>{h+=`<div class="abs card" style="left:${170+i*540}px;top:500px;width:500px;height:230px;padding:32px;border-color:${col}88;${pop(bt(i+2),.6)}">${icBox(n,col,80)}<div style="font:800 30px/1.25 'Inter Display';margin-top:22px">${l}</div></div>`});
+ h+=`<div class="abs" style="left:0;right:0;top:790px;text-align:center;${inn(bt(4)+2.5,.6)}"><span class="chip grn" style="font-size:24px;padding:10px 22px">Prerequisites: none · we start from zero</span></div>`;
+ return h+ch1(1);
+};
+
+SC.l1weather=(p,t)=>{
+ let h=BG+head('Analogy','Data → information → insight');
+ const col=(x,kick,title,col,s,inner)=>`<div class="abs card" style="left:${x}px;top:280px;width:520px;height:560px;padding:32px;border-color:${S.t>=s?col:'rgba(120,170,240,.2)'};${inn(s,.6)}"><div class="kick" style="color:${col}">${kick}</div><div style="font:800 34px 'Inter Display';margin-top:8px">${title}</div>${inner}</div>`;
+ const temps=[81,83,86,90,94,92,88,85];const k1=S.t-bt(1);
+ let tl='';temps.forEach((v,i)=>{const a=ap(bt(1)+.4+i*.45,.4);tl+=`<div style="display:flex;justify-content:space-between;font:600 24px 'DejaVu Sans Mono';padding:6px 0;opacity:${a};border-bottom:1px solid rgba(150,190,240,.1)"><span style="color:${C.mut}">${String(8+i).padStart(2,'0')}:00</span><span>${v}°</span></div>`});
+ h+=col(110,'Data','Raw readings',C.cy,bt(1),`<div style="margin-top:20px">${tl}</div>`);
+ const bh=[62,70,96,74,68,66,64];
+ let bars2='';bh.forEach((v,i)=>{const k=ease((S.t-bt(2)-.3-i*.08)/.8);bars2+=`<rect x="${20+i*60}" y="${200-v*1.6*k}" width="40" height="${v*1.6*k}" rx="6" fill="${i==2?C.am:C.cyl}" opacity="${i==2?1:.7}"/>`});
+ h+=col(700,'Information','Summarized, in context',C.pu,bt(2),`<svg width="440" height="210" style="margin-top:22px">${bars2}<text x="${20+2*60+20}" y="${200-96*1.6-10}" text-anchor="middle" fill="${C.aml}" font-family="Inter" font-weight="800" font-size="16" opacity="${ap(bt(2)+2.5,.4)}">Tue</text></svg><div style="font:700 25px/1.35 Inter;margin-top:16px">Weekly average: <span style="color:${C.aml}">90°</span><br>Tuesday: hottest in <span style="color:${C.aml}">10 years</span></div>`);
+ h+=col(1290,'Insight','So what? Act on it',C.gr,bt(3),`<div style="display:flex;gap:18px;align-items:center;margin-top:30px">${icBox('alert',C.am,76)}<div style="font:800 28px 'Inter Display'">Heatwave coming</div></div><svg width="440" height="60" style="margin:10px 0"><path d="M40 10V50M28 38l12 12 12-12" stroke="${C.gr}" stroke-width="4" fill="none"/></svg><div style="display:flex;gap:18px;align-items:center">${icBox('building',C.gr,76)}<div style="font:800 28px/1.25 'Inter Display'">Stock coolers &amp; fans in southern stores</div></div>`);
+ [0,1].forEach(i=>{h+=`<svg class="abs" style="left:${630+i*590}px;top:540px;opacity:${ap(bt(i+2),.5)}" width="70" height="40"><path d="M5 20H55M42 8l14 12-14 12" stroke="${C.am}" stroke-width="4" fill="none"/></svg>`});
+ h+=`<div class="abs" style="left:0;right:0;top:880px;text-align:center;${inn(bt(4),.6)}"><span style="font:800 34px 'Inter Display'">Each step adds <span class="hl">meaning</span></span></div>`;
+ return h+ch1(2);
+};
+
+SC.l1dik=(p,t)=>{
+ let h=BG+head('At Tidewell','The same path, with real orders');
+ // DATA panel
+ const on1=S.t>=bt(1);
+ const rr=[[10431,'Mar 3','Lamps','Africa',1],[10432,'Mar 3','Tents','Europe',2],[10433,'Mar 3','Chairs','Asia-Pacific',4],[10434,'Mar 4','Tents','North America',1],[10435,'Mar 4','Coolers','Europe',3]];
+ h+=`<div class="abs card" style="left:90px;top:270px;width:560px;height:560px;padding:28px;border-color:${on1?C.cy:'rgba(120,170,240,.2)'};${inn(bt(1)-.3,.6)}"><div class="kick" style="color:${C.cy}">Data</div><div style="font:800 30px 'Inter Display';margin:6px 0 18px">Raw, recorded facts</div>
+  ${rr.map((r,i)=>{const hl=i==1;return `<div style="display:grid;grid-template-columns:90px 80px 100px 150px 40px;padding:10px 12px;border-radius:10px;font:600 18px 'DejaVu Sans Mono';margin-bottom:6px;background:${hl?`rgba(255,181,71,${.16*ap(bt(1)+1,.5)})`:'rgba(150,190,240,.05)'};border:1px solid ${hl?`rgba(255,181,71,${.7*ap(bt(1)+1,.5)})`:'transparent'}">${r.map(c=>`<span>${c}</span>`).join('')}</div>`}).join('')}
+  <div style="font:700 22px Inter;color:${C.mut};margin-top:20px;opacity:${ap(bt(4),.5)}">Answers: <b style="color:${C.rdl}">nothing yet</b></div></div>`;
+ // INFORMATION panel
+ const k2=ease((S.t-bt(2)-.4)/1.2);const reg=[['Europe',1500,1240],['N. America',1380,1410],['Asia-Pacific',960,990],['Africa',610,640]];
+ let svg='';reg.forEach(([n,f,m],i)=>{const y=40+i*92;svg+=`<text x="0" y="${y+30}" fill="#c9d7ea" font-family="Inter" font-weight="700" font-size="19">${n}</text><rect x="140" y="${y+6}" width="${f/1600*340*k2}" height="22" rx="5" fill="${C.cyl}" opacity=".45"/><rect x="140" y="${y+32}" width="${m/1600*340*k2}" height="22" rx="5" fill="${i==0?C.am:C.pu}"/><text x="${150+m/1600*340*k2}" y="${y+50}" fill="${i==0?C.aml:'#c9d7ea'}" font-family="Inter" font-weight="800" font-size="17" opacity="${k2}">${m.toLocaleString('en-US')}</text>`});
+ h+=`<div class="abs card" style="left:680px;top:270px;width:560px;height:560px;padding:28px;border-color:${S.t>=bt(2)?C.pu:'rgba(120,170,240,.2)'};${inn(bt(2),.6)}"><div class="kick" style="color:${C.pu}">Information</div><div style="font:800 30px 'Inter Display';margin:6px 0 10px">Tent sales by region</div>
+  <div style="display:flex;gap:18px;font:600 16px Inter;color:${C.mut}"><span><i style="display:inline-block;width:14px;height:10px;background:${C.cyl};opacity:.45;border-radius:3px"></i> Feb</span><span><i style="display:inline-block;width:14px;height:10px;background:${C.pu};border-radius:3px"></i> Mar</span></div>
+  <svg width="500" height="380" style="margin-top:6px">${svg}</svg>
+  <div style="font:700 22px Inter;color:${C.mut};margin-top:-20px;opacity:${ap(bt(4),.5)}">Answers: <b style="color:${C.cyl}">what happened</b></div></div>`;
+ // INSIGHT panel: line with price marker
+ const k3=ease((S.t-bt(3)-.3)/1.4);const pts=[[0,1500],[1,1520],[2,1490],[3,1240],[4,1210]];const X=i=>30+i*110,Y=v=>230-(v-1100)/500*190;
+ const d=pts.map((p2,i)=>`${i?'L':'M'}${X(p2[0])} ${Y(p2[1])}`).join('');
+ h+=`<div class="abs card" style="left:1270px;top:270px;width:560px;height:560px;padding:28px;border-color:${S.t>=bt(3)?C.gr:'rgba(120,170,240,.2)'};${inn(bt(3),.6)}"><div class="kick" style="color:${C.gr}">Insight</div><div style="font:800 30px 'Inter Display';margin:6px 0 4px">Why, and so what</div>
+  <svg width="500" height="260"><path d="${d}" fill="none" stroke="${C.am}" stroke-width="5" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="${1-k3}"/><line x1="${X(2.5)}" x2="${X(2.5)}" y1="20" y2="240" stroke="${C.rd}" stroke-width="3" stroke-dasharray="6 6" opacity="${ap(bt(3)+1.6,.4)}"/><text x="${X(2.5)+10}" y="40" fill="${C.rdl}" font-family="Inter" font-weight="800" font-size="18" opacity="${ap(bt(3)+1.6,.4)}">Price increase</text>${['Dec','Jan','Feb','Mar','Apr'].map((m,i)=>`<text x="${X(i)}" y="258" text-anchor="middle" fill="${C.mut}" font-family="Inter" font-size="15">${m}</text>`).join('')}</svg>
+  <div style="font:700 22px/1.4 Inter;margin-top:6px;opacity:${ap(bt(3)+3,.5)}">Europe fell <b style="color:${C.aml}">right after the price rise</b>; other regions held. → <b style="color:${C.grl}">Test a lower spring price.</b></div>
+  <div style="font:700 22px Inter;color:${C.mut};margin-top:14px;opacity:${ap(bt(4),.5)}">Answers: <b style="color:${C.grl}">why · so what</b></div></div>`;
+ [0,1].forEach(i=>{h+=`<svg class="abs" style="left:${648+i*590}px;top:530px;opacity:${ap(bt(i+2),.5)}" width="36" height="40"><path d="M4 20H30M20 10l10 10-10 10" stroke="${C.am}" stroke-width="4" fill="none"/></svg>`});
+ h+=`<div class="abs" style="left:0;right:0;top:870px;text-align:center;${inn(bt(5),.6)}"><span class="chip amb" style="font-size:26px;padding:12px 26px">${ic('users',24,C.aml)} Your job: move people from rows → clear information → trusted insight</span></div>`;
+ return h+ch1(3);
+};
+
+const verdict=(txt,col,s)=>`<span style="display:inline-block;margin-left:16px;padding:8px 16px;border-radius:10px;background:${col};color:#0a0f1c;font:900 22px 'Inter Display';${pop(s,.45)}">${txt}</span>`;
+SC.l1check1=(p,t)=>{
+ let h=BG+head('Quick check','Data, information, or insight?');
+ const Q=[['Order 10432 · 2 tents · Europe · March 3','DATA',C.cy],['Europe sold 1,240 tents in March','INFORMATION',C.pu],['Sales fell after the price rise, so test a lower spring price','INSIGHT',C.gr]];
+ const rv=bt(5);
+ Q.forEach(([q,a,col],i)=>{h+=`<div class="abs card" style="left:230px;top:${290+i*150}px;width:1460px;height:120px;padding:0 36px;display:flex;align-items:center;justify-content:space-between;border-color:${S.t>=rv?col:'rgba(120,170,240,.25)'};${inn(bt(i+1),.5)}"><div style="display:flex;gap:22px;align-items:center"><span style="font:900 40px 'Inter Display';color:${C.am}">${i+1}</span><span style="font:700 31px 'Inter Display'">${q}</span></div>${S.t>=rv+i*.9?verdict(a,col,rv+i*.9):`<span style="font:800 30px Inter;color:${C.dim}">?</span>`}</div>`});
+ h+=countdown(4,960,870);
+ return h+ch1(4);
+};
+
+// mini visuals for the 4 types
+const miniDesc=(k)=>{let g='';[60,90,75,110,95].forEach((v,i)=>{const kk=ease(k-i*.08);g+=`<rect x="${10+i*46}" y="${130-v*kk}" width="32" height="${v*kk}" rx="5" fill="${C.cy}"/>`});return g};
+const miniDiag=(k)=>{const N=[[20,70,'Sales'],[150,30,'Europe'],[150,110,'Others'],[270,30,'Tents']];let g='';[[0,1],[0,2],[1,3]].forEach(([a,b],i)=>{const kk=ease(k*1.5-i*.35);g+=`<path d="M${N[a][0]+70} ${N[a][1]+14}C${N[a][0]+100} ${N[a][1]+14},${N[b][0]-30} ${N[b][1]+14},${N[b][0]} ${N[b][1]+14}" stroke="${C.pu}" stroke-width="3" fill="none" opacity="${kk}"/>`});N.forEach(([x,y,l],i)=>{g+=`<g opacity="${ease(k*1.6-i*.3)}"><rect x="${x}" y="${y}" width="${i==3?62:72}" height="28" rx="7" fill="${i==3||i==1?'rgba(248,113,113,.25)':'rgba(192,132,252,.18)'}" stroke="${i==3||i==1?C.rd:C.pu}" stroke-width="1.5"/><text x="${x+(i==3?31:36)}" y="${y+19}" text-anchor="middle" fill="#e6eef8" font-family="Inter" font-weight="700" font-size="13">${l}</text></g>`});return g};
+const miniPred=(k)=>{const P=[[0,90],[40,80],[80,86],[120,70],[160,64]];const d=P.map((p,i)=>`${i?'L':'M'}${10+p[0]} ${p[1]}`).join('');const kk=ease(k);return `<path d="${d}" stroke="${C.am}" stroke-width="4" fill="none" pathLength="1" stroke-dasharray="1" stroke-dashoffset="${1-kk}"/><path d="M170 64L250 ${64-30*kk}L250 ${64+10*kk}Z" fill="${C.am}" opacity="${.22*ease(k*1.4-.5)}"/><path d="M170 64L250 ${64-10*kk}" stroke="${C.am}" stroke-width="4" stroke-dasharray="6 6" opacity="${ease(k*1.4-.5)}"/><text x="210" y="125" fill="${C.aml}" font-family="Inter" font-weight="700" font-size="14" opacity="${ease(k*1.4-.6)}">forecast range</text>`};
+const miniPres=(k)=>{let g='';[['$189',.35],['$169',1],['$149',.55]].forEach(([l,v],i)=>{const best=i==1;const kk=ease(k*1.4-i*.25);g+=`<g opacity="${kk}"><rect x="10" y="${10+i*42}" width="250" height="34" rx="8" fill="${best?'rgba(52,211,153,.2)':'rgba(150,190,240,.06)'}" stroke="${best?C.gr:'rgba(150,190,240,.25)'}" stroke-width="2"/><text x="24" y="${33+i*42}" fill="#e6eef8" font-family="Inter" font-weight="800" font-size="16">Price ${l}</text><rect x="120" y="${20+i*42}" width="${120*v*kk}" height="14" rx="4" fill="${best?C.gr:C.dim}"/></g>`});g+=`<text x="135" y="145" text-anchor="middle" fill="${C.grl}" font-family="Inter" font-weight="800" font-size="15" opacity="${ease(k*1.4-1)}">best balance of sales and profit</text>`;return g};
+SC.l1types=(p,t)=>{
+ let h=BG+head('The big idea','The 4 types of analytics');
+ const T=[['Descriptive','What happened?','Q3 sales by region','cards · tables · charts',C.cy,miniDesc],['Diagnostic','Why did it happen?','Why did Europe drop?','drill down · drillthrough · decomposition tree · key influencers',C.pu,miniDiag],['Predictive','What is likely next?','Next quarter\'s sales','forecast on a line chart',C.am,miniPred],['Prescriptive','What should we do?','Which price wins back sales?','evidence for people who decide',C.gr,miniPres]];
+ T.forEach(([n,q,ex,pb,col,mini],i)=>{const s=bt(i+1);const on=S.t>=s;const cur=on&&S.t<bt(i+2);const k=(S.t-s-.4)/1.4;
+  h+=`<div class="abs card" style="left:${90+i*440}px;top:280px;width:410px;height:620px;padding:30px;opacity:${.22+.78*ap(s,.6)};border-color:${on?col:'rgba(120,170,240,.2)'};box-shadow:${cur?`0 0 50px ${col}33`:'none'};transform:translateY(${cur?-10:0}px)">
+   <div class="kick" style="color:${col}">${i+1} · ${n}</div><div style="font:800 34px/1.15 'Inter Display';margin-top:12px">${q}</div>
+   <div style="height:160px;margin-top:22px;border-radius:14px;background:rgba(5,11,22,.5);border:1px solid rgba(150,190,240,.12);padding:10px"><svg width="350" height="140">${on?mini(k):''}</svg></div>
+   <div style="font:600 18px Inter;color:${C.mut};margin-top:22px;letter-spacing:.08em">TIDEWELL ASKS</div><div style="font:700 25px Inter;margin-top:6px">${ex}</div>
+   <div style="font:600 18px Inter;color:${C.mut};margin-top:20px;letter-spacing:.08em">IN POWER BI</div><div style="font:700 21px/1.35 Inter;color:${col};margin-top:6px">${pb}</div></div>`});
+ return h+ch1(5);
+};
+
+SC.l1ladder=(p,t)=>{
+ let h=BG+head('The staircase','Value rises with each step, and so does difficulty');
+ const T=[['Descriptive','What happened?',C.cy],['Diagnostic','Why?',C.pu],['Predictive','What next?',C.am],['Prescriptive','What to do?',C.gr]];
+ let svg=`<path d="M200 900H1720" stroke="rgba(150,190,240,.4)" stroke-width="3"/><path d="M200 900V300" stroke="rgba(150,190,240,.4)" stroke-width="3"/>`;
+ svg+=`<text x="1720" y="950" text-anchor="end" fill="${C.mut}" font-family="Inter" font-weight="800" font-size="24" opacity="${ap(bt(1),.5)}">DIFFICULTY →</text><text x="160" y="290" fill="${C.mut}" font-family="Inter" font-weight="800" font-size="24" opacity="${ap(bt(1),.5)}" transform="rotate(-90 160 290)" text-anchor="end">VALUE →</text>`;
+ h+=`<svg class="abs" style="left:0;top:0" width="1920" height="1080">${svg}</svg>`;
+ T.forEach(([n,q,col],i)=>{const s=.4+i*.9;const x=240+i*370,y=760-i*130,hgt=900-y;const base=i==0&&S.t>=bt(2);
+  h+=`<div class="abs" style="left:${x}px;top:${y}px;width:350px;height:${hgt}px;border-radius:18px 18px 0 0;background:linear-gradient(180deg,${col}38,${col}10);border:2px solid ${col};border-bottom:none;${inn(s,.7,40)};box-shadow:${base?`0 0 60px ${col}66`:'none'}"><div style="padding:22px 24px"><div style="font:900 32px 'Inter Display'">${n}</div><div style="font:700 24px Inter;color:${col};margin-top:6px">${q}</div></div></div>`});
+ h+=`<div class="abs" style="left:240px;top:700px;width:350px;text-align:center;${pop(bt(2)+.5,.5)}"><span class="chip amb" style="font-size:18px;margin:0">${ic('layers',16,C.aml)} The foundation</span></div>`;
+ h+=`<div class="abs" style="left:240px;top:918px;display:flex;gap:10px">${['Clean data','Trusted model','Correct calculations'].map((w,i)=>`<span class="chip grn" style="font-size:18px;margin:0;${pop(bt(3)+.4+i*.5,.4)}">${ic('check',16,C.grl)} ${w}</span>`).join('')}</div>`;
+ return h+ch1(5);
+};
+
+SC.l1mistakes=(p,t)=>{
+ let h=BG+head('Watch out','4 common mistakes');
+ const M=[['A giant table called a "report"','Summarize, and lead with what matters'],['Assuming that moving together means cause','Check the cause before you claim it'],['Showing a forecast as if it were certain','Show it as an estimate, with its range'],['Recommending before the numbers are trusted','Get the descriptive layer right first']];
+ M.forEach(([m,f],i)=>{const s=bt(i+1);const fx=ap(s+3.5,.5);h+=`<div class="abs card" style="left:150px;top:${260+i*165}px;width:1620px;height:140px;padding:0 34px;display:flex;align-items:center;gap:28px;${inn(s,.5)}">
+  <span style="font:900 44px 'Inter Display';color:${C.am};width:44px">${i+1}</span>
+  <div style="display:flex;align-items:center;gap:16px;width:720px">${icBox('x',C.rd,64)}<span style="font:700 28px/1.25 'Inter Display';color:${fx>.5?C.mut:C.ink};text-decoration:${fx>.5?'line-through':'none'};text-decoration-color:${C.rd}">${m}</span></div>
+  <svg width="60" height="30" style="opacity:${fx}"><path d="M4 15H50M38 4l12 11-12 11" stroke="${C.gr}" stroke-width="4" fill="none"/></svg>
+  <div style="display:flex;align-items:center;gap:16px;opacity:${fx};transform:translateX(${(1-fx)*20}px)">${icBox('check',C.gr,64)}<span style="font:800 28px/1.25 'Inter Display';color:${C.grl}">${f}</span></div></div>`});
+ return h+ch1(6);
+};
+
+SC.l1exam=(p,t)=>{
+ let h=BG+head('Exam lens','How this appears on PL-300');
+ h+=`<div class="abs card" style="left:150px;top:270px;width:1620px;padding:30px 40px;${inn(bt(1),.6)}"><div style="display:flex;gap:16px;align-items:center">${icBox('search',C.am,64)}<span style="font:800 30px 'Inter Display'">No definitions to recite. These ideas sit <span class="hl">behind the scenarios</span>.</span></div></div>`;
+ const R=[['"Understand <b>why</b> sales changed"','Diagnostic','Drillthrough · decomposition tree · key influencers',C.pu,bt(2)],['"<b>Project</b> next quarter\'s values"','Predictive','Forecast on a line chart (Analytics pane)',C.am,bt(3)]];
+ R.forEach(([q,ty,f,col,s],i)=>{h+=`<div class="abs" style="left:150px;top:${450+i*190}px;width:1620px;display:flex;align-items:center;gap:26px;${inn(s,.6)}">
+  <div class="card" style="width:560px;padding:26px 30px;font:600 28px/1.3 Inter">${q}</div>
+  <svg width="70" height="30"><path d="M4 15H60M48 4l12 11-12 11" stroke="${col}" stroke-width="4" fill="none"/></svg>
+  <div class="card" style="width:250px;padding:26px 24px;text-align:center;border-color:${col};font:900 30px 'Inter Display';color:${col}">${ty}</div>
+  <svg width="70" height="30"><path d="M4 15H60M48 4l12 11-12 11" stroke="${col}" stroke-width="4" fill="none"/></svg>
+  <div class="card" style="flex:1;padding:26px 30px;font:700 25px/1.3 Inter">${f}</div></div>`});
+ h+=`<div class="abs" style="left:0;right:0;top:860px;text-align:center;${inn(bt(4),.6)}"><span class="chip amb" style="font-size:26px;padding:12px 26px">${ic('clock',24,C.aml)} Spot the question type fast → save time on every scenario</span></div>`;
+ return h+ch1(7);
+};
+
+SC.l1quiz=(p,t)=>{
+ let h=BG+head('Knowledge check','Which type of analytics?');
+ const Q=[['How many orders did we ship last week?','DESCRIPTIVE',C.cy],['Why did product returns spike in June?','DIAGNOSTIC',C.pu],['Which customers are likely to stop buying next month?','PREDICTIVE',C.am],['Which warehouse should restock first to cut delays?','PRESCRIPTIVE',C.gr]];
+ const rv=bt(6);
+ Q.forEach(([q,a,col],i)=>{h+=`<div class="abs card" style="left:230px;top:${260+i*135}px;width:1460px;height:112px;padding:0 36px;display:flex;align-items:center;justify-content:space-between;border-color:${S.t>=rv+i*1.2?col:'rgba(120,170,240,.25)'};${inn(bt(i+1),.5)}"><div style="display:flex;gap:22px;align-items:center"><span style="font:900 40px 'Inter Display';color:${C.am}">${i+1}</span><span style="font:700 30px 'Inter Display'">${q}</span></div>${S.t>=rv+i*1.2?verdict(a,col,rv+i*1.2):`<span style="font:800 30px Inter;color:${C.dim}">?</span>`}</div>`});
+ h+=countdown(5,960,880);
+ return h+ch1(7);
+};
+
+SC.l1practice=(p,t)=>{
+ let h=BG+head('Your turn','Practice task');
+ const R=[['Descriptive',C.cy,'How many tents did we sell last month?','Orders: date, product, quantity'],['Diagnostic',C.pu,'',''],['Predictive',C.am,'',''],['Prescriptive',C.gr,'','']];
+ h+=`<div class="abs card" style="left:180px;top:260px;width:1560px;padding:30px 36px;${inn(.3,.6)}"><div style="display:grid;grid-template-columns:240px 1fr 1fr;gap:20px;font:800 20px Inter;color:${C.mut};letter-spacing:.08em;padding-bottom:14px;border-bottom:1px solid rgba(150,190,240,.2)"><span>TYPE</span><span>YOUR QUESTION</span><span>DATA YOU'D NEED</span></div>
+ ${R.map(([n,col,q,d],i)=>{const ty=(txt,s)=>{const n2=Math.floor(clamp((S.t-s)/2.2)*txt.length);return txt.slice(0,n2)+(n2<txt.length&&S.t>s?'<span style="color:'+C.am+'">|</span>':'')};return `<div style="display:grid;grid-template-columns:240px 1fr 1fr;gap:20px;align-items:center;padding:20px 0;border-bottom:1px solid rgba(150,190,240,.1)"><span style="font:900 26px 'Inter Display';color:${col}">${n}</span><span style="font:600 24px Inter;min-height:30px;border-bottom:2px dashed rgba(150,190,240,.25)">${i==0?ty(q,1.5):''}</span><span style="font:600 24px Inter;color:${C.mut};min-height:30px;border-bottom:2px dashed rgba(150,190,240,.25)">${i==0?ty(d,bt(1)+.5):''}</span></div>`}).join('')}</div>`;
+ h+=`<div class="abs" style="left:0;right:0;top:880px;text-align:center;${inn(bt(1)+3,.6)}"><span class="chip grn" style="font-size:24px;padding:10px 22px">${ic('pause',22,C.grl)} Pause the video and fill in all four rows</span></div>`;
+ return h+ch1(8);
+};
+
+SC.l1summary=(p,t)=>{
+ let h=BG+head('Recap','What you learned');
+ const R=[['layers','Data → information → insight','Raw facts → organized with context → meaning you can act on',C.cy],['target','4 types of analytics','What happened · why · what\'s likely next · what to do',C.pu],['shield','Trusted data comes first','Every level stands on the one below it',C.gr]];
+ R.forEach(([n,l,d,col],i)=>{h+=`<div class="abs card" style="left:150px;top:${250+i*150}px;width:1100px;height:128px;padding:0 30px;display:flex;gap:26px;align-items:center;border-color:${col}88;${inn(bt(i+1),.5)}">${icBox(n,col,72)}<div><div style="font:800 30px 'Inter Display'">${l}</div><div style="font:600 22px Inter;color:${C.mut};margin-top:6px">${d}</div></div></div>`});
+ h+=`<div class="abs card" style="left:1300px;top:250px;width:470px;height:428px;padding:34px;border-color:${C.am};${pop(bt(4),.6)}"><div class="kick">Next · Lesson 2</div><div style="font:900 44px/1.1 'Inter Display';margin-top:16px">The Power BI ecosystem</div><div style="margin-top:22px">${['Desktop','Service','Mobile','Microsoft Fabric'].map((w,i)=>`<span class="chip" style="font-size:20px;${pop(bt(4)+.8+i*.3,.4)}">${w}</span>`).join('')}</div></div>`;
+ h+=`<div class="abs" style="left:150px;top:740px;display:flex;gap:24px">${[['thumb','Like',C.cy],['share','Share',C.gr],['play','Subscribe',C.rd]].map(([n,l,col],i)=>`<div class="card" style="padding:20px 36px;display:flex;gap:14px;align-items:center;border-color:${col}aa;${pop(bt(5)+.6+i*1.1,.5)}">${ic(n,34,col)}<span style="font:800 32px 'Inter Display'">${l}</span></div>`).join('')}</div>`;
+ return h+ch1(8);
+};

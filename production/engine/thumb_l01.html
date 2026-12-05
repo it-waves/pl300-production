@@ -1,0 +1,32 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1280px;height:720px;overflow:hidden;font-family:Inter;background:#050b16;color:#fff;position:relative}
+.bg{position:absolute;inset:0;background:radial-gradient(700px 500px at 75% 60%,rgba(40,140,240,.35),transparent 66%),linear-gradient(135deg,#071328,#03070f)}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(110,180,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(110,180,255,.07) 1px,transparent 1px);background-size:40px 40px}
+.top{position:absolute;left:52px;top:44px;display:flex;gap:14px;align-items:center}
+.pl{font:900 44px/1 'Inter Display';background:#ffb547;color:#0a0f1c;padding:8px 18px 10px;border-radius:12px}
+.ls{font:900 36px 'Inter Display';color:#9fe3f8;border:3px solid #4cc9f0;padding:5px 16px;border-radius:12px}
+.flow{position:absolute;left:52px;top:150px;display:flex;align-items:center;gap:14px}
+.box{padding:18px 26px;border-radius:18px;font:900 54px 'Inter Display';letter-spacing:-.01em}
+.ar{font:900 54px 'Inter Display';color:#5d7391}
+.sub{position:absolute;left:52px;top:330px;font:900 64px/1 'Inter Display';letter-spacing:-.01em}
+.sub span{color:#ffd28a}
+.types{position:absolute;left:52px;top:430px;display:grid;grid-template-columns:repeat(2,560px);gap:16px}
+.t{display:flex;align-items:center;gap:16px;padding:16px 22px;border-radius:16px;border:3px solid;background:rgba(8,18,34,.8)}
+.t b{font:900 34px 'Inter Display'}
+.t i{font:800 26px 'Inter';font-style:normal;color:#cfe6ff}
+</style></head><body><div class="bg"></div><div class="grid"></div>
+<div class="top"><div class="pl">PL-300</div><div class="ls">LESSON 1</div></div>
+<div class="flow">
+ <div class="box" style="background:rgba(76,201,240,.18);border:4px solid #4cc9f0;color:#9fe3f8">DATA</div><div class="ar">→</div>
+ <div class="box" style="background:rgba(192,132,252,.18);border:4px solid #c084fc;color:#e3c8ff">INFORMATION</div><div class="ar">→</div>
+ <div class="box" style="background:rgba(52,211,153,.2);border:4px solid #34d399;color:#a7f3d0">INSIGHT</div>
+</div>
+<div class="sub">+ the <span>4 types of analytics</span></div>
+<div class="types">
+ <div class="t" style="border-color:#4cc9f0"><b style="color:#4cc9f0">Descriptive</b><i>What happened?</i></div>
+ <div class="t" style="border-color:#c084fc"><b style="color:#c084fc">Diagnostic</b><i>Why?</i></div>
+ <div class="t" style="border-color:#ffb547"><b style="color:#ffb547">Predictive</b><i>What's next?</i></div>
+ <div class="t" style="border-color:#34d399"><b style="color:#34d399">Prescriptive</b><i>What to do?</i></div>
+</div>
+</body></html>
