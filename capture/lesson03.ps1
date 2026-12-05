@@ -64,6 +64,12 @@ function RectOf($name) {
 function PX($v) { [int](41 + $v*1316/1280) }
 function PY($v) { [int](195 + $v*742/720) }
 function Place($name,$tx,$ty,$tw,$th) {
+  $r = RectOf $name; if (-not $r) { return }
+  $x,$y,$w,$h = $r; $tW=(PX ($tx+$tw))-(PX $tx); $tH=(PY ($ty+$th))-(PY $ty)
+  if ($w -ne $tW -or $h -ne $tH) {
+    $ex=[math]::Min($x+$tW, 1350); $ey=[math]::Min($y+$tH, 930)
+    Write-Host "$name pre-resize to $ex,$ey"; Drag ($x+$w-2) ($y+$h-2) $ex $ey; Start-Sleep 3
+  }
   for ($k=0; $k -lt 4; $k++) {
     $r = RectOf $name; if (-not $r) { return }
     $x,$y,$w,$h = $r; Write-Host "$name at $x,$y,$w,$h (try $k)"
