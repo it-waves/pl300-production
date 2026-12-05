@@ -1,0 +1,39 @@
+name: powerbi-probe
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/powerbi-probe.yml', 'probe/**']
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Machine facts
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force out | Out-Null
+          Get-ComputerInfo | Select-Object OsName,OsVersion,CsNumberOfLogicalProcessors,CsTotalPhysicalMemory | Format-List | Out-File out/machine.txt
+          Add-Type -AssemblyName System.Windows.Forms
+          [System.Windows.Forms.Screen]::PrimaryScreen.Bounds | Out-File -Append out/machine.txt
+          query session 2>&1 | Out-File -Append out/machine.txt
+          exit 0
+      - name: Run probe script
+        continue-on-error: true
+        shell: pwsh
+        run: ./probe/run.ps1
+      - name: Save results to a separate branch
+        if: always()
+        shell: pwsh
+        run: |
+          git config user.name 'probe-bot'; git config user.email 'probe-bot@users.noreply.github.com'
+          $sha = git rev-parse --short HEAD
+          New-Item -ItemType Directory -Force "results/$sha" | Out-Null
+          Copy-Item -Path (Join-Path (Resolve-Path out) "*") -Destination "results/$sha/" -Force
+          Get-ChildItem out, "results/$sha" | Out-File "results/$sha/listing.txt"
+          git checkout --orphan pl-300-probe-results
+          git rm -rq --cached . ; git add -f "results/$sha"; git status --short | Out-File -Append "results/$sha/listing.txt"; git add -f "results/$sha"
+          git commit -m "probe results $sha [skip ci]"
+          git push -f origin pl-300-probe-results
