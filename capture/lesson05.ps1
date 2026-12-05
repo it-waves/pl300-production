@@ -73,8 +73,30 @@ DumpNames 'names_web_access.txt'
 ClickAny @('Connect') 5; Start-Sleep 20
 Away; Shot 'd4_web_navigator'
 DumpNames 'names_web_nav.txt'
-ClickAny @('Level 1, Table 1','Table 1','Level 2, Table 1') 5; Start-Sleep 6
-Away; Shot 'd5_table1'
+Shot 'd4b_nav'
+ClickByName 'List of national parks of the United States' 5; Start-Sleep 5; Keys ' '; Start-Sleep 5
+Away; Shot 'd5_parks_ticked'
+DumpNames 'names_web_nav2.txt'
+ClickByName 'Load' 6; Start-Sleep 30
+Away; Shot 'd6_loaded'
+DumpNames 'names_all_loaded.txt'
+
+# ===== 4. Check in Table view
+ClickByName 'Table view' 5; Start-Sleep 6
+ClickAny @('Monthly') 5; Start-Sleep 6
+Away; Shot 'e1_monthly_table'
+DumpNames 'names_tableview.txt'
+ClickAny @('List of national parks of the United States') 5; Start-Sleep 6
+Away; Shot 'e2_parks_table'
+ClickAny @('Targets') 5; Start-Sleep 6
+Away; Shot 'e3_targets_table'
+
+# ===== 5. Add a new month to the folder, then Refresh
+Copy-Item "$PSScriptRoot\data\extra\sales_2026-01.csv" 'C:\Tidewell\Monthly\' -Force
+ClickAny @('Monthly') 5; Start-Sleep 4
+ClickByName 'Home' 4; Start-Sleep 2
+ClickAny @('Refresh') 5; Start-Sleep 40
+Away; Shot 'f1_refreshed'
 
 $rec.WaitForExit(5000) | Out-Null
 Stop-Transcript
