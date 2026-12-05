@@ -55,16 +55,15 @@ function Drag($x1,$y1,$x2,$y2) {
   Start-Sleep -Milliseconds 200; [U]::mouse_event(4,0,0,0,0); Start-Sleep 1
 }
 function SelRect {
-  $ab = FindByName 'Visual action buttons' 3; if (-not $ab) { return $null }
+  $ab = FindByName 'Visual action buttons' 3; if (-not $ab) { "no action buttons"; return $null }
   $b = $ab.Current.BoundingRectangle
   $cond = New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::ControlTypeProperty, [System.Windows.Automation.ControlType]::Group)
-  $best=$null; $bd=1e9
   foreach ($g in (Root).FindAll([System.Windows.Automation.TreeScope]::Descendants, $cond)) {
     $r=$g.Current.BoundingRectangle; $n=$g.Current.Name
-    if ($n -eq 'Power BI Report' -or $n -eq 'Visual action buttons' -or $r.Width -lt 60 -or $r.X -gt 1360 -or $r.Y -lt 190) { continue }
-    $d=[math]::Abs($r.X-($b.X-11))+[math]::Abs($r.Y-($b.Y-11)); if ($d -lt $bd) { $bd=$d; $best=$r }
+    if ($n -eq 'Power BI Report' -or $n -eq 'Visual action buttons') { continue }
+    if ([math]::Abs($r.X-($b.X-11)) -le 4 -and [math]::Abs($r.Y-($b.Y-11)) -le 4 -and [math]::Abs($r.Width-($b.Width+22)) -le 6) { return $r }
   }
-  return $best
+  "no exact group for buttons at $($b.X),$($b.Y),$($b.Width)"; return $null
 }
 # page px (1280x720) -> screen
 function PX($v) { [int](41 + $v*1316/1280) }
@@ -72,8 +71,8 @@ function PY($v) { [int](195 + $v*742/720) }
 function Place($tx,$ty,$tw,$th) {
   $r = SelRect; if (-not $r) { "no selection rect"; return }
   "rect $($r.X),$($r.Y),$($r.Width),$($r.Height)"
-  $gx=[int]($r.X+$r.Width/2); $gy=[int]($r.Y+5)
-  Drag $gx $gy ([int]((PX $tx)+$r.Width/2)) ((PY $ty)+5)
+  $gx=[int]($r.X+$r.Width*0.3); $gy=[int]($r.Y+$r.Height*0.5)
+  Drag $gx $gy ([int]((PX $tx)+$r.Width*0.3)) ([int]((PY $ty)+$r.Height*0.5))
   Start-Sleep 2
   $r2 = SelRect; if (-not $r2) { "lost selection"; return }
   "moved $($r2.X),$($r2.Y)"
@@ -92,6 +91,8 @@ Place 270 20 990 160; Away; Shot 'h3_card_placed'
 Blank; Away; Shot 'i0_blank'
 Tick 'Region'; Start-Sleep 5
 Tick 'Revenue'; Start-Sleep 8
+Away; Shot 'i1_table'
+ClickByName 'Clustered column chart' 5; Start-Sleep 6
 Away; Shot 'i1_column'
 Place 270 200 480 500; Away; Shot 'i2_column_placed'
 
@@ -105,7 +106,12 @@ Away; Shot 'j1_date_revenue'
 ClickByName 'Line chart' 5; Start-Sleep 6
 Away; Shot 'j2_line'
 Place 770 200 490 500; Away; Shot 'j3_line_placed'
-DumpNames 'names_visual3.txt'
+ClickByName 'Data / Drill' 5; Start-Sleep 3
+DumpNames 'names_drilltab.txt'
+Shot 'j4_drilltab'
+for ($k=0; $k -lt 2; $k++) { ClickAny @('Next level','Go to the next level in the hierarchy','Go to next level','Go to the next level') 4; Start-Sleep 5 }
+Away; Shot 'j5_months'
+ClickByName 'Home' 5; Start-Sleep 3
 
 # --- visual 4: Category -> slicer (left column)
 Blank
