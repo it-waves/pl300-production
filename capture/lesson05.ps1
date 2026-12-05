@@ -26,8 +26,9 @@ Shot 'b2_open_dialog'
 Keys 'C:\Tidewell\tidewell_reference.xlsx'; Start-Sleep 2; Keys '{ENTER}'; Start-Sleep 20
 Away; Shot 'b3_navigator'
 DumpNames 'names_xl_nav.txt'
-Toggle 'Level 2, Products'; Toggle 'Level 2, Targets'
-ClickByName 'Level 2, Targets' 3; Start-Sleep 5
+[U]::Click(637, 330); Start-Sleep 3; Keys ' '; Start-Sleep 3
+Away; Shot 'b3b_products'
+[U]::Click(633, 356); Start-Sleep 3; Keys ' '; Start-Sleep 4
 Away; Shot 'b4_ticked'
 ClickByName 'Load' 6; Start-Sleep 35
 Away; Shot 'b5_loaded'
