@@ -1,0 +1,32 @@
+$ErrorActionPreference = 'Continue'
+New-Item -ItemType Directory -Force out | Out-Null
+$O = (Resolve-Path out).Path
+Start-Transcript -Path "$O\transcript.txt" -Force
+. "$PSScriptRoot\lib.ps1"
+StartDesktop
+"version: $((Get-Item 'C:\Program Files\Microsoft Power BI Desktop\bin\PBIDesktop.exe').VersionInfo.ProductVersion)"
+$rec = Rec 'l02_capture' 240
+Start-Sleep 2
+Shot 'a_home'
+[U]::Click(328, 186); Start-Sleep 30     # Blank report
+ClickByName 'Close' 3 | Out-Null
+[U]::Click(640, 33); Start-Sleep 2        # teaching bubble, if any
+[U]::SetCursorPos(900, 860)
+Shot 'b_report_empty'
+DumpNames 'names_report.txt'
+$ok = ClickByName 'Use sample data' 10
+Start-Sleep 6
+Shot 'c_sample_dialog'
+DumpNames 'names_sample_dialog.txt'
+$ok2 = ClickByName 'Load sample data' 10
+if (-not $ok2) { ClickByName 'Load' 5 }
+Start-Sleep 45
+[U]::SetCursorPos(900, 860)
+Shot 'd_sample_loaded'
+DumpNames 'names_loaded.txt'
+foreach ($v in @(@('Table view',220),@('Model view',260),@('DAX query view',300),@('TMDL view',340),@('Report view',180))) {
+  if (-not (ClickByName $v[0] 4)) { [U]::Click(20, $v[1]) }
+  Start-Sleep 8; [U]::SetCursorPos(900, 860); Shot ("e_" + ($v[0] -replace ' ','_'))
+}
+$rec.WaitForExit(120000) | Out-Null
+Stop-Transcript

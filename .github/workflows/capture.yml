@@ -15,8 +15,8 @@ jobs:
         continue-on-error: true
         shell: pwsh
         run: |
-          $s = Get-ChildItem capture/*.ps1 | Sort-Object LastWriteTime | Select-Object -Last 1
-          & $s.FullName
+          $name = (Get-Content capture/CURRENT.txt -Raw).Trim()
+          & (Join-Path (Resolve-Path capture) $name)
           exit 0
       - name: Save results to a separate branch
         if: always()
