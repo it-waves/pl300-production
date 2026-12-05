@@ -1,0 +1,36 @@
+Before you build a Power BI report, find out what it's for. Learn the 5 questions to ask a stakeholder, the difference between a metric and a KPI, how to define 3 measurable KPIs from real data, and how to sketch and check a report before you build it. Lesson 4 of the complete PL-300 Power BI Data Analyst course. No experience needed.
+
+IN THIS LESSON
+• The 5 questions to ask before you build: Who will use it? What decision will it support? What does good look like? How often, and where? What data exists?
+• The Tidewell sales director's answers, turned into requirements
+• Metric vs KPI: a KPI is a metric with a definition, a formula, a target and a time period
+• 3 KPIs from the real Tidewell data (2025):
+  – Monthly revenue vs a $110K target → hit in 4 of 12 months (May–Aug)
+  – Average order value = Revenue ÷ count of OrderID → $1,336,480 ÷ 1,989 = $672 vs a $700 target
+  – Tents share of revenue → 48.3% vs a target of under 50%
+• Sketch the report on paper: KPIs on top, trend with target line, revenue by region, category slicer
+• Check the data supports every KPI, and spot the gap: targets aren't in the file (add a small targets table later)
+• How requirements hide inside PL-300 scenario questions: audience, measure, target, device
+• 4 common mistakes, and how to avoid them
+
+TRY IT YOURSELF
+Pick a report you use at work (or the Lesson 3 report). Answer the 5 questions for it, then write 3 KPIs, each with a definition, a formula, a target and a time period. Sketch the page on paper before you build anything.
+
+KNOWLEDGE CHECK ANSWERS
+1. Revenue shown with no target: KPI or metric? → A metric
+2. Which question tells you what good looks like? → Asking for targets (or a comparison, like last year)
+3. Average order value = revenue ÷ … ? → The number of orders
+4. A KPI needs a target that isn't in your data. What do you do? → Add a targets table to the model
+
+COURSE
+PL-300 Explained: The Only Course You'll Need. Start with the course intro, then watch the lessons in order.
+Previous: Lesson 3 · Your first report in 15 minutes
+Next: Lesson 5 · Files, folders and the web (Masterclass 2: Get or connect to data)
+
+CHAPTERS
+{CHAPTERS}
+
+❤ If our lessons have helped you, consider buying us a coffee. Your support means more than you know and helps us keep education free. Thank you for being part of this journey!
+☕ https://ko-fi.com/devopssimplifiedhq
+
+#PL300 #PowerBI #KPI #DataAnalyst #MicrosoftCertified
