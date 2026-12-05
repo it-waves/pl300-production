@@ -19,7 +19,13 @@ Shot 'c_sample_dialog'
 DumpNames 'names_sample_dialog.txt'
 $ok2 = ClickByName 'Load sample data' 10
 if (-not $ok2) { ClickByName 'Load' 5 }
-Start-Sleep 45
+Start-Sleep 20
+Shot 'c2_navigator'
+# Navigator: tick the financials table, then Load
+[U]::SetCursorPos(570, 331); Start-Sleep 1; [U]::Click(570, 331); Start-Sleep 4
+Shot 'c3_financials_ticked'
+[U]::SetCursorPos(1162, 837); Start-Sleep 1; [U]::Click(1162, 837)
+Start-Sleep 60
 [U]::SetCursorPos(900, 860)
 Shot 'd_sample_loaded'
 DumpNames 'names_loaded.txt'
