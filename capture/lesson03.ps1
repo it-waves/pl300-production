@@ -64,11 +64,17 @@ function RectOf($name) {
 function PX($v) { [int](41 + $v*1316/1280) }
 function PY($v) { [int](195 + $v*742/720) }
 function Place($name,$tx,$ty,$tw,$th) {
-  $r = RectOf $name; if (-not $r) { return }
-  $x,$y,$w,$h = $r; Write-Host "$name at $x,$y,$w,$h"
-  Drag ($x+30) ($y+15) ((PX $tx)+30) ((PY $ty)+15); Start-Sleep 2
-  $r = RectOf $name; $x,$y,$w,$h = $r; Write-Host "$name moved to $x,$y"
-  Drag ($x+$w-2) ($y+$h-2) (PX ($tx+$tw)) (PY ($ty+$th)); Start-Sleep 3
+  for ($k=0; $k -lt 4; $k++) {
+    $r = RectOf $name; if (-not $r) { return }
+    $x,$y,$w,$h = $r; Write-Host "$name at $x,$y,$w,$h (try $k)"
+    if ([math]::Abs($x-(PX $tx)) -le 8 -and [math]::Abs($y-(PY $ty)) -le 8) { break }
+    Drag ($x+30) ($y+15) ((PX $tx)+30) ((PY $ty)+15); Start-Sleep 2
+  }
+  for ($k=0; $k -lt 3; $k++) {
+    $r = RectOf $name; $x,$y,$w,$h = $r
+    if ([math]::Abs($x+$w-(PX ($tx+$tw))) -le 8 -and [math]::Abs($y+$h-(PY ($ty+$th))) -le 8) { break }
+    Drag ($x+$w-2) ($y+$h-2) (PX ($tx+$tw)) (PY ($ty+$th)); Start-Sleep 3
+  }
   $r = RectOf $name; Write-Host "$name final $($r -join ',')"
 }
 
