@@ -1,0 +1,44 @@
+
+    Directory: D:\a\pl300-production\pl300-production\out
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a---           12/5/2026  1:11 PM        1492461 before.png
+-a---           12/5/2026  1:12 PM          30274 ffmpeg.log
+-a---           12/5/2026  1:12 PM         935795 launch.mp4
+-a---           12/5/2026  1:05 PM            826 machine.txt
+-a---           12/5/2026  1:12 PM         130460 t100.png
+-a---           12/5/2026  1:11 PM         130423 t25.png
+-a---           12/5/2026  1:11 PM         130423 t50.png
+-a---           12/5/2026  1:12 PM         130460 t75.png
+-a---           12/5/2026  1:12 PM           6338 transcript.txt
+
+    Directory: D:\a\pl300-production\pl300-production\results\244b6b2
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a---           12/5/2026  1:11 PM        1492461 before.png
+-a---           12/5/2026  1:12 PM          30274 ffmpeg.log
+-a---           12/5/2026  1:12 PM         935795 launch.mp4
+-a---           12/5/2026  1:12 PM              0 listing.txt
+-a---           12/5/2026  1:05 PM            826 machine.txt
+-a---           12/5/2026  1:12 PM         130460 t100.png
+-a---           12/5/2026  1:11 PM         130423 t25.png
+-a---           12/5/2026  1:11 PM         130423 t50.png
+-a---           12/5/2026  1:12 PM         130460 t75.png
+-a---           12/5/2026  1:12 PM           6338 transcript.txt
+
+A  results/244b6b2/before.png
+A  results/244b6b2/ffmpeg.log
+A  results/244b6b2/launch.mp4
+A  results/244b6b2/listing.txt
+A  results/244b6b2/machine.txt
+A  results/244b6b2/t100.png
+A  results/244b6b2/t25.png
+A  results/244b6b2/t50.png
+A  results/244b6b2/t75.png
+A  results/244b6b2/transcript.txt
+?? .github/
+?? README.md
+?? out/
+?? probe/
