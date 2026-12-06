@@ -136,12 +136,11 @@ Keys '^a'; Keys 'DimProduct'; Keys '{ENTER}'; Start-Sleep 4
 Away; Shot 'b1_dim_ref'
 ClickAny @('Choose Columns') 4 | Out-Null; Start-Sleep 6
 Away; Shot 'b2_choose_dialog'
-DumpNames 'names_choose.txt'
 ClickNamedAfter '(Select All Columns)' 250 | Out-Null; Start-Sleep 1
 ClickNamedAfter 'Category' 250 500 | Out-Null; Start-Sleep 1
 ClickNamedAfter 'Product' 250 500 | Out-Null; Start-Sleep 1
 Away; Shot 'b3_choose_picked'
-ClickNamedAfter 'OK' 300 1000 | Out-Null; Start-Sleep 8
+ClickNamedAfter 'OK' 700 900 | Out-Null; Start-Sleep 8
 Away; Shot 'b4_two_columns'
 RHeader 'Product' | Out-Null; Start-Sleep 3
 Shot 'b5_header_menu'
@@ -162,6 +161,7 @@ ClickAny @('Sales') 4 | Out-Null; Start-Sleep 4
 ClickAny @('Home') 3 | Out-Null; Start-Sleep 2
 ClickAny @('Merge Queries') 4 | Out-Null; Start-Sleep 8
 Away; Shot 'c1_merge_dialog'
+DumpNames 'names_merge.txt'
 [U]::Click(959,342); Start-Sleep 2
 [U]::Click(756,496); Start-Sleep 2
 Keys 'D'; Start-Sleep 1; Keys '{TAB}'; Start-Sleep 8
