@@ -143,19 +143,14 @@ Away; Shot 'c1_merge_menu'
 ClickMenu 'Merge Queries as New' | Out-Null; Start-Sleep 8
 Away; Shot 'c2_merge_dialog'
 [U]::Click(959,342); Start-Sleep 2
-[U]::Click(756,496); Start-Sleep 3
-[U]::Click(756,496); Start-Sleep 3
-Away; Shot 'c3_right_list'
-[U]::Click(756,520); Start-Sleep 8
+[U]::Click(756,496); Start-Sleep 2
+Keys 'P'; Start-Sleep 1; Away; Shot 'c3_right_list'; Keys '{TAB}'; Start-Sleep 8
 Away; Shot 'c4_right_products'
 DumpNames 'names_merge2.txt'
 ClickNamedAfter 'Product' 450 600 | Out-Null; Start-Sleep 4
 Away; Shot 'c5_keys_selected'
-[U]::Click(800,694); Start-Sleep 3
-[U]::Click(800,694); Start-Sleep 3
-Away; Shot 'c6_join_kinds'
-[U]::Click(800,718); Start-Sleep 3
 Away; Shot 'c7_merge_ready'
+DumpNames 'names_ready.txt'
 ClickNamedAfter 'OK' 700 1100 | Out-Null; Start-Sleep 10
 Away; Shot 'c8_merged'
 HeaderIcon 'Products' | Out-Null; Start-Sleep 3
@@ -172,10 +167,8 @@ ClickAny @('Sales') 4 | Out-Null; Start-Sleep 4
 Away; Shot 'd1_append_menu'
 ClickMenu 'Append Queries as New' | Out-Null; Start-Sleep 8
 Away; Shot 'd2_append_dialog'
-[U]::Click(756,583); Start-Sleep 3
-[U]::Click(756,583); Start-Sleep 3
-Away; Shot 'd3_second_list'
-[U]::Click(756,647); Start-Sleep 3
+[U]::Click(756,583); Start-Sleep 2
+Keys 'Sales2'; Start-Sleep 1; Away; Shot 'd3_second_list'; Keys '{TAB}'; Start-Sleep 3
 Away; Shot 'd4_append_ready'
 ClickNamedAfter 'OK' 600 1100 | Out-Null; Start-Sleep 10
 Away; Shot 'd5_appended'
