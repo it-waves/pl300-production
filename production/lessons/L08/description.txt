@@ -1,0 +1,38 @@
+Create and modify Power Query parameters in Power BI Desktop, on a real SQL Server database: build ServerName, DatabaseName and StartDate parameters, filter rows with a parameter, point the Source step at the parameters, then change a value from the report with Edit parameters. Lesson 8 of the complete PL-300 Power BI Data Analyst course (Masterclass 2: Get or connect to data; exam skill 1.4).
+
+IN THIS LESSON
+• What a parameter is: name, description, Required, type, suggested values (any value, list of values, query) and current value
+• Transform data → Manage Parameters → New: ServerName (Text), DatabaseName (Text), StartDate (Date)
+• Parameters in the Queries pane: italic names with the current value in brackets
+• OrderDate filter → Date Filters → After… → "is after or equal to" → input type: Parameter → StartDate
+• Source step: = Sql.Database(ServerName, DatabaseName) (no quotes around parameter names)
+• Home → Transform data ▾ → Edit parameters → change StartDate → OK → Apply changes
+• After publishing: semantic model settings → Parameters in the Power BI service, and Power BI templates (.pbit) that ask for parameter values
+• Exam clue words and 4 common mistakes
+
+BUILD IT YOURSELF
+1. Connect to the TidewellDB SQL Server database from Lesson 6 (Import), tick Sales, choose Transform Data.
+2. Manage Parameters → New: ServerName, Text, current value localhost\SQLEXPRESS. New: DatabaseName, Text, TidewellDB. New: StartDate, Date, 7/1/2025. OK.
+3. Select Sales → OrderDate filter arrow → Date Filters → After… → operator "is after or equal to" → input type Parameter → StartDate → OK.
+4. Select the Source step and change the formula to = Sql.Database(ServerName, DatabaseName). Press Enter, then select the last step.
+5. Close & Apply. Add a Card with Sum of Revenue.
+6. Home → Transform data ▾ → Edit parameters → StartDate 10/1/2025 → OK → Apply changes. The card updates.
+
+KNOWLEDGE CHECK ANSWERS
+1. Where do you create a new parameter? → Manage Parameters in the Power Query Editor
+2. Which setting limits a parameter to the values in another query? → Suggested values: Query
+3. How do you change a parameter's current value from the report? → Transform data ▾ → Edit parameters
+4. What happens when someone opens a Power BI template that uses parameters? → Power BI asks them for the parameter values
+
+COURSE
+PL-300 Explained: The Only Course You'll Need. Start with the course intro, then watch the lessons in order.
+Previous: Lesson 7 · Import, DirectQuery or Direct Lake
+Next: Lesson 9 · Profiling data
+
+CHAPTERS
+{CHAPTERS}
+
+❤ If our lessons have helped you, consider buying us a coffee. Your support means more than you know and helps us keep education free. Thank you for being part of this journey!
+☕ https://ko-fi.com/devopssimplifiedhq
+
+#PL300 #PowerBI #PowerQuery #DataAnalyst #MicrosoftCertified

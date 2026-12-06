@@ -1,0 +1,438 @@
+1
+00:00:00,300 --> 00:00:04,228
+Next month, Tidewell moves its sales
+database to a new server.
+
+2
+00:00:04,228 --> 00:00:08,220
+And finance only wants orders from the
+second half of the year.
+
+3
+00:00:08,720 --> 00:00:12,301
+If the server name and the start date are
+typed inside your queries,
+
+4
+00:00:12,301 --> 00:00:15,040
+you'll be hunting through every step to
+change them.
+
+5
+00:00:15,540 --> 00:00:19,249
+Today you'll replace those hard coded values
+with parameters,
+
+6
+00:00:19,249 --> 00:00:21,621
+so one change updates the whole report.
+
+7
+00:00:23,321 --> 00:00:26,057
+Lesson 8. Create and modify parameters.
+
+8
+00:00:26,557 --> 00:00:28,879
+You'll create three parameters in Power
+Query.
+
+9
+00:00:29,379 --> 00:00:31,462
+Use them in the source, and in a filter.
+
+10
+00:00:31,962 --> 00:00:36,145
+And change their values from the report,
+without opening a single query.
+
+11
+00:00:37,845 --> 00:00:41,555
+A parameter is a named value that your
+queries can reference,
+
+12
+00:00:41,555 --> 00:00:43,076
+instead of a fixed value.
+
+13
+00:00:43,576 --> 00:00:48,231
+Each one has a name, an optional
+description, a Required setting, a type,
+
+14
+00:00:48,231 --> 00:00:50,654
+suggested values, and a current value.
+
+15
+00:00:51,154 --> 00:00:55,315
+Suggested values can be any value, a list of
+values you type in,
+
+16
+00:00:55,315 --> 00:00:57,460
+or the values from another query.
+
+17
+00:00:57,960 --> 00:01:01,940
+Typical uses are server and database names,
+folder paths,
+
+18
+00:01:01,940 --> 00:01:04,454
+and dates or thresholds for filters.
+
+19
+00:01:06,154 --> 00:01:08,793
+On the Home ribbon, open Transform data.
+
+20
+00:01:08,793 --> 00:01:12,884
+In the Power Query Editor, choose Manage
+Parameters, then New.
+
+21
+00:01:13,384 --> 00:01:15,456
+The first one is ServerName.
+
+22
+00:01:15,456 --> 00:01:20,044
+Add a description, keep Required ticked, set
+the type to Text,
+
+23
+00:01:20,044 --> 00:01:23,448
+and the current value to
+localhost\SQLEXPRESS.
+
+24
+00:01:23,948 --> 00:01:28,645
+Choose New again for DatabaseName, type
+Text, current value TidewellDB.
+
+25
+00:01:29,145 --> 00:01:31,181
+And a third one, StartDate.
+
+26
+00:01:31,181 --> 00:01:36,156
+This time the type is Date, and the current
+value is July 1, 2025.
+
+27
+00:01:36,656 --> 00:01:37,307
+Choose OK.
+
+28
+00:01:37,307 --> 00:01:40,820
+The parameters appear in the Queries pane,
+in italics,
+
+29
+00:01:40,820 --> 00:01:43,293
+with their current values in brackets.
+
+30
+00:01:44,992 --> 00:01:46,994
+Now use StartDate in a filter.
+
+31
+00:01:46,994 --> 00:01:51,864
+Select the Sales query, and open the filter
+menu on the OrderDate column.
+
+32
+00:01:52,364 --> 00:01:54,259
+Choose Date Filters, then After.
+
+33
+00:01:54,759 --> 00:01:59,686
+In the Filter Rows dialog, set the operator
+to, ""is after or equal to"".
+
+34
+00:01:59,686 --> 00:02:04,961
+Then open the small input type button, and
+switch it from Date to Parameter.
+
+35
+00:02:04,961 --> 00:02:08,223
+Now the value list offers your date
+parameters.
+
+36
+00:02:08,223 --> 00:02:10,305
+Pick StartDate, and choose OK.
+
+37
+00:02:10,805 --> 00:02:13,067
+A new step appears, Filtered Rows.
+
+38
+00:02:13,067 --> 00:02:18,388
+In the formula bar, OrderDate is compared
+with StartDate, not with a fixed date.
+
+39
+00:02:20,088 --> 00:02:22,792
+Next, the server. Select the Source step.
+
+40
+00:02:22,792 --> 00:02:26,946
+The formula bar shows the server and
+database typed in as text.
+
+41
+00:02:27,446 --> 00:02:31,209
+Replace them with the parameter names.
+
+42
+00:02:31,209 --> 00:02:35,071
+Sql.Database(ServerName, DatabaseName).
+
+43
+00:02:35,071 --> 00:02:39,824
+No quotes, because they're parameters, not
+text.
+
+44
+00:02:40,324 --> 00:02:42,875
+Press Enter, then select the last step.
+
+45
+00:02:42,875 --> 00:02:48,041
+The data is exactly the same, but now the
+connection comes from two parameters.
+
+46
+00:02:49,741 --> 00:02:50,715
+Close and apply.
+
+47
+00:02:50,715 --> 00:02:55,344
+Back in the report, you don't need the Power
+Query Editor to change a value.
+
+48
+00:02:55,844 --> 00:03:00,327
+Open the lower half of the Transform data
+button, and choose Edit parameters.
+
+49
+00:03:00,827 --> 00:03:06,505
+The Edit Parameters dialog lists every
+parameter with its current value.
+
+50
+00:03:06,505 --> 00:03:09,343
+Change StartDate to October 1, 2025.
+
+51
+00:03:09,843 --> 00:03:14,496
+Choose OK, then Apply changes, and the
+report reloads with the new values.
+
+52
+00:03:16,196 --> 00:03:18,413
+Parameters keep working after you publish.
+
+53
+00:03:18,913 --> 00:03:23,934
+In the Power BI service, the semantic model
+settings have a Parameters section,
+
+54
+00:03:23,934 --> 00:03:28,066
+so an admin can point the model at a new
+server, without Desktop.
+
+55
+00:03:28,566 --> 00:03:33,896
+And if you save the report as a Power BI
+template, every time someone opens it,
+
+56
+00:03:33,896 --> 00:03:37,270
+Power BI asks them for the parameter values
+first.
+
+57
+00:03:38,970 --> 00:03:41,472
+On the exam, this is skill 1.4.
+
+58
+00:03:41,472 --> 00:03:43,813
+Create and modify parameters.
+
+59
+00:03:44,313 --> 00:03:47,064
+If a source moves between test and
+production,
+
+60
+00:03:47,064 --> 00:03:49,755
+think parameters for the server and
+database.
+
+61
+00:03:50,255 --> 00:03:55,077
+If users must pick a value when they open a
+template, think required parameters.
+
+62
+00:03:55,577 --> 00:03:59,633
+And to change a value without editing
+queries, it's Edit parameters,
+
+63
+00:03:59,633 --> 00:04:02,079
+or the Parameters section in the service.
+
+64
+00:04:03,779 --> 00:04:05,065
+Four common mistakes.
+
+65
+00:04:05,565 --> 00:04:07,393
+One. Leaving the type as Any.
+
+66
+00:04:07,393 --> 00:04:10,862
+Pick the real type, so Power Query can check
+the value.
+
+67
+00:04:11,362 --> 00:04:14,945
+Two. Putting quotes around a parameter name
+in a formula.
+
+68
+00:04:14,945 --> 00:04:17,145
+That turns it back into fixed text.
+
+69
+00:04:17,645 --> 00:04:21,111
+Three. Creating a parameter, but never using
+it in a step.
+
+70
+00:04:21,111 --> 00:04:22,903
+Changing it then does nothing.
+
+71
+00:04:23,403 --> 00:04:26,876
+Four. Editing every query by hand when the
+server moves,
+
+72
+00:04:26,876 --> 00:04:28,984
+instead of changing one parameter.
+
+73
+00:04:30,684 --> 00:04:33,023
+Knowledge check. Pause and answer these
+four.
+
+74
+00:04:33,523 --> 00:04:35,654
+One. Where do you create a new parameter?
+
+75
+00:04:36,154 --> 00:04:36,371
+Two.
+
+76
+00:04:36,371 --> 00:04:39,844
+Which setting limits a parameter to the
+values in another query?
+
+77
+00:04:40,344 --> 00:04:40,719
+Three.
+
+78
+00:04:40,719 --> 00:04:45,854
+In the report, how do you change a
+parameter's current value without opening
+Power
+
+79
+00:04:45,854 --> 00:04:46,230
+Query?
+
+80
+00:04:46,730 --> 00:04:47,058
+Four.
+
+81
+00:04:47,058 --> 00:04:51,851
+What happens when someone opens a Power BI
+template that uses parameters?
+
+82
+00:04:57,351 --> 00:05:01,071
+One, Manage Parameters in the Power Query
+Editor.
+
+83
+00:05:01,071 --> 00:05:03,805
+Two, suggested values, from a query.
+
+84
+00:05:03,805 --> 00:05:07,146
+Three, Transform data, then Edit parameters.
+
+85
+00:05:07,146 --> 00:05:11,246
+And four, Power BI asks them for the
+parameter values.
+
+86
+00:05:12,946 --> 00:05:13,914
+Let's recap.
+
+87
+00:05:14,414 --> 00:05:18,350
+Parameters are named values, with a type and
+a current value,
+
+88
+00:05:18,350 --> 00:05:20,221
+created in Manage Parameters.
+
+89
+00:05:20,721 --> 00:05:25,553
+Use them anywhere a step needs a value, like
+a server name or a filter date.
+
+90
+00:05:26,053 --> 00:05:28,706
+Change them with Edit parameters in Desktop,
+
+91
+00:05:28,706 --> 00:05:31,661
+or in the semantic model settings in the
+service.
+
+92
+00:05:32,161 --> 00:05:34,073
+That completes Masterclass 2.
+
+93
+00:05:34,073 --> 00:05:39,150
+In Lesson 9, you start shaping data in Power
+Query, beginning with profiling,
+
+94
+00:05:39,150 --> 00:05:42,248
+to find problems before they reach your
+report.
+
+95
+00:05:42,748 --> 00:05:47,566
+If this helped you, please like the video,
+share it with someone learning Power BI,
+
+96
+00:05:47,566 --> 00:05:49,540
+and subscribe for the next lesson.
+

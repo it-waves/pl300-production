@@ -1,0 +1,12 @@
+0:00 Hard-coded values break
+0:23 Lesson goals
+0:37 What a parameter is
+1:05 Create parameters
+1:44 Filter with a parameter
+2:19 Parameterize the source
+2:49 Edit parameters in the report
+3:15 Parameters in the service and templates
+3:38 How this appears on PL-300
+4:03 4 common mistakes
+4:30 Knowledge check
+5:12 Recap and next lesson
