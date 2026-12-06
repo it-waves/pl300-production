@@ -1,0 +1,47 @@
+Reshape whole tables in Power Query on real SQL Server data: Group By Region with Sum of Revenue, Unpivot Other Columns to turn month columns into rows, Pivot Column to turn them back, Transpose a sideways table, and Parse JSON then expand records into columns. Lesson 12 of the complete PL-300 Power BI Data Analyst course (Masterclass 3: Power Query; exam skills 3.3, 3.4 and 3.5).
+
+IN THIS LESSON
+• Transform → Group By: Basic vs Advanced, new column name, operations (Sum, Average, Median, Min, Max, Count Rows), the column to aggregate
+• Unpivot Columns vs Unpivot Other Columns vs Unpivot Only Selected Columns
+• Pivot Column: Values Column and the aggregate under Advanced options
+• Transpose, then Use First Row as Headers
+• Transform → Parse → JSON, then the expand icon for records and nested records
+• Which reshaping tool to use, exam clue words and 4 common mistakes
+
+BUILD IT YOURSELF
+1. Connect to TidewellDB (localhost\SQLEXPRESS), tick Sales, RegionTargets and OrderEvents → Transform Data.
+2. Sales: select Region → Transform → Group By → New column name: Total Revenue → Operation: Sum → Column: Revenue → OK.
+3. RegionTargets: select Region → Transform → Unpivot Columns ▾ → Unpivot Other Columns.
+4. Select Attribute → Pivot Column → Values Column: Value → OK.
+5. Transform → Transpose → Use First Row as Headers.
+6. OrderEvents: select Payload → Transform → Parse → JSON → expand icon → OK; expand Payload.customer the same way.
+
+KNOWLEDGE CHECK ANSWERS
+1. Targets arrive with one column per month → Unpivot other columns
+2. Total revenue per region → Group By
+3. Rows and columns swapped → Transpose
+4. A column of JSON text → Parse JSON, then expand
+
+COURSE
+PL-300 Explained: The Only Course You'll Need. Start with the course intro, then watch the lessons in order.
+Previous: Lesson 11 · Data types, conditional, custom and example columns
+Next: Lesson 13 · Reference, duplicate, merge, append and data loading
+
+CHAPTERS
+0:00 Data in the wrong shape
+0:18 Lesson goals
+0:33 Group By: total per region
+1:05 Unpivot other columns
+1:40 Pivot column
+1:59 Transpose a table
+2:20 Parse JSON and expand
+2:52 Which one to use
+3:12 How this appears on PL-300
+3:31 4 common mistakes
+3:54 Knowledge check
+4:29 Recap and next lesson
+
+❤ If our lessons have helped you, consider buying us a coffee. Your support means more than you know and helps us keep education free. Thank you for being part of this journey!
+☕ https://ko-fi.com/devopssimplifiedhq
+
+#PL300 #PowerBI #PowerQuery #DataAnalyst #MicrosoftCertified
