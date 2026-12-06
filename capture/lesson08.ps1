@@ -67,12 +67,17 @@ function FindTyped($name,$type,$timeout=5) {
   $c = New-Object System.Windows.Automation.AndCondition($c1,$c2)
   $t0=Get-Date; while (((Get-Date)-$t0).TotalSeconds -lt $timeout) { $e=(Root).FindFirst([System.Windows.Automation.TreeScope]::Descendants,$c); if ($e) { return $e }; Start-Sleep -Milliseconds 500 }; return $null }
 function FillEdit($name,$text) { $e=FindTyped $name ([System.Windows.Automation.ControlType]::Edit); if ($e) { ClickEl $e; Start-Sleep 1; Keys '^a'; Keys (Lit $text); Start-Sleep 1; return $true } else { Write-Host "NO EDIT $name"; return $false } }
-function PickType($typ) { $cb=FindTyped 'Type' ([System.Windows.Automation.ControlType]::ComboBox); if ($cb) { ClickEl $cb; Start-Sleep 2; Shot "x_typelist_$($typ -replace '\W','')"; $li=FindTyped $typ ([System.Windows.Automation.ControlType]::ListItem); if ($li) { ClickEl $li } else { Write-Host "NO LISTITEM $typ"; DumpNames "names_typelist.txt"; Keys '{ESC}' }; Start-Sleep 1 } }
+function PickType($typ) {
+  [U]::Click(1000,451); Start-Sleep 2; Shot "x_typelist_$($typ -replace '\W','')"
+  $cond = New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::NameProperty, $typ)
+  $all = (Root).FindAll([System.Windows.Automation.TreeScope]::Descendants, $cond)
+  $hit = $null; foreach ($e in $all) { $r=$e.Current.BoundingRectangle; Write-Host "cand $typ $($e.Current.ControlType.ProgrammaticName) $([int]$r.X),$([int]$r.Y)"; if ($r.Y -gt 455 -and $r.X -gt 880 -and $r.X -lt 1250 -and -not $hit) { $hit=$e } }
+  if ($hit) { ClickEl $hit } else { DumpNames "names_typelist.txt"; Keys '{ESC}' }
+  Start-Sleep 1 }
 function NewParam($name,$desc,$typ,$val,$shot) {
   ClickByName 'New' 5; Start-Sleep 2
   FillEdit 'Name' $name | Out-Null
   FillEdit 'Description' $desc | Out-Null
-  $req = FindTyped 'Required' ([System.Windows.Automation.ControlType]::CheckBox); if ($req) { ClickEl $req; Start-Sleep 1 }
   PickType $typ
   FillEdit 'Current Value' $val | Out-Null
   Keys '{TAB}'; Start-Sleep 1
@@ -103,20 +108,20 @@ Keys '{ENTER}'; Start-Sleep 10
 Away; Shot 'f3_source_done'
 DumpNames 'names_source.txt'
 
-# ===== filter rows with StartDate (add a step)
-ClickByName 'Navigation' 5; Start-Sleep 4
-ClickAny @('Add Step','Insert Step') 3; Start-Sleep 3
-Away; Shot 'g1_add_step'
-DumpNames 'names_addstep.txt'
-if ($fb) { ClickEl $fb } else { [U]::Click(800,262) }
-Start-Sleep 1; Keys '^a'; Start-Sleep 1
-Keys (Lit '= Table.SelectRows(Navigation, each [OrderDate] >= StartDate)'); Start-Sleep 2
-Away; Shot 'g2_filter_typed'
-Keys '{ENTER}'; Start-Sleep 10
-Away; Shot 'g3_filter_done'
-DumpNames 'names_filter.txt'
-
+# ===== filter rows with StartDate through the column filter
+[U]::Click(1787,335); Start-Sleep 4
+Away; Shot 'g0_navigation'
+[U]::Click(520,190); Start-Sleep 3
+Away; Shot 'g1_filter_menu'
+DumpNames 'names_filter_menu.txt'
+ClickAny @('Date Filters') 4; Start-Sleep 2
+Away; Shot 'g2_date_filters'
+DumpNames 'names_date_filters.txt'
+ClickAny @('After...','After') 4; Start-Sleep 4
+Away; Shot 'g3_filter_dialog'
+DumpNames 'names_filter_dialog.txt'
 # ===== Close & Apply, then a card
+Keys '{ESC}'; Start-Sleep 2
 ClickAny @('Close & Apply','Close &Apply') 6; Start-Sleep 25
 ClickAny @('No thanks') 2
 Away; Shot 'h1_report'
