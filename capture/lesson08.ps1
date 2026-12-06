@@ -106,14 +106,31 @@ DumpNames 'names_date_filters.txt'
 Keys '{RIGHT}'; Start-Sleep 1; Keys '{DOWN}{DOWN}'; Start-Sleep 1; Away; Shot 'g2b_after_focus'; Keys '{ENTER}'; Start-Sleep 5
 Away; Shot 'g3_filter_dialog'
 DumpNames 'names_filter_dialog.txt'
-$fw = FindByName 'Filter Rows' 3
-if (-not $fw) { $fw = FindByName 'Filter rows' 2 }
-if ($fw) {
-  $win = $fw; try { $p=[System.Windows.Automation.TreeWalker]::ControlViewWalker; while ($win -and $win.Current.ControlType.ProgrammaticName -ne 'ControlType.Window') { $win=$p.GetParent($win) } } catch {}
-  $all = $win.FindAll([System.Windows.Automation.TreeScope]::Descendants, [System.Windows.Automation.Condition]::TrueCondition)
-  foreach ($e in $all) { try { $c=$e.Current; $r=$c.BoundingRectangle; if ($r.Width -gt 0) { Write-Host ("FR {0} '{1}' {2},{3},{4},{5}" -f $c.ControlType.ProgrammaticName,$c.Name,[int]$r.X,[int]$r.Y,[int]$r.Width,[int]$r.Height) } } catch {} }
-} else { Write-Host 'NO FILTER ROWS WINDOW' }
-Keys '{ESC}'; Start-Sleep 2
+function ClickNamedAfter($name,$minY,$minX=0) {
+  $cond = New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::NameProperty, $name)
+  $all = (Root).FindAll([System.Windows.Automation.TreeScope]::Descendants, $cond)
+  foreach ($e in $all) { $r=$e.Current.BoundingRectangle; Write-Host ("CAND '{0}' {1} {2},{3},{4},{5}" -f $name,$e.Current.ControlType.ProgrammaticName,[int]$r.X,[int]$r.Y,[int]$r.Width,[int]$r.Height); if ($r.Width -gt 0 -and $r.Y -ge $minY -and $r.X -ge $minX) { ClickEl $e; return $true } }
+  return $false }
+[U]::Click(723,517); Start-Sleep 2
+Away; Shot 'g4_operator_list'
+DumpNames 'names_operator_list.txt'
+if (-not (ClickNamedAfter 'is after or equal to' 520 600)) { Keys '{ESC}' }
+Start-Sleep 2
+[U]::Click(839,517); Start-Sleep 2
+Away; Shot 'g5_input_type'
+DumpNames 'names_input_type.txt'
+if (-not (ClickNamedAfter 'Parameter' 520 600)) { Keys '{ESC}' }
+Start-Sleep 2
+Away; Shot 'g6_param_mode'
+[U]::Click(945,517); Start-Sleep 2
+Away; Shot 'g7_param_list'
+DumpNames 'names_param_list.txt'
+if (-not (ClickNamedAfter 'StartDate' 520 850)) { Keys '{ESC}' }
+Start-Sleep 2
+Away; Shot 'g8_filter_ready'
+ClickNamedAfter 'OK' 600 1100 | Out-Null; Start-Sleep 10
+Away; Shot 'g9_filtered'
+DumpNames 'names_filtered.txt'
 # ===== use the parameters in the Source step
 ClickByName 'Source' 5; Start-Sleep 4
 Away; Shot 'f1_source_step'
@@ -127,7 +144,7 @@ Keys '{ENTER}'; Start-Sleep 10
 Away; Shot 'f3_source_done'
 DumpNames 'names_source.txt'
 
-[U]::Click(1716,336); Start-Sleep 3; [U]::Click(1716,336); Start-Sleep 6
+[U]::Click(1716,356); Start-Sleep 3; [U]::Click(1716,356); Start-Sleep 6
 Away; Shot 'f4_last_step'
 Keys '{ESC}'; Start-Sleep 2
 ClickAny @('Close & Apply','Close &Apply') 6; Start-Sleep 25
@@ -147,6 +164,13 @@ DumpNames 'names_td_menu.txt'
 ClickAny @('Edit parameters','Edit Parameters') 4; Start-Sleep 5
 Keys '{TAB}'; Start-Sleep 2; Away; Shot 'i2_edit_params'
 DumpNames 'names_edit_params.txt'
+[U]::Click(800,578); Start-Sleep 1; Keys '^a'; Keys '10/1/2025'; Start-Sleep 1; Keys '{TAB}'; Start-Sleep 1
+Away; Shot 'i3_new_date'
+ClickNamedAfter 'OK' 600 1100 | Out-Null; Start-Sleep 6
+Away; Shot 'i4_pending'
+DumpNames 'names_pending.txt'
+ClickAny @('Apply changes','Apply Changes') 5; Start-Sleep 30
+Away; Shot 'i5_applied'
 $sd = FindByName 'StartDate' 3
 $eds = (Root).FindAll([System.Windows.Automation.TreeScope]::Descendants, (New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::ControlTypeProperty,[System.Windows.Automation.ControlType]::Edit)))
 foreach ($e in $eds) { $r=$e.Current.BoundingRectangle; Write-Host ("ED '{0}' {1},{2},{3},{4}" -f $e.Current.Name,[int]$r.X,[int]$r.Y,[int]$r.Width,[int]$r.Height) }
