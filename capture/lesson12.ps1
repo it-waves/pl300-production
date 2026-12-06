@@ -125,22 +125,6 @@ function SelectCombo($prefix,$item) {
     try { $e.SetFocus() } catch {}; Start-Sleep 1; Keys '%{DOWN}'; Start-Sleep 2; if (ClickLI $item) { return $true }
     Keys (Lit $item); Start-Sleep 1; Keys '{ENTER}'; Write-Host "TYPED $item"; return $true } }
   Write-Host "NO COMBO $prefix"; return $false }
-# --- Group By on Sales
-ClickAny @('Sales') 4 | Out-Null; Start-Sleep 4
-Header 'Region'; Start-Sleep 2
-ClickAny @('Transform') 4 | Out-Null; Start-Sleep 2
-ClickAny @('Group By') 4 | Out-Null; Start-Sleep 6
-Away; Shot 'b1_group_dialog'
-[U]::Click(706,455); Start-Sleep 2; Away; Shot 'b2_group_advanced'
-[U]::Click(647,455); Start-Sleep 2
-[U]::Click(727,572); Start-Sleep 1; Keys '^a'; Keys 'Total Revenue'; Start-Sleep 1
-[U]::Click(930,572); Start-Sleep 2; Away; Shot 'b3_operation_list'
-ClickLI 'Sum' | Out-Null; Start-Sleep 2
-[U]::Click(1134,572); Start-Sleep 2
-ClickLI 'Revenue' | Out-Null; Start-Sleep 2
-Away; Shot 'b4_group_filled'
-ClickNamedAfter 'OK' 580 1100; Start-Sleep 8
-Away; Shot 'b5_grouped'
 # --- RegionTargets unpivot
 ClickAny @('RegionTargets') 4 | Out-Null; Start-Sleep 5
 Away; Shot 'c1_wide'
@@ -153,7 +137,7 @@ Away; Shot 'c3_unpivoted'
 # --- pivot back
 Header 'Attribute'; Start-Sleep 2
 ClickAny @('Pivot Column') 4 | Out-Null; Start-Sleep 4
-SelectCombo 'Values Column' 'Value' | Out-Null; Start-Sleep 2
+[U]::Click(756,493); Start-Sleep 2; Keys '{DOWN}'; Start-Sleep 1; Keys '{ENTER}'; Start-Sleep 2
 $ao=FindByName 'Advanced options' 2; if ($ao) { ClickEl $ao }; Start-Sleep 2
 Away; Shot 'd1_pivot_dialog'
 ClickNamedAfter 'OK' 550 1100; Start-Sleep 7
@@ -174,10 +158,11 @@ ClickMenu 'JSON' | Out-Null; Start-Sleep 6
 Away; Shot 'f3_parsed'
 HeaderIcon 'Payload' | Out-Null; Start-Sleep 3
 Away; Shot 'f4_expand_menu'
-DumpNames 'names_expand.txt'
 ClickAny @('OK') 3 | Out-Null; Start-Sleep 6
 Away; Shot 'f5_expanded'
-HeaderIcon 'Payload.customer' | Out-Null; Start-Sleep 3
+DumpNames 'names_expanded.txt'
+if (-not (HeaderIcon 'Payload.customer')) { $it=FindByName 'Payload.items' 3; if ($it) { $r=$it.Current.BoundingRectangle; Write-Host "ITEMS $([int]$r.X)"; [U]::Click([int]($r.X-36),192) } }
+Start-Sleep 3
 Away; Shot 'f6_expand_customer'
 ClickAny @('OK') 3 | Out-Null; Start-Sleep 6
 Away; Shot 'f7_final'
