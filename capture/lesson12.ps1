@@ -107,13 +107,31 @@ $pq = FindByName 'Untitled - Power Query Editor' 10
 if ($pq) { try { $wp=$pq.GetCurrentPattern([System.Windows.Automation.WindowPattern]::Pattern); $wp.SetWindowVisualState([System.Windows.Automation.WindowVisualState]::Maximized) } catch {} }
 Start-Sleep 3; Away; Shot 'a1_start'
 DumpNames 'names_start.txt'
+function ClickLI($name) {
+  $c = New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::ControlTypeProperty, [System.Windows.Automation.ControlType]::ListItem)
+  $t0=Get-Date
+  while (((Get-Date)-$t0).TotalSeconds -lt 5) {
+    foreach ($e in (Root).FindAll([System.Windows.Automation.TreeScope]::Descendants,$c)) { if ($e.Current.Name -eq $name) { $r=$e.Current.BoundingRectangle; if ($r.Width -gt 0) { Write-Host "LI $name $([int]$r.X),$([int]$r.Y)"; [U]::Click([int]($r.X+$r.Width/2),[int]($r.Y+$r.Height/2)); return $true } } }
+    Start-Sleep -Milliseconds 400 }
+  Write-Host "NO LI $name"; return $false }
 # --- Group By on Sales
 ClickAny @('Sales') 4 | Out-Null; Start-Sleep 4
+Header 'Region'; Start-Sleep 2
 ClickAny @('Transform') 4 | Out-Null; Start-Sleep 2
-ClickAny @('Group By') 4 | Out-Null; Start-Sleep 4
+ClickAny @('Group By') 4 | Out-Null; Start-Sleep 6
 Away; Shot 'b1_group_dialog'
-DumpNames 'names_group.txt'
-Keys '{ESC}'; Start-Sleep 2
+[U]::Click(647,455); Start-Sleep 2; Away; Shot 'b2_group_advanced'
+[U]::Click(647,455); Start-Sleep 1; [U]::Click(647,455); Start-Sleep 1
+$b=FindByName 'Basic' 2; if ($b) { ClickEl $b }; Start-Sleep 2
+[U]::Click(727,572); Start-Sleep 1; Keys '^a'; Keys 'Total Revenue'; Start-Sleep 1
+[U]::Click(930,572); Start-Sleep 2; Away; Shot 'b3_operation_list'
+ClickLI 'Sum' | Out-Null; Start-Sleep 2
+[U]::Click(1134,572); Start-Sleep 2
+ClickLI 'Revenue' | Out-Null; Start-Sleep 2
+Away; Shot 'b4_group_filled'
+DumpNames 'names_group2.txt'
+ClickNamedAfter 'OK' 580 1100; Start-Sleep 8
+Away; Shot 'b5_grouped'
 # --- RegionTargets unpivot
 ClickAny @('RegionTargets') 4 | Out-Null; Start-Sleep 5
 Away; Shot 'c1_wide'
@@ -126,12 +144,19 @@ Away; Shot 'c3_unpivoted'
 # --- pivot back
 Header 'Attribute'; Start-Sleep 2
 ClickAny @('Pivot Column') 4 | Out-Null; Start-Sleep 4
+[U]::Click(756,493); Start-Sleep 2
+ClickLI 'Value' | Out-Null; Start-Sleep 2
+$ao=FindByName 'Advanced options' 2; if ($ao) { ClickEl $ao }; Start-Sleep 2
 Away; Shot 'd1_pivot_dialog'
-DumpNames 'names_pivot.txt'
-Keys '{ESC}'; Start-Sleep 2
+DumpNames 'names_pivot2.txt'
+ClickNamedAfter 'OK' 550 1100; Start-Sleep 7
+Away; Shot 'd2_pivoted'
 # --- transpose
+ClickAny @('Transform') 4 | Out-Null; Start-Sleep 2
 ClickAny @('Transpose') 4 | Out-Null; Start-Sleep 6
 Away; Shot 'e1_transposed'
+ClickAny @('Use First Row as Headers') 4 | Out-Null; Start-Sleep 5
+Away; Shot 'e2_headers'
 # --- JSON
 ClickAny @('OrderEvents') 4 | Out-Null; Start-Sleep 5
 Header 'Payload'; Start-Sleep 2
@@ -141,6 +166,8 @@ Away; Shot 'f2_parse_menu'
 ClickMenu 'JSON' | Out-Null; Start-Sleep 6
 Away; Shot 'f3_parsed'
 DumpNames 'names_parsed.txt'
+$hd=FindByName 'Payload' 3; if ($hd) { $r=$hd.Current.BoundingRectangle; Write-Host "PAYLOAD $([int]$r.X),$([int]$r.Y),$([int]$r.Width)" }
+$ex=FindByName 'Expand' 2; if ($ex) { ClickEl $ex; Start-Sleep 3; Away; Shot 'f4_expand_menu'; DumpNames 'names_expand.txt' }
 
 $rec.WaitForExit(5000) | Out-Null
 Stop-Transcript
