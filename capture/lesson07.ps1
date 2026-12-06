@@ -90,13 +90,13 @@ DumpNames 'names_model2.txt'
 ClickAny @('Advanced') 3; Start-Sleep 2
 Away; Shot 'g2_advanced'
 DumpNames 'names_model3.txt'
-if (ClickAny @('Storage mode','Storage mode DirectQuery','DirectQuery') 3) { Start-Sleep 2; Shot 'g3_storage_dropdown'; DumpNames 'names_dropdown.txt'; Keys '{ESC}'; Start-Sleep 1 }
+[U]::SetCursorPos(1499,703); Start-Sleep 1; [U]::Click(1499,703); Start-Sleep 2; Shot 'g3_storage_dropdown'; DumpNames 'names_dropdown.txt'; Keys '{ESC}'; Start-Sleep 1
 
 # ===== Status bar switch DirectQuery -> Import
 ClickByName 'Storage Mode: DirectQuery (click to change)' 5; Start-Sleep 4
 Away; Shot 'h1_switch_dialog'
 DumpNames 'names_switch.txt'
-ClickAny @('Switch all tables to Import mode','Switch','OK') 5; Start-Sleep 30
+[U]::SetCursorPos(1125,603); Start-Sleep 1; [U]::Click(1125,603); Start-Sleep 5; Shot 'h1b_loading'; Start-Sleep 30
 Away; Shot 'h2_after_switch'
 DumpNames 'names_after_switch.txt'
 ClickAny @('Table view') 5; Start-Sleep 6
@@ -106,7 +106,7 @@ ClickByName 'Model view' 5; Start-Sleep 6
 ClickAny @('Advanced') 3; Start-Sleep 2
 Away; Shot 'h4_model_import'
 DumpNames 'names_model_import.txt'
-if (ClickAny @('Storage mode','Storage mode Import','Import') 3) { Start-Sleep 2; Shot 'h5_import_dropdown'; Keys '{ESC}' }
+[U]::SetCursorPos(1499,703); Start-Sleep 1; [U]::Click(1499,703); Start-Sleep 2; Shot 'h5_import_dropdown'; DumpNames 'names_import_dropdown.txt'; Keys '{ESC}'
 
 $rec.WaitForExit(5000) | Out-Null
 Stop-Transcript
