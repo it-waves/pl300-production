@@ -1,0 +1,411 @@
+1
+00:00:00,300 --> 00:00:03,237
+The IT team sends a new extract, SalesRaw.
+
+2
+00:00:03,237 --> 00:00:05,824
+Finance wants it in the report today.
+
+3
+00:00:06,324 --> 00:00:08,129
+It loads without a single error.
+
+4
+00:00:08,129 --> 00:00:10,385
+But that doesn't mean the data is right.
+
+5
+00:00:10,885 --> 00:00:13,908
+Before you clean anything, you need to see
+what's wrong.
+
+6
+00:00:13,908 --> 00:00:14,826
+That's profiling.
+
+7
+00:00:16,526 --> 00:00:18,433
+Lesson 9. Profiling data.
+
+8
+00:00:18,433 --> 00:00:21,409
+This starts Masterclass 3, Power Query.
+
+9
+00:00:21,909 --> 00:00:24,100
+You'll turn on the three data preview tools.
+
+10
+00:00:24,600 --> 00:00:28,061
+Profile the whole table, not just the first
+thousand rows.
+
+11
+00:00:28,561 --> 00:00:33,008
+And read each column's statistics, to find
+the problems hiding in your data.
+
+12
+00:00:34,708 --> 00:00:37,611
+In the Power Query Editor, open the View
+tab.
+
+13
+00:00:37,611 --> 00:00:40,450
+The Data Preview group has three checkboxes.
+
+14
+00:00:40,950 --> 00:00:44,337
+Column quality shows the percentage of
+valid, error,
+
+15
+00:00:44,337 --> 00:00:46,486
+and empty values in every column.
+
+16
+00:00:46,986 --> 00:00:49,461
+Column distribution adds a small chart,
+
+17
+00:00:49,461 --> 00:00:52,318
+with the count of distinct and unique
+values.
+
+18
+00:00:52,818 --> 00:00:55,634
+And column profile opens a panel at the
+bottom,
+
+19
+00:00:55,634 --> 00:00:58,330
+with full statistics for the selected
+column.
+
+20
+00:01:00,030 --> 00:01:02,919
+Here's the trap. Look at the status bar.
+
+21
+00:01:02,919 --> 00:01:05,808
+Column profiling based on top 1000 rows.
+
+22
+00:01:06,308 --> 00:01:10,104
+By default, profiling only reads the first
+thousand rows.
+
+23
+00:01:10,104 --> 00:01:12,569
+Problems further down stay invisible.
+
+24
+00:01:13,069 --> 00:01:17,936
+Select that text, and choose Column
+profiling based on entire data set.
+
+25
+00:01:17,936 --> 00:01:19,375
+Now every row counts.
+
+26
+00:01:21,075 --> 00:01:25,360
+Now read the quality bars. Most columns are
+100% valid.
+
+27
+00:01:25,860 --> 00:01:27,403
+Region has empty values.
+
+28
+00:01:27,403 --> 00:01:30,745
+Those are nulls, rows where nobody entered a
+region.
+
+29
+00:01:31,245 --> 00:01:33,208
+Customer has empty values too.
+
+30
+00:01:33,208 --> 00:01:37,002
+Here they are blank text, twenty empty
+strings, not nulls.
+
+31
+00:01:37,502 --> 00:01:42,192
+Errors would appear in red, for example when
+a value can't be converted to the
+
+32
+00:01:42,192 --> 00:01:45,318
+column's type. You'll fix errors in the next
+lesson.
+
+33
+00:01:47,018 --> 00:01:50,725
+Distribution tells you about duplicates.
+Select OrderID.
+
+34
+00:01:51,225 --> 00:01:53,119
+Count is the number of rows.
+
+35
+00:01:53,119 --> 00:01:56,028
+Distinct is the number of different values.
+
+36
+00:01:56,028 --> 00:01:59,411
+And unique is how many values appear exactly
+once.
+
+37
+00:01:59,911 --> 00:02:02,633
+An OrderID should appear once per order.
+
+38
+00:02:02,633 --> 00:02:06,988
+If distinct is lower than the count, some
+orders are duplicated.
+
+39
+00:02:06,988 --> 00:02:09,982
+That breaks totals, and relationships later.
+
+40
+00:02:11,682 --> 00:02:13,561
+Now the column profile for Region.
+
+41
+00:02:13,561 --> 00:02:15,164
+There should be five regions.
+
+42
+00:02:15,664 --> 00:02:18,808
+But the statistics say sixteen distinct
+values.
+
+43
+00:02:18,808 --> 00:02:22,621
+Lower case east, and values with extra
+spaces at the end,
+
+44
+00:02:22,621 --> 00:02:24,829
+are counted as different regions.
+
+45
+00:02:25,329 --> 00:02:27,690
+Units shows a minimum below zero.
+
+46
+00:02:27,690 --> 00:02:31,338
+A negative quantity on a sales order is a
+red flag.
+
+47
+00:02:31,838 --> 00:02:36,232
+And Revenue has a text data type, with N/A
+as its maximum value.
+
+48
+00:02:36,232 --> 00:02:41,243
+That column will need a type change, and
+that's where errors will appear.
+
+49
+00:02:42,943 --> 00:02:45,441
+Column statistics change with the data type.
+
+50
+00:02:45,941 --> 00:02:50,523
+Numbers show minimum, maximum, average,
+standard deviation, zeros,
+
+51
+00:02:50,523 --> 00:02:52,189
+and even and odd counts.
+
+52
+00:02:52,689 --> 00:02:56,954
+Text shows empty strings, and the first and
+last values in sort order.
+
+53
+00:02:57,454 --> 00:03:01,781
+And the icon in each column header shows the
+data type.
+
+54
+00:03:01,781 --> 00:03:07,918
+123 for whole number, 1.2 for decimal, ABC
+for text, and a calendar for dates.
+
+55
+00:03:09,618 --> 00:03:11,951
+On the exam, this is skill 2.1.
+
+56
+00:03:11,951 --> 00:03:16,691
+Evaluate data, including data statistics and
+column properties.
+
+57
+00:03:17,191 --> 00:03:22,049
+If the question asks which values are
+missing or invalid, think column quality.
+
+58
+00:03:22,549 --> 00:03:26,918
+For duplicates, compare distinct and unique
+counts in column distribution.
+
+59
+00:03:27,418 --> 00:03:30,852
+For minimum, maximum, and averages, it's
+column profile.
+
+60
+00:03:31,352 --> 00:03:35,967
+And if the profile seems wrong, check
+whether it's based on the top thousand rows.
+
+61
+00:03:37,667 --> 00:03:38,952
+Four common mistakes.
+
+62
+00:03:39,452 --> 00:03:41,878
+One. Trusting the top thousand rows.
+
+63
+00:03:41,878 --> 00:03:43,899
+Switch to the entire data set.
+
+64
+00:03:44,399 --> 00:03:47,546
+Two. Thinking no load errors means clean
+data.
+
+65
+00:03:47,546 --> 00:03:50,966
+Nulls, blanks, and duplicates load without
+errors.
+
+66
+00:03:51,466 --> 00:03:53,710
+Three. Ignoring text variations.
+
+67
+00:03:53,710 --> 00:03:58,757
+East, lower case east, and East with a space
+are three different values.
+
+68
+00:03:59,257 --> 00:04:01,167
+Four. Profiling after loading.
+
+69
+00:04:01,167 --> 00:04:05,051
+Profile in Power Query, before the problems
+reach your model.
+
+70
+00:04:06,751 --> 00:04:09,090
+Knowledge check. Pause and answer these
+four.
+
+71
+00:04:09,590 --> 00:04:09,850
+One.
+
+72
+00:04:09,850 --> 00:04:14,136
+Which view shows the percentage of valid,
+error, and empty values?
+
+73
+00:04:14,636 --> 00:04:17,815
+Two. A key column has more rows than
+distinct values.
+
+74
+00:04:17,815 --> 00:04:19,254
+What does that tell you?
+
+75
+00:04:19,754 --> 00:04:20,102
+Three.
+
+76
+00:04:20,102 --> 00:04:23,518
+Your profile misses problems near the end of
+a large table.
+
+77
+00:04:23,518 --> 00:04:24,850
+What should you change?
+
+78
+00:04:25,350 --> 00:04:25,639
+Four.
+
+79
+00:04:25,639 --> 00:04:29,274
+Where do you see the minimum, maximum, and
+average of a column?
+
+80
+00:04:34,774 --> 00:04:38,643
+One, column quality. Two, the column has
+duplicates.
+
+81
+00:04:38,643 --> 00:04:41,246
+Three, profile the entire data set.
+
+82
+00:04:41,246 --> 00:04:43,106
+And four, column profile.
+
+83
+00:04:44,806 --> 00:04:45,774
+Let's recap.
+
+84
+00:04:46,274 --> 00:04:51,387
+Turn on column quality, column distribution,
+and column profile from the View tab.
+
+85
+00:04:51,887 --> 00:04:55,862
+Profile the entire data set, not just the
+first thousand rows.
+
+86
+00:04:56,362 --> 00:04:57,803
+Then read the numbers.
+
+87
+00:04:57,803 --> 00:05:01,534
+Empties, errors, duplicates, odd values, and
+wrong types.
+
+88
+00:05:02,034 --> 00:05:07,276
+In Lesson 10, you'll fix every problem you
+found today, and resolve import errors,
+
+89
+00:05:07,276 --> 00:05:08,555
+without losing rows.
+
+90
+00:05:09,055 --> 00:05:13,873
+If this helped you, please like the video,
+share it with someone learning Power BI,
+
+91
+00:05:13,873 --> 00:05:15,847
+and subscribe for the next lesson.
+

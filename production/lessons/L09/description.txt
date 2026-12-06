@@ -1,0 +1,37 @@
+Profile your data in Power Query before you clean it. On a real SQL Server extract with hidden problems, turn on Column quality, Column distribution and Column profile, switch profiling from the top 1000 rows to the entire data set, and read the statistics to find empty values, duplicates, inconsistent text, negative quantities and wrong data types. Lesson 9 of the complete PL-300 Power BI Data Analyst course (Masterclass 3: Power Query; exam skill 2.1).
+
+IN THIS LESSON
+• Why "no load errors" doesn't mean clean data
+• View → Data Preview: Column quality (valid, error, empty), Column distribution (distinct, unique), Column profile (column statistics and value distribution)
+• The status bar trap: "Column profiling based on top 1000 rows" → switch to the entire data set
+• Distinct vs unique: spotting duplicate keys (1,997 rows, 1,989 distinct, 1,981 unique)
+• Text problems: "East", "east" and "East  " counted as different values (16 distinct regions instead of 5)
+• Numeric red flags: a negative minimum in Units
+• Data types and the header icons (123, 1.2, ABC, date), and why a text Revenue column with "N/A" will produce errors
+• Exam clue words and 4 common mistakes
+
+BUILD IT YOURSELF
+1. In SQL Server, copy the Sales table to SalesRaw and add some problems: NULL regions, lower-case and trailing-space regions, blank customers, negative units, missing unit prices, "N/A" revenues and a few duplicate rows.
+2. Power BI Desktop → SQL Server → localhost\SQLEXPRESS, TidewellDB → tick SalesRaw → Transform Data.
+3. View → tick Column quality, Column distribution and Column profile.
+4. Select "Column profiling based on top 1000 rows" in the status bar → Column profiling based on entire data set.
+5. Select OrderID, Region, Customer, Units and Revenue in turn, and read their statistics.
+
+KNOWLEDGE CHECK ANSWERS
+1. Which view shows the percentage of valid, error and empty values? → Column quality
+2. A key column has more rows than distinct values. What does that tell you? → It has duplicates
+3. Your profile misses problems near the end of a large table. What should you change? → Profile the entire data set
+4. Where do you see the minimum, maximum and average of a column? → Column profile (column statistics)
+
+COURSE
+PL-300 Explained: The Only Course You'll Need. Start with the course intro, then watch the lessons in order.
+Previous: Lesson 8 · Parameters
+Next: Lesson 10 · Cleaning and import errors
+
+CHAPTERS
+{CHAPTERS}
+
+❤ If our lessons have helped you, consider buying us a coffee. Your support means more than you know and helps us keep education free. Thank you for being part of this journey!
+☕ https://ko-fi.com/devopssimplifiedhq
+
+#PL300 #PowerBI #PowerQuery #DataProfiling #DataAnalyst

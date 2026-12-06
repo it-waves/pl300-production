@@ -1,0 +1,12 @@
+0:00 No errors does not mean clean
+0:16 Lesson goals
+0:34 The three data preview tools
+0:59 Top 1000 rows vs entire data set
+1:20 Column quality
+1:46 Distinct vs unique: duplicates
+2:11 Column profile: odd values
+2:42 Statistics and data types
+3:09 How this appears on PL-300
+3:37 4 common mistakes
+4:06 Knowledge check
+4:44 Recap and next lesson

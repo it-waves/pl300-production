@@ -1,0 +1,103 @@
+// ===== LESSON 09 · PROFILING DATA =====
+const L9C=['Problem','Goals','3 tools','Sample','Quality','Duplicates','Profile','Types','Exam','Mistakes','Quiz','Recap'];
+const ch9=i=>chrome(i,LBL,L9C);
+const I9=n=>`img/l09_${n}.png`;
+
+SC.l9cold=(p,t)=>{
+ let h=BG+head('Tidewell','A new extract: SalesRaw');
+ const o=ap(.3,.6);
+ h+=`<div class="abs card" style="left:560px;top:250px;width:800px;padding:30px 36px;display:flex;gap:24px;align-items:center;border-color:${C.cy};${inn(.3,.6)}">${icBox('table',C.cy,72)}<div><div style="font:900 34px 'DejaVu Sans Mono'">dbo.SalesRaw</div><div style="font:600 22px Inter;color:${C.mut};margin-top:6px">1,997 rows · loads with 0 errors</div></div><span class="chip grn" style="margin-left:auto;font-size:22px;${pop(bt(1),.5)}">${ic('check',20,C.grl)} Loaded</span></div>`;
+ const Q=[['Missing regions',C.rd],['Blank customers',C.rd],['Duplicate orders',C.am],['"east" vs "East"',C.am],['Negative units',C.rd],['"N/A" revenue',C.am]];
+ Q.forEach(([l,c],i)=>{h+=`<div class="abs card" style="left:${200+(i%3)*520}px;top:${470+Math.floor(i/3)*150}px;width:480px;height:120px;padding:0 26px;display:flex;gap:18px;align-items:center;border-color:${c}88;${pop(bt(1)+1.2+i*.35,.5)}">${icBox('alert',c,56)}<span style="font:800 27px 'Inter Display'">${l}</span></div>`});
+ h+=`<div class="abs" style="left:0;right:0;top:820px;text-align:center;${inn(bt(2),.5)}"><span class="chip" style="font-size:26px">${ic('search',22,C.cyl)} Find problems before you fix them: profiling</span></div>`;
+ return h+ch9(0);
+};
+
+SC.l9title=(p,t)=>{
+ let h=BG+`<div class="abs" style="inset:0;background:radial-gradient(900px 500px at 50% 35%,rgba(76,201,240,.13),transparent 70%)"></div>`;
+ h+=`<div class="abs" style="left:0;right:0;top:140px;text-align:center"><div class="kick" style="${inn(.1)}">Lesson 09 · Masterclass 3: Power Query</div><div class="disp" style="font:900 92px/1.05 'Inter Display';margin-top:22px;letter-spacing:-.02em;${inn(.3,.8,30)}">Profiling <span style="color:${C.cyl}">data</span></div></div>`;
+ const O=[['eye','Column quality, distribution, profile',C.cy],['table','Profile the entire data set',C.am],['search','Read the statistics',C.gr]];
+ O.forEach(([n,l,col],i)=>{h+=`<div class="abs card" style="left:${170+i*540}px;top:470px;width:500px;height:230px;padding:32px;border-color:${col}88;${pop(bt(i+1),.6)}">${icBox(n,col,80)}<div style="font:800 30px/1.25 'Inter Display';margin-top:22px">${l}</div></div>`});
+ return h+ch9(1);
+};
+
+SC.l9props=(p,t)=>{
+ let h=BG+head('Column properties','Statistics follow the data type');
+ const N=[['Count · Error · Empty','all types'],['Distinct · Unique','all types'],['Min · Max · Average','numbers'],['Std deviation · Zero · Even · Odd','numbers'],['Empty string · Min · Max','text (sort order)']];
+ N.forEach(([a,b],i)=>{h+=`<div class="abs card" style="left:150px;top:${250+i*104}px;width:900px;height:86px;padding:0 28px;display:flex;justify-content:space-between;align-items:center;${inn(i<2?.4+i*.4:bt(i<4?1:2)+(i-2)*.5,.5)}"><span style="font:800 26px 'Inter Display'">${a}</span><span class="chip" style="font-size:19px">${b}</span></div>`});
+ const T=[['123','Whole number',C.cy],['1.2','Decimal number',C.gr],['ABC','Text',C.am],['📅','Date',C.pu]];
+ T.forEach(([g,l,c],i)=>{h+=`<div class="abs card" style="left:1130px;top:${250+i*130}px;width:640px;height:108px;padding:0 28px;display:flex;gap:26px;align-items:center;border-color:${c}88;${pop(bt(3)+.3+i*.6,.5)}"><span style="font:900 34px 'DejaVu Sans Mono';color:${c};width:90px">${g=='📅'?`<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>`:g}</span><span style="font:800 28px 'Inter Display'">${l}</span></div>`});
+ return h+ch9(7);
+};
+
+SC.l9exam=(p,t)=>{
+ let h=BG+head('PL-300 · skill 2.1','How it appears on the exam');
+ const R=[['Which values are missing or invalid?','Column quality',C.cy,bt(1)],['Are there duplicates?','Distinct vs unique',C.am,bt(2)],['Min, max, average?','Column profile',C.gr,bt(3)],['Profile looks wrong on a big table','Entire data set',C.pu,bt(4)]];
+ R.forEach(([q,a,c,s],i)=>{h+=`<div class="abs card" style="left:150px;top:${250+i*150}px;width:1620px;height:124px;padding:0 36px;display:flex;align-items:center;gap:30px;border-color:${c}88;${inn(s,.5)}">${icBox('search',c,60)}<span style="font:700 29px 'Inter Display';flex:1">${q}</span><svg width="60" height="30"><path d="M4 15H50M38 4l12 11-12 11" stroke="${c}" stroke-width="4" fill="none"/></svg><span class="chip" style="font-size:24px;border-color:${c};color:${c};${pop(s+1,.4)}">${a}</span></div>`});
+ return h+ch9(8);
+};
+
+SC.l9mistakes=(p,t)=>{
+ let h=BG+head('Watch out','4 common mistakes');
+ const M=[['Trusting the top 1000 rows','Profile the entire data set'],['"No load errors = clean"','Nulls, blanks, duplicates load fine'],['Ignoring text variations','"East" ≠ "east" ≠ "East  "'],['Profiling after loading','Profile in Power Query first']];
+ M.forEach(([m,f],i)=>{const s=bt(i+1);const fx=ap(s+2.2,.5);h+=`<div class="abs card" style="left:150px;top:${260+i*165}px;width:1620px;height:140px;padding:0 34px;display:flex;align-items:center;gap:28px;${inn(s,.5)}">
+  <span style="font:900 44px 'Inter Display';color:${C.am};width:44px">${i+1}</span>
+  <div style="display:flex;align-items:center;gap:16px;width:680px">${icBox('x',C.rd,64)}<span style="font:700 27px/1.25 'Inter Display';color:${fx>.5?C.mut:C.ink};text-decoration:${fx>.5?'line-through':'none'};text-decoration-color:${C.rd}">${m}</span></div>
+  <svg width="60" height="30" style="opacity:${fx}"><path d="M4 15H50M38 4l12 11-12 11" stroke="${C.gr}" stroke-width="4" fill="none"/></svg>
+  <div style="display:flex;align-items:center;gap:16px;opacity:${fx};transform:translateX(${(1-fx)*20}px)">${icBox('check',C.gr,64)}<span style="font:800 25px/1.25 'Inter Display';color:${C.grl}">${f}</span></div></div>`});
+ return h+ch9(9);
+};
+
+SC.l9quiz=(p,t)=>{
+ let h=BG+head('Knowledge check','Four quick questions');
+ const Q=[['Valid, error and empty percentages?','COLUMN QUALITY'],['Key column: more rows than distinct values?','DUPLICATES'],['Profile misses problems at the end of a big table?','ENTIRE DATA SET'],['Minimum, maximum and average?','COLUMN PROFILE']];
+ const rv=bt(6);
+ Q.forEach(([q,a],i)=>{const on=S.t>=rv+i*1.4;h+=`<div class="abs card" style="left:150px;top:${260+i*135}px;width:1620px;height:112px;padding:0 36px;display:flex;align-items:center;justify-content:space-between;border-color:${on?C.am:'rgba(120,170,240,.25)'};${inn(bt(i+1),.5)}"><div style="display:flex;gap:22px;align-items:center"><span style="font:900 40px 'Inter Display';color:${C.am}">${i+1}</span><span style="font:700 28px 'Inter Display'">${q}</span></div>${on?verdict(a,C.am,rv+i*1.4):`<span style="font:800 30px Inter;color:${C.dim}">?</span>`}</div>`});
+ h+=countdown(5,960,880);
+ return h+ch9(10);
+};
+
+SC.l9summary=(p,t)=>{
+ let h=BG+head('Recap','What you learned');
+ const R=[['eye','View → Data Preview','Column quality · distribution · profile',C.cy],['table','Entire data set','Not just the top 1000 rows',C.am],['search','Read the numbers','Empties · errors · duplicates · odd values · types',C.gr]];
+ R.forEach(([n,l,d,col],i)=>{h+=`<div class="abs card" style="left:150px;top:${250+i*150}px;width:1100px;height:128px;padding:0 30px;display:flex;gap:26px;align-items:center;border-color:${col}88;${inn(bt(i+1),.5)}">${icBox(n,col,72)}<div><div style="font:800 30px 'Inter Display'">${l}</div><div style="font:600 22px Inter;color:${C.mut};margin-top:6px">${d}</div></div></div>`});
+ h+=`<div class="abs card" style="left:1300px;top:250px;width:470px;height:428px;padding:34px;border-color:${C.am};${pop(bt(4),.6)}"><div class="kick">Next · Lesson 10</div><div style="font:900 42px/1.1 'Inter Display';margin-top:16px">Cleaning and import errors</div><div style="margin-top:22px">${['Nulls','Inconsistent values','Errors'].map((w,i)=>`<span class="chip" style="font-size:20px;${pop(bt(4)+.8+i*.3,.4)}">${w}</span>`).join('')}</div></div>`;
+ h+=`<div class="abs" style="left:150px;top:740px;display:flex;gap:24px">${[['thumb','Like',C.cy],['share','Share',C.gr],['play','Subscribe',C.rd]].map(([n,l,col],i)=>`<div class="card" style="padding:20px 36px;display:flex;gap:14px;align-items:center;border-color:${col}aa;${pop(bt(5)+.6+i*1.1,.5)}">${ic(n,34,col)}<span style="font:800 32px 'Inter Display'">${l}</span></div>`).join('')}</div>`;
+ return h+ch9(11);
+};
+
+const FQ=[960,560];
+SC.l9tools=(p,t)=>realZ('Real software','View → Data Preview',[
+ [0,I9('c2_view_tab'),[[288,23,53,23,'View',C.am,'below'],[153,49,261,89,'Data Preview',C.cy,'right']],[700,376]],
+ [bt(1),I9('d1_quality'),[[214,210,960,44,'Valid · Error · Empty',C.gr,'below']],[700,376]],
+ [bt(2),I9('d2_distribution'),[[214,255,960,80,'Distinct · unique',C.cy,'below']],[700,376]],
+ [bt(3),I9('d3_profile'),[[190,715,1450,300,'Column profile panel',C.am,'above']],[920,660]],
+],ch9(2),'SalesRaw');
+
+SC.l9sample=(p,t)=>realZ('Real software','Top 1000 rows or entire data set',[
+ [0,I9('d3_profile'),[[140,1011,212,20,'Based on top 1000 rows',C.rd,'above']],[700,660]],
+ [bt(1),I9('d3_profile'),[[195,750,195,20,'Count: 1000',C.rd,'right']],[700,660]],
+ [bt(2),I9('e1_profiling_menu'),[[140,985,293,44,'Entire data set',C.gr,'right']],[700,660]],
+ [mid(2,.6),I9('e2_entire'),[[195,750,195,20,'Count: 1,997',C.gr,'right'],[140,1011,212,20,'Entire data set',C.gr,'above']],[700,660]],
+],ch9(3),'1,997 rows');
+
+SC.l9quality=(p,t)=>realZ('Real software','Column quality',[
+ [0,I9('e2_entire'),[[214,210,1440,44,'Valid percentages',C.gr,'below']],[920,300]],
+ [bt(1),I9('e2_entire'),[[534,210,160,44,'Region: 2% empty',C.am,'below']],[700,300]],
+ [bt(2),I9('e2_entire'),[[1014,210,160,44,'Customer: 1% empty',C.am,'below']],[920,300]],
+ [bt(3),I9('e2_entire'),[[1499,210,160,44,'Errors show in red',C.rd,'below']],[1200,300]],
+],ch9(4),'Entire data set');
+
+SC.l9distinct=(p,t)=>realZ('Real software','Distinct vs unique',[
+ [0,I9('f_OrderID'),[[214,180,160,24,'OrderID',C.am,'right']],[700,376]],
+ [bt(1),I9('f_OrderID'),[[195,750,195,112,'Count 1,997 · Distinct 1,989 · Unique 1,981',C.cy,'right']],[700,660]],
+ [bt(2),I9('f_OrderID'),[[195,750,195,96,'8 duplicate orders',C.rd,'right']],[700,660]],
+],ch9(5),'Duplicates');
+
+SC.l9profile=(p,t)=>realZ('Real software','Column profile',[
+ [0,I9('f_Region'),[[534,180,160,24,'Region',C.am,'below']],[700,376]],
+ [bt(1),I9('f_Region'),[[195,822,195,20,'16 distinct',C.rd,'right'],[420,872,300,140,'east · East␣␣ · south…',C.am,'right']],[700,660]],
+ [bt(2),I9('f_Units'),[[195,918,195,20,'Min: -8',C.rd,'right']],[700,660]],
+ [bt(3),I9('f_Revenue'),[[1519,180,160,24,'ABC: text type',C.am,'left']],[1200,376]],
+ [mid(3,.5),I9('f_Revenue'),[[195,918,195,20,'Max: N/A',C.rd,'right']],[700,660]],
+],ch9(6),'Odd values');
