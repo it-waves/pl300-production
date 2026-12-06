@@ -75,6 +75,7 @@ function ClickMenu($prefix,$hoverOnly=$false) {
     foreach ($e in $all) { $n=$e.Current.Name; if ($n -like "$prefix,*" -or $n -eq $prefix -or $n -like "$prefix submenu*") { $r=$e.Current.BoundingRectangle; if ($r.Width -gt 0) { Write-Host "MENU '$n' $([int]$r.X),$([int]$r.Y)"; [U]::SetCursorPos([int]($r.X+$r.Width/2),[int]($r.Y+$r.Height/2)); Start-Sleep 1; if (-not $hoverOnly) { [U]::Click([int]($r.X+$r.Width/2),[int]($r.Y+$r.Height/2)) }; return $true } } }
     Start-Sleep -Milliseconds 500 }
   Write-Host "NO MENU $prefix"; return $false }
+function Lit($t) { ($t -replace '([\+\^%~\(\)\{\}\[\]])','{$1}') }
 function Header($name) { $c=FindByName $name 4; if ($c) { $r=$c.Current.BoundingRectangle; [U]::Click([int]($r.X+$r.Width/2),[int]($r.Y+$r.Height/2)) } else { Write-Host "NO HEADER $name" } }
 # ===== L11: types and columns
 ClickByName 'SQL Server' 8; Start-Sleep 6
@@ -102,18 +103,34 @@ Away; Shot 'c1_add_column_tab'
 DumpNames 'names_add_column.txt'
 ClickAny @('Conditional Column') 4 | Out-Null; Start-Sleep 4
 Away; Shot 'c2_conditional_dialog'
-DumpNames 'names_conditional.txt'
-Keys '{ESC}'; Start-Sleep 2
+[U]::Click(570,436); Start-Sleep 1; Keys '^a'; Keys 'Order Size'; Start-Sleep 1
+[U]::Click(574,500); Start-Sleep 2; Shot 'c3_colname_list'
+if (-not (ClickNamedAfter 'Units' 500 520)) { Keys 'Units{ENTER}' }; Start-Sleep 2
+[U]::Click(716,500); Start-Sleep 2; Shot 'c4_operator_list'
+if (-not (ClickNamedAfter 'is greater than or equal to' 500 650)) { DumpNames 'names_operator.txt'; Keys '{ESC}' }; Start-Sleep 2
+[U]::Click(910,500); Start-Sleep 1; Keys '4'; Start-Sleep 1
+[U]::Click(1180,500); Start-Sleep 1; Keys 'Bulk'; Start-Sleep 1
+[U]::Click(660,624); Start-Sleep 1; Keys 'Single'; Start-Sleep 1
+Away; Shot 'c5_conditional_filled'
+ClickNamedAfter 'OK' 600 1100 | Out-Null; Start-Sleep 8
+Away; Shot 'c6_order_size'
+ClickAny @('Add Column') 4 | Out-Null; Start-Sleep 2
 ClickAny @('Custom Column') 4 | Out-Null; Start-Sleep 4
 Away; Shot 'd1_custom_dialog'
-DumpNames 'names_custom.txt'
-Keys '{ESC}'; Start-Sleep 2
-$ce = FindByName 'Column From Examples' 3; if ($ce) { ClickEl $ce }; Start-Sleep 3
-Away; Shot 'e1_examples_menu'
-DumpNames 'names_examples_menu.txt'
-if (-not (ClickMenu 'From All Columns')) { Keys '{ESC}' }; Start-Sleep 6
-Away; Shot 'e2_examples_pane'
-DumpNames 'names_examples.txt'
+[U]::Click(850,416); Start-Sleep 1; Keys '^a'; Keys 'Revenue Check'; Start-Sleep 1
+[U]::Click(850,520); Start-Sleep 1; Keys '^a'; Keys (Lit '= [Units] * [UnitPrice]'); Start-Sleep 2
+Away; Shot 'd2_custom_filled'
+ClickNamedAfter 'OK' 600 1050 | Out-Null; Start-Sleep 8
+Away; Shot 'd3_revenue_check'
+ClickAny @('Add Column') 4 | Out-Null; Start-Sleep 2
+$ce = FindByName 'Column From Examples' 3; if ($ce) { ClickEl $ce }; Start-Sleep 6
+Away; Shot 'e1_examples_pane'
+$cols = FindByName 'Column1' 3; if ($cols) { $r=$cols.Current.BoundingRectangle; [U]::Click([int]($r.X+60),[int]($r.Y+$r.Height+12)) }; Start-Sleep 2
+Keys 'January'; Start-Sleep 1; Keys '{ENTER}'; Start-Sleep 8
+Away; Shot 'e2_examples_typed'
+DumpNames 'names_examples2.txt'
+ClickNamedAfter 'OK' 150 1400 | Out-Null; Start-Sleep 8
+Away; Shot 'e3_month_column'
 
 $rec.WaitForExit(5000) | Out-Null
 Stop-Transcript
