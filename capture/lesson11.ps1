@@ -104,15 +104,16 @@ DumpNames 'names_add_column.txt'
 ClickAny @('Conditional Column') 4 | Out-Null; Start-Sleep 4
 Away; Shot 'c2_conditional_dialog'
 [U]::Click(570,436); Start-Sleep 1; Keys '^a'; Keys 'Order Size'; Start-Sleep 1
-Keys '{TAB}'; Start-Sleep 1; Keys '%{DOWN}'; Start-Sleep 2; Shot 'c3_colname_list'
-Keys 'Units'; Start-Sleep 1; Keys '{ENTER}'; Start-Sleep 2
+[U]::Click(640,501); Start-Sleep 2; Shot 'c3_colname_list'
+DumpNames 'names_colname_list.txt'
+if (-not (ClickNamedAfter 'Units' 515 560)) { Keys 'Units'; Start-Sleep 1; Keys '{ENTER}' }; Start-Sleep 2
 Shot 'c3b_units_set'
-Keys '{TAB}'; Start-Sleep 1; Keys '%{DOWN}'; Start-Sleep 2; Shot 'c4_operator_list'
+[U]::Click(780,501); Start-Sleep 2; Shot 'c4_operator_list'
 DumpNames 'names_operator.txt'
-Keys 'is greater than or equal to'; Start-Sleep 1; Keys '{ENTER}'; Start-Sleep 2
+if (-not (ClickNamedAfter 'is greater than or equal to' 515 700)) { Keys 'is greater than or equal to'; Start-Sleep 1; Keys '{ENTER}' }; Start-Sleep 2
 Shot 'c4b_operator_set'
-[U]::Click(910,500); Start-Sleep 1; Keys '4'; Start-Sleep 1
-[U]::Click(1180,500); Start-Sleep 1; Keys 'Bulk'; Start-Sleep 1
+[U]::Click(980,501); Start-Sleep 1; Keys '4'; Start-Sleep 1
+[U]::Click(1250,501); Start-Sleep 1; Keys 'Bulk'; Start-Sleep 1
 [U]::Click(660,624); Start-Sleep 1; Keys 'Single'; Start-Sleep 1
 Away; Shot 'c5_conditional_filled'
 ClickNamedAfter 'OK' 600 1100 | Out-Null; Start-Sleep 8
