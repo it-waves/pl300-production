@@ -127,6 +127,7 @@ function SelectCombo($prefix,$item) {
   Write-Host "NO COMBO $prefix"; return $false }
 # --- RegionTargets unpivot
 ClickAny @('RegionTargets') 4 | Out-Null; Start-Sleep 5
+ClickAny @('Transform') 4 | Out-Null; Start-Sleep 2
 Away; Shot 'c1_wide'
 Header 'Region'; Start-Sleep 2
 $up = FindByName 'Unpivot Columns' 3
@@ -137,7 +138,7 @@ Away; Shot 'c3_unpivoted'
 # --- pivot back
 Header 'Attribute'; Start-Sleep 2
 ClickAny @('Pivot Column') 4 | Out-Null; Start-Sleep 4
-[U]::Click(756,493); Start-Sleep 2; Keys '{DOWN}'; Start-Sleep 1; Keys '{ENTER}'; Start-Sleep 2
+[U]::Click(756,493); Start-Sleep 2; Away; Shot 'd0_values_open'; Keys '{DOWN}'; Start-Sleep 1; Keys '{ENTER}'; Start-Sleep 2
 $ao=FindByName 'Advanced options' 2; if ($ao) { ClickEl $ao }; Start-Sleep 2
 Away; Shot 'd1_pivot_dialog'
 ClickNamedAfter 'OK' 550 1100; Start-Sleep 7
@@ -148,24 +149,5 @@ ClickAny @('Transpose') 4 | Out-Null; Start-Sleep 6
 Away; Shot 'e1_transposed'
 ClickAny @('Use First Row as Headers') 4 | Out-Null; Start-Sleep 5
 Away; Shot 'e2_headers'
-# --- JSON
-ClickAny @('OrderEvents') 4 | Out-Null; Start-Sleep 5
-Header 'Payload'; Start-Sleep 2
-Away; Shot 'f1_events'
-$pa = FindByName 'Parse' 3; if ($pa) { ClickEl $pa }; Start-Sleep 2
-Away; Shot 'f2_parse_menu'
-ClickMenu 'JSON' | Out-Null; Start-Sleep 6
-Away; Shot 'f3_parsed'
-HeaderIcon 'Payload' | Out-Null; Start-Sleep 3
-Away; Shot 'f4_expand_menu'
-ClickAny @('OK') 3 | Out-Null; Start-Sleep 6
-Away; Shot 'f5_expanded'
-DumpNames 'names_expanded.txt'
-if (-not (HeaderIcon 'Payload.customer')) { $it=FindByName 'Payload.items' 3; if ($it) { $r=$it.Current.BoundingRectangle; Write-Host "ITEMS $([int]$r.X)"; [U]::Click([int]($r.X-36),192) } }
-Start-Sleep 3
-Away; Shot 'f6_expand_customer'
-ClickAny @('OK') 3 | Out-Null; Start-Sleep 6
-Away; Shot 'f7_final'
-
 $rec.WaitForExit(5000) | Out-Null
 Stop-Transcript
