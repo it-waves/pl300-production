@@ -103,10 +103,11 @@ DumpNames 'names_filter_menu.txt'
 ClickAny @('Date Filters') 4; Start-Sleep 2
 Away; Shot 'g2_date_filters'
 DumpNames 'names_date_filters.txt'
-[U]::SetCursorPos(579,395); Start-Sleep 1; [U]::Click(579,395); Start-Sleep 4
+Keys '{RIGHT}'; Start-Sleep 1; Keys '{DOWN}{DOWN}'; Start-Sleep 1; Away; Shot 'g2b_after_focus'; Keys '{ENTER}'; Start-Sleep 5
 Away; Shot 'g3_filter_dialog'
 DumpNames 'names_filter_dialog.txt'
 $fw = FindByName 'Filter Rows' 3
+if (-not $fw) { $fw = FindByName 'Filter rows' 2 }
 if ($fw) {
   $win = $fw; try { $p=[System.Windows.Automation.TreeWalker]::ControlViewWalker; while ($win -and $win.Current.ControlType.ProgrammaticName -ne 'ControlType.Window') { $win=$p.GetParent($win) } } catch {}
   $all = $win.FindAll([System.Windows.Automation.TreeScope]::Descendants, [System.Windows.Automation.Condition]::TrueCondition)
@@ -144,8 +145,11 @@ if ($td) { $r=$td.Current.BoundingRectangle; Write-Host "TD $($r.X),$($r.Y),$($r
 Start-Sleep 3; Away; Shot 'i1_td_menu'
 DumpNames 'names_td_menu.txt'
 ClickAny @('Edit parameters','Edit Parameters') 4; Start-Sleep 5
-[U]::SetCursorPos(1000,300); Start-Sleep 2; Away; Shot 'i2_edit_params'
+Keys '{TAB}'; Start-Sleep 2; Away; Shot 'i2_edit_params'
 DumpNames 'names_edit_params.txt'
+$sd = FindByName 'StartDate' 3
+$eds = (Root).FindAll([System.Windows.Automation.TreeScope]::Descendants, (New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::ControlTypeProperty,[System.Windows.Automation.ControlType]::Edit)))
+foreach ($e in $eds) { $r=$e.Current.BoundingRectangle; Write-Host ("ED '{0}' {1},{2},{3},{4}" -f $e.Current.Name,[int]$r.X,[int]$r.Y,[int]$r.Width,[int]$r.Height) }
 
 $rec.WaitForExit(5000) | Out-Null
 Stop-Transcript
