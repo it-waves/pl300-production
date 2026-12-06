@@ -78,15 +78,35 @@ ClickAny @('Start recording') 5; Start-Sleep 3
 ClickAny @('Refresh visuals') 5; Start-Sleep 10
 Away; Shot 'e1_perf'
 DumpNames 'names_perf.txt'
-ClickAny @('Card','Sum of Revenue') 3; Start-Sleep 2
+[U]::SetCursorPos(1163,327); Start-Sleep 1; [U]::Click(1163,327); Start-Sleep 2
 Away; Shot 'e2_perf_expand'
+DumpNames 'names_perf2.txt'
 
-# ===== Table view and Model view
-ClickByName 'Table view' 5; Start-Sleep 8
-Away; Shot 'f1_table_view'
+# ===== Model view: table properties, storage mode
 ClickByName 'Model view' 5; Start-Sleep 8
-Away; Shot 'g1_model_view'
-DumpNames 'names_model.txt'
+[U]::SetCursorPos(170,257); Start-Sleep 1; [U]::Click(170,257); Start-Sleep 3
+Away; Shot 'g1_model_sales'
+DumpNames 'names_model2.txt'
+ClickAny @('Advanced') 3; Start-Sleep 2
+Away; Shot 'g2_advanced'
+DumpNames 'names_model3.txt'
+if (ClickAny @('Storage mode','Storage mode DirectQuery','DirectQuery') 3) { Start-Sleep 2; Shot 'g3_storage_dropdown'; DumpNames 'names_dropdown.txt'; Keys '{ESC}'; Start-Sleep 1 }
+
+# ===== Status bar switch DirectQuery -> Import
+ClickByName 'Storage Mode: DirectQuery (click to change)' 5; Start-Sleep 4
+Away; Shot 'h1_switch_dialog'
+DumpNames 'names_switch.txt'
+ClickAny @('Switch all tables to Import mode','Switch','OK') 5; Start-Sleep 30
+Away; Shot 'h2_after_switch'
+DumpNames 'names_after_switch.txt'
+ClickAny @('Table view') 5; Start-Sleep 6
+Away; Shot 'h3_table_view'
+ClickByName 'Model view' 5; Start-Sleep 6
+[U]::SetCursorPos(170,257); Start-Sleep 1; [U]::Click(170,257); Start-Sleep 3
+ClickAny @('Advanced') 3; Start-Sleep 2
+Away; Shot 'h4_model_import'
+DumpNames 'names_model_import.txt'
+if (ClickAny @('Storage mode','Storage mode Import','Import') 3) { Start-Sleep 2; Shot 'h5_import_dropdown'; Keys '{ESC}' }
 
 $rec.WaitForExit(5000) | Out-Null
 Stop-Transcript
