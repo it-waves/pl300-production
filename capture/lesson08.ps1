@@ -103,13 +103,15 @@ DumpNames 'names_filter_menu.txt'
 ClickAny @('Date Filters') 4; Start-Sleep 2
 Away; Shot 'g2_date_filters'
 DumpNames 'names_date_filters.txt'
-ClickAny @('After...','After') 4; Start-Sleep 4
+[U]::SetCursorPos(579,395); Start-Sleep 1; [U]::Click(579,395); Start-Sleep 4
 Away; Shot 'g3_filter_dialog'
 DumpNames 'names_filter_dialog.txt'
-# ===== Close & Apply, then a card
-# try value-type dropdown candidates
-$all = (Root).FindAll([System.Windows.Automation.TreeScope]::Descendants, [System.Windows.Automation.Condition]::TrueCondition)
-foreach ($e in $all) { try { $c=$e.Current; if ($c.BoundingRectangle.Width -gt 0 -and $c.ControlType.ProgrammaticName -match 'ComboBox|Button|SplitButton|MenuItem') { $r=$c.BoundingRectangle; if ($r.Y -gt 300 -and $r.Y -lt 800 -and $r.X -gt 500 -and $r.X -lt 1450) { Write-Host ("DLG {0} '{1}' {2},{3},{4},{5}" -f $c.ControlType.ProgrammaticName,$c.Name,[int]$r.X,[int]$r.Y,[int]$r.Width,[int]$r.Height) } } } catch {} }
+$fw = FindByName 'Filter Rows' 3
+if ($fw) {
+  $win = $fw; try { $p=[System.Windows.Automation.TreeWalker]::ControlViewWalker; while ($win -and $win.Current.ControlType.ProgrammaticName -ne 'ControlType.Window') { $win=$p.GetParent($win) } } catch {}
+  $all = $win.FindAll([System.Windows.Automation.TreeScope]::Descendants, [System.Windows.Automation.Condition]::TrueCondition)
+  foreach ($e in $all) { try { $c=$e.Current; $r=$c.BoundingRectangle; if ($r.Width -gt 0) { Write-Host ("FR {0} '{1}' {2},{3},{4},{5}" -f $c.ControlType.ProgrammaticName,$c.Name,[int]$r.X,[int]$r.Y,[int]$r.Width,[int]$r.Height) } } catch {} }
+} else { Write-Host 'NO FILTER ROWS WINDOW' }
 Keys '{ESC}'; Start-Sleep 2
 # ===== use the parameters in the Source step
 ClickByName 'Source' 5; Start-Sleep 4
@@ -124,12 +126,17 @@ Keys '{ENTER}'; Start-Sleep 10
 Away; Shot 'f3_source_done'
 DumpNames 'names_source.txt'
 
-[U]::Click(1716,336); Start-Sleep 5
+[U]::Click(1716,336); Start-Sleep 3; [U]::Click(1716,336); Start-Sleep 6
 Away; Shot 'f4_last_step'
 Keys '{ESC}'; Start-Sleep 2
 ClickAny @('Close & Apply','Close &Apply') 6; Start-Sleep 25
 ClickAny @('No thanks') 2
 Away; Shot 'h1_report'
+$FieldRow=@{Category=0;Customer=1;OrderDate=2;OrderID=3;Product=4;Region=5;Revenue=6;UnitPrice=7;Units=8}
+ClickByName 'Sales' 5; Start-Sleep 3
+[U]::SetCursorPos(1791,418); Start-Sleep 1; [U]::Click(1791,418); Start-Sleep 5
+ClickByName 'Card' 5; Start-Sleep 5
+Away; Shot 'h2_card'
 DumpNames 'names_report.txt'
 # Edit parameters from the report: Transform data split button, lower half
 $td = FindByName 'Transform data' 5
@@ -137,7 +144,7 @@ if ($td) { $r=$td.Current.BoundingRectangle; Write-Host "TD $($r.X),$($r.Y),$($r
 Start-Sleep 3; Away; Shot 'i1_td_menu'
 DumpNames 'names_td_menu.txt'
 ClickAny @('Edit parameters','Edit Parameters') 4; Start-Sleep 5
-Away; Shot 'i2_edit_params'
+[U]::SetCursorPos(1000,300); Start-Sleep 2; Away; Shot 'i2_edit_params'
 DumpNames 'names_edit_params.txt'
 
 $rec.WaitForExit(5000) | Out-Null
