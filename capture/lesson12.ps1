@@ -120,9 +120,8 @@ Header 'Region'; Start-Sleep 2
 ClickAny @('Transform') 4 | Out-Null; Start-Sleep 2
 ClickAny @('Group By') 4 | Out-Null; Start-Sleep 6
 Away; Shot 'b1_group_dialog'
-[U]::Click(647,455); Start-Sleep 2; Away; Shot 'b2_group_advanced'
-[U]::Click(647,455); Start-Sleep 1; [U]::Click(647,455); Start-Sleep 1
-$b=FindByName 'Basic' 2; if ($b) { ClickEl $b }; Start-Sleep 2
+[U]::Click(706,455); Start-Sleep 2; Away; Shot 'b2_group_advanced'
+[U]::Click(647,455); Start-Sleep 2
 [U]::Click(727,572); Start-Sleep 1; Keys '^a'; Keys 'Total Revenue'; Start-Sleep 1
 [U]::Click(930,572); Start-Sleep 2; Away; Shot 'b3_operation_list'
 ClickLI 'Sum' | Out-Null; Start-Sleep 2
