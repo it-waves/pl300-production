@@ -1,0 +1,68 @@
+// ===== LESSON 12 · GROUP, PIVOT, UNPIVOT, TRANSPOSE, JSON =====
+const L12C=['Problem','Goals','Group','Unpivot','Pivot','Transpose','JSON','Choose','Exam','Mistakes','Quiz','Recap'];
+const ch12=i=>chrome(i,LBL,L12C);
+const I12=n=>`img/l12_${n}.png`;
+const DQ12=[960,520];
+const ST12=(i,l,c)=>[1679,305+20*i,216,20,l,c||C.am,'left'];
+
+SC.l12cold=(p,t)=>{
+ let h=BG+head('Tidewell','Right data, wrong shape');
+ const mini=(rows,c)=>`<div style="display:grid;grid-template-columns:repeat(${rows[0].length},1fr);gap:4px;margin-top:16px">${rows.flat().map((v,i)=>`<div style="background:${i<rows[0].length?c+'33':'rgba(255,255,255,.05)'};border-radius:6px;padding:6px 8px;font:700 17px 'DejaVu Sans Mono';color:${i<rows[0].length?c:C.ink};white-space:nowrap;overflow:hidden">${v}</div>`).join('')}</div>`;
+ const Q=[['calendar','Targets: one column per month',mini([['Region','Jan','Feb','Mar'],['North','42000','40000','45000']],C.cy),C.cy],
+  ['code','Events: JSON text',`<div style="margin-top:16px;font:700 18px/1.5 'DejaVu Sans Mono';color:${C.aml};background:rgba(0,0,0,.3);border-radius:10px;padding:12px">{"orderId":10001,"channel":"Web",<br>&nbsp;"customer":{"name":"Smith LLC"}}</div>`,C.am],
+  ['chart','Manager: one total per region',mini([['Region','Total Revenue'],['North','…'],['South','…']],C.gr),C.gr]];
+ Q.forEach(([n,a,b,c],i)=>{h+=`<div class="abs card" style="left:${110+i*580}px;top:250px;width:540px;height:400px;padding:30px;border-color:${c}88;${pop(bt(1)+.2+i*1.2,.5)}">${icBox(n==='calendar'?'clock':n==='code'?'msg':n,c,60)}<div style="font:800 28px 'Inter Display';margin-top:16px">${a}</div>${b}</div>`});
+ h+=`<div class="abs" style="left:0;right:0;top:720px;text-align:center;${inn(bt(2),.5)}"><span class="chip" style="font-size:26px">${ic('layers',22,C.grl)} Reshape it in Power Query</span></div>`;
+ return h+ch12(0);
+};
+
+SC.l12title=(p,t)=>{
+ let h=BG+`<div class="abs" style="inset:0;background:radial-gradient(900px 500px at 50% 35%,rgba(76,201,240,.14),transparent 70%)"></div>`;
+ h+=`<div class="abs" style="left:0;right:0;top:140px;text-align:center"><div class="kick" style="${inn(.1)}">Lesson 12 · Masterclass 3: Power Query</div><div class="disp" style="font:900 84px/1.05 'Inter Display';margin-top:22px;letter-spacing:-.02em;${inn(.3,.8,30)}">Reshape tables<br><span style="color:${C.cyl}">with a few clicks</span></div></div>`;
+ const O=[['calc','Group and summarize',C.gr],['refresh','Pivot · unpivot · transpose',C.cy],['tree','JSON to a table',C.am]];
+ O.forEach(([n,l,col],i)=>{h+=`<div class="abs card" style="left:${170+i*540}px;top:500px;width:500px;height:230px;padding:32px;border-color:${col}88;${pop(bt(i+1),.6)}">${icBox(n,col,80)}<div style="font:800 30px/1.25 'Inter Display';margin-top:22px">${l}</div></div>`});
+ return h+ch12(1);
+};
+
+SC.l12choose=(p,t)=>{
+ let h=BG+head('Decision guide','Which transform should you use?');
+ const R=[['calc','Group By','Summarize rows to a coarser grain',C.gr],['layers','Unpivot','Values spread across many columns, like months',C.cy],['table','Pivot','Spread values from rows into columns',C.pu],['refresh','Transpose','A table that is on its side',C.am],['tree','Parse + Expand','JSON and XML text into columns',C.rd]];
+ R.forEach(([n,l,d,c],i)=>{h+=`<div class="abs card" style="left:150px;top:${240+i*128}px;width:1620px;height:108px;padding:0 34px;display:flex;align-items:center;gap:30px;border-color:${c}88;${inn(bt(i+1),.5)}">${icBox(n,c,60)}<span style="font:900 32px 'Inter Display';color:${c};width:380px">${l}</span><span style="font:700 26px/1.3 Inter">${d}</span></div>`});
+ return h+ch12(7);
+};
+
+SC.l12exam=(p,t)=>{
+ let h=BG+head('PL-300 · skills 3.3, 3.4 and 3.5','How it appears on the exam');
+ const R=[['One column per month, you need a date column','Unpivot other columns',C.cy,bt(1)],['Summarize rows by a category','Group By',C.gr,bt(2)],['A column of JSON text','Parse, then expand',C.am,bt(3)]];
+ R.forEach(([q,a,c,s],i)=>{h+=`<div class="abs card" style="left:150px;top:${270+i*170}px;width:1620px;height:136px;padding:0 36px;display:flex;align-items:center;gap:30px;border-color:${c}88;${inn(s,.5)}">${icBox('search',c,60)}<span style="font:700 29px 'Inter Display';flex:1">${q}</span><svg width="60" height="30"><path d="M4 15H50M38 4l12 11-12 11" stroke="${c}" stroke-width="4" fill="none"/></svg><span class="chip" style="font-size:24px;border-color:${c};color:${c};${pop(s+1,.4)}">${a}</span></div>`});
+ return h+ch12(8);
+};
+
+SC.l12mistakes=(p,t)=>{
+ let h=BG+head('Watch out','4 common mistakes');
+ const M=[['Unpivot Only Selected Columns','Unpivot Other Columns'],['Grouping too early','Keep detail you still need'],['Pivot with duplicates, no aggregate','Choose an aggregate'],['No headers after a transpose','Use First Row as Headers']];
+ M.forEach(([m,f],i)=>{const s=bt(i+1);const fx=ap(s+2.2,.5);h+=`<div class="abs card" style="left:150px;top:${260+i*165}px;width:1620px;height:140px;padding:0 34px;display:flex;align-items:center;gap:28px;${inn(s,.5)}">
+  <span style="font:900 44px 'Inter Display';color:${C.am};width:44px">${i+1}</span>
+  <div style="display:flex;align-items:center;gap:16px;width:680px">${icBox('x',C.rd,64)}<span style="font:700 27px/1.25 'Inter Display';color:${fx>.5?C.mut:C.ink};text-decoration:${fx>.5?'line-through':'none'};text-decoration-color:${C.rd}">${m}</span></div>
+  <svg width="60" height="30" style="opacity:${fx}"><path d="M4 15H50M38 4l12 11-12 11" stroke="${C.gr}" stroke-width="4" fill="none"/></svg>
+  <div style="display:flex;align-items:center;gap:16px;opacity:${fx};transform:translateX(${(1-fx)*20}px)">${icBox('check',C.gr,64)}<span style="font:800 25px/1.25 'Inter Display';color:${C.grl}">${f}</span></div></div>`});
+ return h+ch12(9);
+};
+
+SC.l12quiz=(p,t)=>{
+ let h=BG+head('Knowledge check','Four quick questions');
+ const Q=[['One column per month?','UNPIVOT OTHER COLUMNS'],['Total revenue per region?','GROUP BY'],['Rows and columns swapped?','TRANSPOSE'],['A column of JSON text?','PARSE, THEN EXPAND']];
+ const rv=bt(6);
+ Q.forEach(([q,a],i)=>{const on=S.t>=rv+i*1.4;h+=`<div class="abs card" style="left:150px;top:${260+i*135}px;width:1620px;height:112px;padding:0 36px;display:flex;align-items:center;justify-content:space-between;border-color:${on?C.am:'rgba(120,170,240,.25)'};${inn(bt(i+1),.5)}"><div style="display:flex;gap:22px;align-items:center"><span style="font:900 40px 'Inter Display';color:${C.am}">${i+1}</span><span style="font:700 28px 'Inter Display'">${q}</span></div>${on?verdict(a,C.am,rv+i*1.4):`<span style="font:800 30px Inter;color:${C.dim}">?</span>`}</div>`});
+ h+=countdown(5,960,880);
+ return h+ch12(10);
+};
+
+SC.l12summary=(p,t)=>{
+ let h=BG+head('Recap','What you learned');
+ const R=[['calc','Group By','Summarize rows with Sum, Count and more',C.gr],['layers','Pivot · Unpivot · Transpose','Columns to rows, rows to columns, flip the table',C.cy],['tree','Parse and Expand','JSON text into columns',C.am]];
+ R.forEach(([n,l,d,col],i)=>{h+=`<div class="abs card" style="left:150px;top:${250+i*150}px;width:1100px;height:128px;padding:0 30px;display:flex;gap:26px;align-items:center;border-color:${col}88;${inn(bt(i+1),.5)}">${icBox(n,col,72)}<div><div style="font:800 30px 'Inter Display'">${l}</div><div style="font:600 22px Inter;color:${C.mut};margin-top:6px">${d}</div></div></div>`});
+ h+=`<div class="abs card" style="left:1300px;top:250px;width:470px;height:428px;padding:34px;border-color:${C.am};${pop(bt(3),.6)}"><div class="kick">Next · Lesson 13</div><div style="font:900 42px/1.1 'Inter Display';margin-top:16px">Combine queries</div><div style="margin-top:22px">${['Reference','Duplicate','Merge','Append','Load'].map((w,i)=>`<span class="chip" style="font-size:20px;${pop(bt(3)+.8+i*.3,.4)}">${w}</span>`).join('')}</div></div>`;
+ h+=`<div class="abs" style="left:150px;top:740px;display:flex;gap:24px">${[['thumb','Like',C.cy],['share','Share',C.gr],['play','Subscribe',C.rd]].map(([n,l,col],i)=>`<div class="card" style="padding:20px 36px;display:flex;gap:14px;align-items:center;border-color:${col}aa;${pop(bt(4)+.6+i*1.1,.5)}">${ic(n,34,col)}<span style="font:800 32px 'Inter Display'">${l}</span></div>`).join('')}</div>`;
+ return h+ch12(11);
+};

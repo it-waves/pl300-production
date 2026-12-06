@@ -1,0 +1,389 @@
+1
+00:00:00,300 --> 00:00:02,884
+Your data is clean, but it isn't the right
+shape.
+
+2
+00:00:03,384 --> 00:00:06,110
+Targets arrive as one column per month.
+
+3
+00:00:06,110 --> 00:00:07,997
+Events arrive as JSON text.
+
+4
+00:00:07,997 --> 00:00:11,353
+And the manager only wants one total per
+region.
+
+5
+00:00:11,853 --> 00:00:16,726
+In this lesson, you'll reshape whole tables
+in Power Query, with just a few clicks.
+
+6
+00:00:18,426 --> 00:00:22,138
+Lesson twelve. Group, pivot, unpivot, and
+transpose.
+
+7
+00:00:22,638 --> 00:00:24,341
+You'll group and summarize rows.
+
+8
+00:00:24,841 --> 00:00:28,061
+Turn columns into rows, and rows back into
+columns.
+
+9
+00:00:28,561 --> 00:00:31,857
+And turn semi-structured JSON into a proper
+table.
+
+10
+00:00:33,557 --> 00:00:34,629
+Start with Sales.
+
+11
+00:00:34,629 --> 00:00:38,978
+Select the Region column, then on the
+Transform tab, choose Group By.
+
+12
+00:00:39,478 --> 00:00:41,278
+Basic groups by one column.
+
+13
+00:00:41,278 --> 00:00:46,144
+Advanced lets you group by several columns,
+and add several aggregations.
+
+14
+00:00:46,644 --> 00:00:48,976
+Name the new column Total Revenue.
+
+15
+00:00:48,976 --> 00:00:54,121
+Under Operation, the list shows Sum,
+Average, Median, Min, Max, Count Rows,
+
+16
+00:00:54,121 --> 00:00:55,561
+and more. Choose Sum.
+
+17
+00:00:56,061 --> 00:00:58,264
+Then choose the column to add up, Revenue.
+
+18
+00:00:58,764 --> 00:00:59,504
+Choose OK.
+
+19
+00:00:59,504 --> 00:01:04,539
+Nearly 2,000 rows become one row per region,
+with its total revenue.
+
+20
+00:01:06,239 --> 00:01:09,858
+Now the region targets. There's one column
+for each month.
+
+21
+00:01:09,858 --> 00:01:12,416
+That's easy to read, but hard to analyze,
+
+22
+00:01:12,416 --> 00:01:15,099
+because you can't filter or chart by month.
+
+23
+00:01:15,599 --> 00:01:20,579
+Select Region, and on the Transform tab,
+open the Unpivot Columns menu.
+
+24
+00:01:20,579 --> 00:01:22,613
+Choose Unpivot Other Columns.
+
+25
+00:01:23,113 --> 00:01:25,292
+Every month column becomes rows.
+
+26
+00:01:25,292 --> 00:01:30,263
+An Attribute column holds the month, and a
+Value column holds the target.
+
+27
+00:01:30,263 --> 00:01:31,897
+Five rows became twenty.
+
+28
+00:01:32,397 --> 00:01:35,135
+Unpivot Other Columns is the safe choice.
+
+29
+00:01:35,135 --> 00:01:38,876
+If a new month column appears later, it's
+unpivoted too.
+
+30
+00:01:40,576 --> 00:01:42,065
+Pivot does the opposite.
+
+31
+00:01:42,065 --> 00:01:45,355
+Select the Attribute column, and choose
+Pivot Column.
+
+32
+00:01:45,855 --> 00:01:48,336
+Each month name becomes a new column.
+
+33
+00:01:48,336 --> 00:01:50,481
+For Values Column, choose Value.
+
+34
+00:01:50,481 --> 00:01:53,497
+Under Advanced options, the aggregate is
+Sum.
+
+35
+00:01:53,997 --> 00:01:57,743
+Choose OK, and the table is wide again, one
+column per month.
+
+36
+00:01:59,442 --> 00:02:01,706
+Transpose flips the whole table.
+
+37
+00:02:01,706 --> 00:02:04,890
+Rows become columns, and columns become
+rows.
+
+38
+00:02:05,390 --> 00:02:09,630
+The regions are now in the first row, and
+the headers are generic.
+
+39
+00:02:09,630 --> 00:02:14,190
+Choose Use First Row as Headers, and each
+region becomes a column name.
+
+40
+00:02:14,690 --> 00:02:19,120
+Use transpose for data that arrives
+sideways, like some report exports.
+
+41
+00:02:20,820 --> 00:02:22,801
+Last, semi-structured data.
+
+42
+00:02:22,801 --> 00:02:27,643
+Order Events has a Payload column, and every
+value is a JSON text.
+
+43
+00:02:28,143 --> 00:02:29,155
+Select Payload.
+
+44
+00:02:29,155 --> 00:02:32,525
+On the Transform tab, open Parse, and choose
+JSON.
+
+45
+00:02:33,025 --> 00:02:34,938
+Each value becomes a Record.
+
+46
+00:02:34,938 --> 00:02:39,445
+A record is a set of fields, like order ID,
+channel, and customer.
+
+47
+00:02:39,945 --> 00:02:45,468
+Select the expand icon in the header, choose
+the fields you want, and choose OK.
+
+48
+00:02:45,468 --> 00:02:48,990
+Nested records, like customer, expand the
+same way.
+
+49
+00:02:48,990 --> 00:02:50,716
+Lists expand to new rows.
+
+50
+00:02:52,416 --> 00:02:53,803
+So when do you use each one?
+
+51
+00:02:54,303 --> 00:02:57,139
+Group by, to summarize rows to a coarser
+grain.
+
+52
+00:02:57,639 --> 00:03:01,411
+Unpivot, when values are spread across many
+columns, like months.
+
+53
+00:03:01,911 --> 00:03:04,786
+Pivot, to spread values from rows into
+columns.
+
+54
+00:03:05,286 --> 00:03:07,623
+Transpose, for a table that's on its side.
+
+55
+00:03:08,123 --> 00:03:11,261
+And parse, then expand, for JSON and XML.
+
+56
+00:03:12,961 --> 00:03:16,668
+On the exam, these are skills three point
+three, three point four,
+
+57
+00:03:16,668 --> 00:03:17,847
+and three point five.
+
+58
+00:03:18,347 --> 00:03:22,951
+One column per month, and you need a date
+column, think unpivot other columns.
+
+59
+00:03:23,451 --> 00:03:26,401
+Summarize rows by a category, think group
+by.
+
+60
+00:03:26,901 --> 00:03:30,078
+A column of JSON text, think parse, then
+expand.
+
+61
+00:03:31,778 --> 00:03:33,064
+Four common mistakes.
+
+62
+00:03:33,564 --> 00:03:36,516
+One. Using Unpivot Only Selected Columns.
+
+63
+00:03:36,516 --> 00:03:39,036
+New columns added later are missed.
+
+64
+00:03:39,536 --> 00:03:41,003
+Two. Grouping too early.
+
+65
+00:03:41,003 --> 00:03:43,569
+Detail you'll need later is gone for good.
+
+66
+00:03:44,069 --> 00:03:44,437
+Three.
+
+67
+00:03:44,437 --> 00:03:48,112
+Pivoting a column with duplicate keys,
+without an aggregate.
+
+68
+00:03:48,112 --> 00:03:49,031
+You get errors.
+
+69
+00:03:49,531 --> 00:03:53,238
+Four. Forgetting Use First Row as Headers
+after a transpose.
+
+70
+00:03:54,938 --> 00:03:57,276
+Knowledge check. Pause and answer these
+four.
+
+71
+00:03:57,776 --> 00:04:00,707
+One. Targets arrive with one column per
+month.
+
+72
+00:04:00,707 --> 00:04:02,300
+Which transform fixes it?
+
+73
+00:04:02,800 --> 00:04:05,986
+Two. You need total revenue per region.
+Which feature?
+
+74
+00:04:06,486 --> 00:04:09,567
+Three. Rows have become columns, and columns
+rows.
+
+75
+00:04:09,567 --> 00:04:11,416
+Which transform flips it back?
+
+76
+00:04:11,916 --> 00:04:15,477
+Four. A column holds JSON text. What are the
+two steps?
+
+77
+00:04:20,977 --> 00:04:25,574
+One, unpivot other columns. Two, group by.
+Three, transpose.
+
+78
+00:04:25,574 --> 00:04:28,179
+And four, parse JSON, then expand.
+
+79
+00:04:29,879 --> 00:04:30,848
+Let's recap.
+
+80
+00:04:31,348 --> 00:04:35,758
+Group by summarizes rows. Unpivot turns
+columns into rows.
+
+81
+00:04:35,758 --> 00:04:40,092
+Pivot turns rows into columns. Transpose
+flips the table.
+
+82
+00:04:40,592 --> 00:04:43,106
+Parse and expand turn JSON into a table.
+
+83
+00:04:43,606 --> 00:04:46,199
+In lesson thirteen, you'll combine queries.
+
+84
+00:04:46,199 --> 00:04:50,601
+Reference or duplicate, merge and append,
+and control which queries load.
+
+85
+00:04:51,101 --> 00:04:55,919
+If this helped you, please like the video,
+share it with someone learning Power BI,
+
+86
+00:04:55,919 --> 00:04:57,893
+and subscribe for the next lesson.
+

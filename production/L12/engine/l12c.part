@@ -1,0 +1,16 @@
+
+SC.l12pivot=(p,t)=>realZ('Real software','Pivot column',[
+ [0,I12('c3_unpivoted'),[[374,182,160,435,'Attribute',C.cy,'right'],[343,95,90,22,'Pivot Column',C.am,'right']],[700,420]],
+ [bt(1),I12('d0_values_open'),[[640,527,232,20,'Value',C.gr,'right']],DQ12],
+ [mid(1,.5),I12('d1_pivot_dialog'),[[640,480,232,26,'Values Column: Value',C.gr,'right'],[640,564,232,26,'Aggregate: Sum',C.am,'right']],DQ12],
+ [bt(2),I12('d2_pivoted'),[[374,182,640,125,'One column per month',C.gr,'below']],[700,376]],
+ [mid(2,.55),I12('d2_pivoted'),[ST12(3,'Pivoted Column',C.gr)],[1200,376]],
+],ch12(4),'Rows → columns');
+
+SC.l12transpose=(p,t)=>realZ('Real software','Transpose',[
+ [0,I12('d2_pivoted'),[[123,51,77,22,'Transpose',C.am,'right']],[700,376]],
+ [mid(0,.55),I12('e1_transposed'),[[214,207,800,125,'Rows became columns',C.cy,'below']],[700,376]],
+ [bt(1),I12('e1_transposed'),[[214,207,800,20,'Regions in row 1',C.am,'right'],[214,182,800,20,'Column1 … Column5',C.rd,'below']],[700,376]],
+ [mid(1,.45),I12('e2_headers'),[[50,51,70,66,'Use First Row as Headers',C.gr,'right'],[214,182,800,20,'Regions as headers',C.gr,'right']],[700,376]],
+ [bt(2),I12('e2_headers'),[ST12(5,'Promoted Headers',C.gr)],[1200,376]],
+],ch12(5),'Flip the table');

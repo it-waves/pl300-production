@@ -1,0 +1,12 @@
+0:00 Data in the wrong shape
+0:18 Lesson goals
+0:33 Group By: total per region
+1:05 Unpivot other columns
+1:40 Pivot column
+1:59 Transpose a table
+2:20 Parse JSON and expand
+2:52 Which one to use
+3:12 How this appears on PL-300
+3:31 4 common mistakes
+3:54 Knowledge check
+4:29 Recap and next lesson

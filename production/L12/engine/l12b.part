@@ -1,0 +1,36 @@
+
+SC.l12group=(p,t)=>realZ('Real software','Group By',[
+ [0,I12('b1_group_dialog'),[[214,182,160,20,'Select Region',C.cy,'below'],[6,51,42,66,'Group By',C.am,'right']],[700,376]],
+ [mid(0,.65),I12('b1_group_dialog'),[[640,496,175,26,'Group by: Region',C.cy,'right']],DQ12],
+ [bt(1),I12('b1_group_dialog'),[[641,445,46,20,'Basic',C.cy,'below']],DQ12],
+ [mid(1,.4),I12('b2_group_advanced'),[[640,535,108,26,'Add grouping',C.am,'right'],[640,659,125,26,'Add aggregation',C.am,'right']],DQ12],
+ [bt(2),I12('b3_operation_list'),[[640,559,175,26,'Total Revenue',C.cy,'left']],DQ12],
+ [mid(2,.35),I12('b3_operation_list'),[[843,585,175,160,'Sum · Average · Median · Min · Max · Count',C.am,'right']],DQ12],
+ [mid(2,.8),I12('b3_operation_list'),[[843,585,175,20,'Sum',C.gr,'right']],DQ12],
+ [bt(3),I12('b4_group_filled'),[[843,559,175,26,'Sum',C.gr,'below'],[1047,559,175,26,'Revenue',C.gr,'below']],DQ12],
+ [bt(4),I12('b5_grouped'),[[184,182,550,125,'One row per region',C.gr,'right']],[700,376]],
+ [mid(4,.55),I12('b5_grouped'),[[299,154,700,22,'Table.Group … List.Sum([Revenue])',C.cy,'below']],[700,376]],
+ [mid(4,.8),I12('b5_grouped'),[ST12(2,'Grouped Rows',C.gr)],[1200,376]],
+],ch12(2),'Total per region');
+
+SC.l12unpivot=(p,t)=>realZ('Real software','Unpivot other columns',[
+ [0,I12('c1_wide'),[[374,182,720,125,'One column per month',C.am,'below']],[700,376]],
+ [bt(1),I12('c2_unpivot_menu'),[[214,182,160,20,'Select Region',C.cy,'below'],[454,51,124,22,'Unpivot Columns',C.am,'right']],[700,376]],
+ [mid(1,.55),I12('c2_unpivot_menu'),[[482,97,180,20,'Unpivot Other Columns',C.gr,'right']],[700,376]],
+ [bt(2),I12('c3_unpivoted'),[[374,182,160,435,'Attribute = month',C.cy,'right']],[700,420]],
+ [mid(2,.4),I12('c3_unpivoted'),[[534,182,160,435,'Value = target',C.gr,'right'],[184,602,30,20,'20 rows',C.am,'right']],[700,420]],
+ [bt(3),I12('c3_unpivoted'),[[299,154,540,22,'Table.UnpivotOtherColumns',C.cy,'below']],[700,376]],
+ [mid(3,.5),I12('c3_unpivoted'),[ST12(2,'Unpivoted Other Columns',C.gr)],[1200,376]],
+],ch12(3),'Columns → rows');
+
+SC.l12json=(p,t)=>realZ('Real software','Parse JSON and expand',[
+ [0,I12('f1_events'),[[374,207,360,100,'JSON text in every row',C.am,'right']],[700,376]],
+ [bt(1),I12('f2_parse_menu'),[[374,182,360,20,'Select Payload',C.cy,'below'],[683,95,62,22,'Parse',C.am,'right']],[700,376]],
+ [mid(1,.55),I12('f2_parse_menu'),[[708,141,60,20,'JSON',C.gr,'right']],[700,376]],
+ [bt(2),I12('f3_parsed'),[[374,207,360,100,'Record',C.gr,'right']],[700,376]],
+ [mid(2,.55),I12('f4_expand_menu'),[[413,241,297,103,'orderId · channel · customer · items',C.cy,'right']],[700,376]],
+ [bt(3),I12('f4_expand_menu'),[[712,183,22,18,'Expand icon',C.am,'right'],[580,418,60,22,'OK',C.gr,'right']],[700,376]],
+ [mid(3,.3),I12('f5_expanded'),[[374,182,640,125,'One column per field',C.gr,'below']],[700,376]],
+ [mid(3,.5),I12('f6_expand_customer'),[[533,262,297,42,'customer: name · city',C.cy,'right']],[700,376]],
+ [mid(3,.72),I12('f7_final'),[[694,182,356,125,'Nested record expanded',C.gr,'below']],[700,376]],
+],ch12(6),'Payload');
