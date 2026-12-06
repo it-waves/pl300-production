@@ -87,13 +87,16 @@ ClickAny @('Column quality') 4; Start-Sleep 2; ClickAny @('Column profile') 4; S
 Away; Shot 'a1_start'
 
 # --- 1. Revenue to Decimal Number -> errors
-Header 'Revenue'; Start-Sleep 4
-[U]::Click(1530,192); Start-Sleep 2
-Away; Shot 'b1_type_menu'
+Header 'Revenue'; Start-Sleep 3
+$c=FindByName 'Revenue' 4; $r=$c.Current.BoundingRectangle; $hx=[int]($r.X+$r.Width/2); $hy=[int]($r.Y+$r.Height/2)
+[U]::SetCursorPos($hx,$hy); Start-Sleep 1; [U]::mouse_event(8,0,0,0,0); [U]::mouse_event(16,0,0,0,0); Start-Sleep 2
+Shot 'b1_context_menu'
+DumpNames 'names_context.txt'
+$ct = FindByName 'Change Type' 3; if ($ct) { $r=$ct.Current.BoundingRectangle; [U]::SetCursorPos([int]($r.X+$r.Width/2),[int]($r.Y+$r.Height/2)); Start-Sleep 2; ClickEl $ct; Start-Sleep 2 }
+Shot 'b1_type_menu'
 DumpNames 'names_type_menu.txt'
-if (-not (ClickNamedAfter 'Decimal Number' 190 1400)) { Keys '{ESC}' }
-Start-Sleep 8
-ClickAny @('Replace current') 3 | Out-Null; Start-Sleep 6
+if (-not (ClickNamedAfter 'Decimal Number' 150 1000)) { Keys '{ESC}' }
+Start-Sleep 10
 Away; Shot 'b2_revenue_errors'
 DumpNames 'names_rev_errors.txt'
 
