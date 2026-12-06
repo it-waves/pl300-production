@@ -152,16 +152,20 @@ Away; Shot 'b7_index_menu'
 ClickMenu 'From 1' | Out-Null; Start-Sleep 7
 Away; Shot 'b8_index'
 RHeader 'Index' | Out-Null; Start-Sleep 3
-ClickMenu 'Rename' | Out-Null; Start-Sleep 2
+ClickMenu 'Rename...' | Out-Null; Start-Sleep 2
 Keys 'ProductKey'; Keys '{ENTER}'; Start-Sleep 5
 Away; Shot 'b9_productkey'
 DumpNames 'names_dim.txt'
-# --- fact: merge key in
-ClickAny @('Sales') 4 | Out-Null; Start-Sleep 4
+# --- fact: reference Sales again, merge key in
+RClickName 'Sales' | Out-Null; Start-Sleep 3
+ClickMenu 'Reference' | Out-Null; Start-Sleep 8
+RClickName 'Sales (2)' | Out-Null; Start-Sleep 3
+ClickMenu 'Rename' | Out-Null; Start-Sleep 2
+Keys '^a'; Keys 'FactSales'; Keys '{ENTER}'; Start-Sleep 4
+Away; Shot 'c0_fact_ref'
 ClickAny @('Home') 3 | Out-Null; Start-Sleep 2
 ClickAny @('Merge Queries') 4 | Out-Null; Start-Sleep 8
 Away; Shot 'c1_merge_dialog'
-DumpNames 'names_merge.txt'
 [U]::Click(959,342); Start-Sleep 2
 [U]::Click(756,496); Start-Sleep 2
 Keys 'D'; Start-Sleep 1; Keys '{TAB}'; Start-Sleep 8
@@ -185,10 +189,11 @@ RHeader 'Product' | Out-Null; Start-Sleep 3
 ClickMenu 'Remove' | Out-Null; Start-Sleep 6
 RHeader 'Category' | Out-Null; Start-Sleep 3
 ClickMenu 'Remove' | Out-Null; Start-Sleep 6
-RClickName 'Sales' | Out-Null; Start-Sleep 3
-ClickMenu 'Rename' | Out-Null; Start-Sleep 2
-Keys '^a'; Keys 'FactSales'; Keys '{ENTER}'; Start-Sleep 5
 Away; Shot 'c6_fact'
+RClickName 'Sales' | Out-Null; Start-Sleep 3
+Shot 'c7_sales_menu'
+ClickMenu 'Enable load' | Out-Null; Start-Sleep 4
+Away; Shot 'c8_final'
 DumpNames 'names_fact.txt'
 
 $rec.WaitForExit(5000) | Out-Null
