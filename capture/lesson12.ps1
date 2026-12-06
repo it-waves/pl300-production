@@ -139,16 +139,11 @@ Away; Shot 'c3_unpivoted'
 Header 'Attribute'; Start-Sleep 2
 ClickAny @('Pivot Column') 4 | Out-Null; Start-Sleep 4
 Start-Sleep 4
-$ok=$false
-foreach ($try in 1..3) {
-  $cb=FindByName 'Values Column Region' 2
-  if ($cb) { ClickEl $cb } else { [U]::Click(756,493) }
-  Start-Sleep 3; Away; Shot "d0_values_open$try"
-  if (ClickLI 'Value') { $ok=$true; break }
-  $c2 = New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::ControlTypeProperty, [System.Windows.Automation.ControlType]::ListItem)
-  foreach ($e in (Root).FindAll([System.Windows.Automation.TreeScope]::Descendants,$c2)) { $r=$e.Current.BoundingRectangle; if ($r.Y -gt 400 -and $r.Y -lt 700) { Write-Host "LISTITEM '$($e.Current.Name)' $([int]$r.X),$([int]$r.Y)" } }
-  Start-Sleep 2 }
-if (-not $ok) { DumpNames 'names_pivot_try.txt' }
+[U]::Click(756,493); Start-Sleep 3
+[U]::Click(756,493); Start-Sleep 3
+Away; Shot 'd0_values_open'
+[U]::Click(756,536); Start-Sleep 3
+
 Start-Sleep 2
 $ao=FindByName 'Advanced options' 2; if ($ao) { ClickEl $ao }; Start-Sleep 2
 Away; Shot 'd1_pivot_dialog'
