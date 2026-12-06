@@ -1,0 +1,2178 @@
+ControlType.Button	Start	716,1032,45,48
+ControlType.Button	Search	763,1040,220,32
+ControlType.Text	Search	800,1046,42,19
+ControlType.Button	Task View	985,1032,44,48
+ControlType.Button	File Explorer pinned	1029,1032,44,48
+ControlType.Button	Microsoft Edge pinned	1073,1032,44,48
+ControlType.Button	Terminal - 1 running window	1117,1032,44,48
+ControlType.Button	Power BI Desktop - 2 running windows	1161,1032,44,48
+ControlType.Button	Show Hidden Icons	1693,1032,32,48
+ControlType.Button	Azure Arc	1725,1032,32,48
+ControlType.Button	Network Network
+Internet access
+
+Ethernet 4
+No internet access	1757,1032,28,48
+ControlType.Button	Volume No audio device is installed	1785,1032,28,48
+ControlType.Button	Clock 5:39 PM
+‎12/‎6/‎2026	1813,1032,67,48
+ControlType.Button	Notifications No new notifications (Do not disturb on)	1880,1032,28,48
+ControlType.Button	Show Desktop	1908,1032,12,48
+ControlType.Window	Untitled - Power Query Editor	-8,-8,1936,1048
+ControlType.Pane	UIRibbonDockTop	0,23,1920,116
+ControlType.Pane	Ribbon	0,23,1920,116
+ControlType.Pane	Ribbon	0,23,1920,116
+ControlType.Pane	Ribbon	0,-8,1920,147
+ControlType.Button	Customize Quick Access	30,1,13,22
+ControlType.Custom	File tab	0,23,56,23
+ControlType.Tab	Ribbon tabs	56,23,1820,23
+ControlType.TabItem	Home	56,23,58,23
+ControlType.TabItem	Transform	115,23,79,23
+ControlType.TabItem	Add Column	195,23,92,23
+ControlType.TabItem	View	288,23,53,23
+ControlType.TabItem	Tools	342,23,55,23
+ControlType.TabItem	Help	398,23,52,23
+ControlType.Button	Minimize the Ribbon	1876,23,22,22
+ControlType.Button	Help	1898,23,22,22
+ControlType.Pane	Lower Ribbon	0,46,1920,93
+ControlType.Custom	Home	0,46,1920,93
+ControlType.ToolBar	Close	4,49,54,89
+ControlType.Custom	Close & Apply	6,51,45,66
+ControlType.SplitButton	Close & Apply	6,51,45,38
+ControlType.SplitButton	Close & Apply	6,89,45,28
+ControlType.ToolBar	New Query	60,49,152,89
+ControlType.Custom	New Source	62,51,48,64
+ControlType.SplitButton	New Source	62,51,48,38
+ControlType.SplitButton	New Source	62,89,48,26
+ControlType.SplitButton	Recent Sources	110,51,53,66
+ControlType.Button	Enter Data	163,51,42,66
+ControlType.ToolBar	Data Sources	214,49,76,89
+ControlType.Button	Data source settings	216,51,66,66
+ControlType.ToolBar	Parameters	292,49,78,89
+ControlType.Custom	Manage Parameters	294,51,69,66
+ControlType.SplitButton	Manage Parameters	294,51,69,38
+ControlType.SplitButton	Manage Parameters	294,89,69,28
+ControlType.ToolBar	Output Data	372,49,79,89
+ControlType.Button	Export query results	374,51,70,66
+ControlType.ToolBar	Query	453,49,171,89
+ControlType.Custom	Refresh Preview	455,51,52,66
+ControlType.SplitButton	Refresh Preview	455,51,52,38
+ControlType.SplitButton	Refresh Preview	455,89,52,28
+ControlType.Button	Properties	507,51,78,22
+ControlType.Button	Advanced Editor	507,73,110,22
+ControlType.SplitButton	Manage	507,95,77,22
+ControlType.ToolBar	Manage Columns	626,49,125,89
+ControlType.Custom	Choose Columns	628,51,58,66
+ControlType.SplitButton	Choose Columns	628,51,58,38
+ControlType.SplitButton	Choose Columns	628,89,58,28
+ControlType.Custom	Remove Columns	686,51,58,66
+ControlType.SplitButton	Remove Columns	686,51,58,38
+ControlType.SplitButton	Remove Columns	686,89,58,28
+ControlType.ToolBar	Reduce Rows	753,49,96,89
+ControlType.SplitButton	Keep Rows	755,51,42,66
+ControlType.SplitButton	Remove Rows	797,51,45,66
+ControlType.ToolBar	Sort	851,49,31,89
+ControlType.Button	Sort Ascending	853,51,22,22
+ControlType.Button	Sort Descending	853,73,22,22
+ControlType.ToolBar	Transform	884,49,269,89
+ControlType.SplitButton	Split Column	886,51,53,66
+ControlType.Button	Group By	939,51,42,66
+ControlType.SplitButton	Data Type: Text	981,51,90,22
+ControlType.Custom	Use First Row as Headers	981,73,165,22
+ControlType.SplitButton	Use First Row as Headers	981,73,153,22
+ControlType.SplitButton	Use First Row as Headers	1134,73,12,22
+ControlType.Button	Replace Values	981,95,102,22
+ControlType.ToolBar	Combine	1155,49,128,89
+ControlType.Custom	Merge Queries	1157,51,111,22
+ControlType.SplitButton	Merge Queries	1157,51,99,22
+ControlType.SplitButton	Merge Queries	1256,51,12,22
+ControlType.Custom	Append Queries	1157,73,119,22
+ControlType.SplitButton	Append Queries	1157,73,107,22
+ControlType.SplitButton	Append Queries	1264,73,12,22
+ControlType.Button	Combine Files	1157,95,98,22
+ControlType.Button	Queries	159,149,15,15
+ControlType.Text	Queries [6]	15,147,64,19
+ControlType.TreeItem	Level 0, Products	4,179,172,24
+ControlType.Text	Products	35,179,46,24
+ControlType.TreeItem	Level 0, Sales	4,203,172,24
+ControlType.Text	Sales	35,203,27,24
+ControlType.TreeItem	Level 0, Sales2024	4,227,172,24
+ControlType.Text	Sales2024	35,227,53,24
+ControlType.TreeItem	Level 0, Sales (2)	4,251,172,24
+ControlType.Text	Sales (2)	35,251,44,24
+ControlType.TreeItem	Level 0, Sales (3)	4,275,172,24
+ControlType.Text	Sales (3)	35,275,44,24
+ControlType.TreeItem	Level 0, Merge1	4,299,172,24
+ControlType.Text	Merge1	35,299,41,24
+ControlType.Custom	Add Step	267,154,16,16
+ControlType.Custom	Formula bar	299,154,1329,22
+ControlType.Custom	= Table.NestedJoin(Sales, {"Product"}, Products, {"Product"}, "Products", JoinKind.LeftOuter)	307,154,1321,22
+ControlType.Edit	Editor content;Press Ctrl+F1 for Accessibility Options.	307,154,1,1
+ControlType.Table	1
+
+2
+
+3
+
+4
+
+5
+
+6
+
+7
+
+8
+
+9
+
+10
+
+11
+
+12
+
+13
+
+14
+
+15
+
+16
+
+17
+
+18
+
+19
+
+20
+
+21
+
+22
+
+23
+
+24
+
+25
+
+26
+
+27
+
+28
+
+29
+
+30
+
+31
+
+32
+
+33
+
+34
+
+35
+
+36
+
+37
+
+38
+
+39
+
+40
+
+41
+
+42
+
+43
+
+44
+
+45
+
+46
+
+47
+
+48
+
+49
+
+50
+
+ 
+
+
+
+
+
+
+
+OrderID
+
+
+
+
+OrderDate
+
+
+
+
+Region
+
+
+
+
+Category
+
+
+
+
+
+Product
+
+
+
+
+Customer
+
+
+
+
+Units
+
+
+
+
+UnitPrice
+
+
+
+
+
+Revenue
+
+
+
+
+Products
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+10001
+1/1/2025
+South
+Accessories
+
+10002
+1/1/2025
+East
+Tents
+
+10003
+1/1/2025
+South
+Footwear
+
+10004
+1/1/2025
+East
+Footwear
+
+10005
+1/1/2025
+North
+Backpacks
+
+10006
+1/1/2025
+North
+Clothing
+
+10007
+1/1/2025
+North
+Clothing
+
+10008
+1/2/2025
+East
+Tents
+
+10009
+1/2/2025
+East
+Tents
+
+10010
+1/2/2025
+East
+Accessories
+
+10011
+1/3/2025
+North
+Backpacks
+
+10012
+1/3/2025
+East
+Clothing
+
+10013
+1/3/2025
+Central
+Clothing
+
+10014
+1/3/2025
+East
+Backpacks
+
+10015
+1/3/2025
+East
+Tents
+
+10016
+1/3/2025
+Central
+Backpacks
+
+10017
+1/4/2025
+East
+Clothing
+
+10018
+1/4/2025
+West
+Tents
+
+10019
+1/4/2025
+North
+Footwear
+
+10020
+1/4/2025
+North
+Clothing
+
+10021
+1/4/2025
+South
+Backpacks
+
+10022
+1/5/2025
+South
+Clothing
+
+10023
+1/5/2025
+Central
+Footwear
+
+10024
+1/5/2025
+West
+Footwear
+
+10025
+1/5/2025
+North
+Tents
+
+10026
+1/5/2025
+North
+Clothing
+
+10027
+1/5/2025
+South
+Accessories
+
+10028
+1/5/2025
+Central
+Footwear
+
+10029
+1/6/2025
+Central
+Clothing
+
+10030
+1/6/2025
+West
+Tents
+
+10031
+1/6/2025
+West
+Clothing
+
+10032
+1/7/2025
+East
+Footwear
+
+10033
+1/7/2025
+South
+Backpacks
+
+10034
+1/7/2025
+South
+Footwear
+
+10035
+1/8/2025
+North
+Backpacks
+
+10036
+1/8/2025
+North
+Clothing
+
+10037
+1/8/2025
+West
+Footwear
+
+10038
+1/8/2025
+West
+Accessories
+
+10039
+1/8/2025
+North
+Tents
+
+10040
+1/8/2025
+North
+Footwear
+
+10041
+1/9/2025
+West
+Accessories
+
+10042
+1/9/2025
+Central
+Backpacks
+
+10043
+1/9/2025
+Central
+Clothing
+
+10044
+1/9/2025
+North
+Backpacks
+
+10045
+1/9/2025
+Central
+Accessories
+
+10046
+1/9/2025
+North
+Accessories
+
+10047
+1/10/2025
+South
+Clothing
+
+10048
+1/10/2025
+South
+Clothing
+
+10049
+1/10/2025
+South
+Clothing
+
+10050
+1/10/2025
+North
+Clothing
+
+
+
+Water Filter
+Smith LLC
+1
+49
+
+Trailhead 2P Tent
+Smith LLC
+5
+189
+
+Trail Runner
+Newton Ltd
+5
+129
+
+Trail Runner
+Austin Inc
+1
+129
+
+Ridge 35L Pack
+Martinez Inc
+4
+119
+
+Storm Shell Jacket
+Morgan-Barr
+2
+159
+
+Thermal Fleece
+Bennett LLC
+5
+79
+
+Trailhead 2P Tent
+Norton-Nguyen
+1
+189
+
+Summit 4P Tent
+Smith-Werner
+2
+329
+
+Headlamp 400
+Rodriguez-Benjamin
+1
+35
+
+Canyon 55L Pack
+Williams, Gonzalez and Jones
+2
+179
+
+Storm Shell Jacket
+Daniels Group
+3
+159
+
+Storm Shell Jacket
+Lopez Inc
+3
+159
+
+Canyon 55L Pack
+Taylor-Meyer
+4
+179
+
+Summit 4P Tent
+Lowe-Woods
+3
+329
+
+Ridge 35L Pack
+Wallace PLC
+2
+119
+
+Quick-Dry Shirt
+Ball Group
+4
+39
+
+Summit 4P Tent
+Robles-King
+4
+329
+
+Trail Runner
+Huff PLC
+3
+129
+
+Thermal Fleece
+Olson-Garrett
+3
+79
+
+Canyon 55L Pack
+Bullock Inc
+1
+179
+
+Quick-Dry Shirt
+Craig-Pearson
+4
+39
+
+Alpine Hiking Boot
+Davis, Hernandez and Martinez
+4
+189
+
+Trail Runner
+Williams Ltd
+3
+129
+
+Trailhead 2P Tent
+Williams Ltd
+3
+189
+
+Quick-Dry Shirt
+Rodriguez-Benjamin
+1
+39
+
+Trekking Poles
+Martinez Inc
+2
+69
+
+Alpine Hiking Boot
+Lee, Goodwin and Bishop
+2
+189
+
+Thermal Fleece
+Calderon, Smith and Roberts
+1
+79
+
+Trailhead 2P Tent
+Chandler, Mitchell and Beard
+4
+189
+
+Storm Shell Jacket
+Phillips Ltd
+3
+159
+
+Alpine Hiking Boot
+Douglas, Gonzales and Campbell
+3
+189
+
+Canyon 55L Pack
+Gonzalez Group
+6
+179
+
+Trail Runner
+Robles-King
+4
+129
+
+Ridge 35L Pack
+Calderon, Smith and Roberts
+3
+119
+
+Storm Shell Jacket
+Williams Ltd
+2
+159
+
+Trail Runner
+Bennett LLC
+4
+129
+
+Headlamp 400
+Ball Group
+1
+35
+
+Basecamp 6P Tent
+Ellis LLC
+1
+459
+
+Alpine Hiking Boot
+Barrett, Morales and Hines
+1
+189
+
+Water Filter
+Calderon, Smith and Roberts
+3
+49
+
+Ridge 35L Pack
+Jones, Hicks and Johnston
+5
+119
+
+Quick-Dry Shirt
+Foster-Smith
+3
+39
+
+Ridge 35L Pack
+Lowe-Woods
+3
+119
+
+Trekking Poles
+Miller LLC
+4
+69
+
+Trekking Poles
+Chandler, Mitchell and Beard
+2
+69
+
+Storm Shell Jacket
+Harrison, Smith and Cowan
+2
+159
+
+Storm Shell Jacket
+Butler-Tran
+2
+159
+
+Thermal Fleece
+Bullock Inc
+2
+79
+
+Quick-Dry Shirt
+Riley-Martinez
+1
+39
+
+
+
+49
+Table
+
+945
+Table
+
+645
+Table
+
+129
+Table
+
+476
+Table
+
+318
+Table
+
+395
+Table
+
+189
+Table
+
+658
+Table
+
+35
+Table
+
+358
+Table
+
+477
+Table
+
+477
+Table
+
+716
+Table
+
+987
+Table
+
+238
+Table
+
+156
+Table
+
+1316
+Table
+
+387
+Table
+
+237
+Table
+
+179
+Table
+
+156
+Table
+
+756
+Table
+
+387
+Table
+
+567
+Table
+
+39
+Table
+
+138
+Table
+
+378
+Table
+
+79
+Table
+
+756
+Table
+
+477
+Table
+
+567
+Table
+
+1074
+Table
+
+516
+Table
+
+357
+Table
+
+318
+Table
+
+516
+Table
+
+35
+Table
+
+459
+Table
+
+189
+Table
+
+147
+Table
+
+595
+Table
+
+117
+Table
+
+357
+Table
+
+276
+Table
+
+138
+Table
+
+318
+Table
+
+318
+Table
+
+158
+Table
+
+39
+Table
+
+
+
+
+1
+
+...
+
+3
+
+
+1
+
+2
+
+
+1	184,181,1466,709
+ControlType.Button	Table actions	184,181,30,22
+ControlType.Text	1	196,207,6,20
+ControlType.Text	2	196,228,6,20
+ControlType.Text	3	196,249,6,20
+ControlType.Text	4	196,270,6,20
+ControlType.Text	5	196,291,6,20
+ControlType.Text	6	196,312,6,20
+ControlType.Text	7	196,333,6,20
+ControlType.Text	8	196,354,6,20
+ControlType.Text	9	196,375,6,20
+ControlType.Text	10	193,396,12,20
+ControlType.Text	11	193,417,12,20
+ControlType.Text	12	193,438,12,20
+ControlType.Text	13	193,459,12,20
+ControlType.Text	14	193,480,12,20
+ControlType.Text	15	193,501,12,20
+ControlType.Text	16	193,522,12,20
+ControlType.Text	17	193,543,12,20
+ControlType.Text	18	193,564,12,20
+ControlType.Text	19	193,585,12,20
+ControlType.Text	20	193,606,12,20
+ControlType.Text	21	193,627,12,20
+ControlType.Text	22	193,648,12,20
+ControlType.Text	23	193,669,12,20
+ControlType.Text	24	193,690,12,20
+ControlType.Text	25	193,711,12,20
+ControlType.Text	26	193,732,12,20
+ControlType.Text	27	193,753,12,20
+ControlType.Text	28	193,774,12,20
+ControlType.Text	29	193,795,12,20
+ControlType.Text	30	193,816,12,20
+ControlType.Text	31	193,837,12,20
+ControlType.Text	32	193,858,12,20
+ControlType.Text	33	193,879,12,20
+ControlType.Text	34	193,900,12,20
+ControlType.Text	35	193,921,12,20
+ControlType.Text	36	193,942,12,20
+ControlType.Text	37	193,963,12,20
+ControlType.Text	38	193,984,12,20
+ControlType.Text	39	193,1005,12,20
+ControlType.Text	40	193,1026,12,20
+ControlType.Custom	OrderID	214,182,160,20
+ControlType.Text	OrderID	238,182,40,20
+ControlType.Text	OrderDate	398,182,53,20
+ControlType.Text	Region	558,182,34,20
+ControlType.Text	Category	718,182,45,20
+ControlType.Text	Product	878,182,39,20
+ControlType.Text	Customer	1038,182,48,20
+ControlType.Text	Units	1223,182,26,20
+ControlType.Text	UnitPrice	1383,182,46,20
+ControlType.Text	Revenue	1543,182,43,20
+ControlType.Text	Products	1703,182,44,20
+ControlType.Text	10001	340,207,30,20
+ControlType.Text	1/1/2025	484,207,46,20
+ControlType.Text	South	537,207,28,20
+ControlType.Text	Accessories	697,207,56,20
+ControlType.Text	10002	340,228,30,20
+ControlType.Text	1/1/2025	484,228,46,20
+ControlType.Text	East	537,228,20,20
+ControlType.Text	Tents	697,228,27,20
+ControlType.Text	10003	340,249,30,20
+ControlType.Text	1/1/2025	484,249,46,20
+ControlType.Text	South	537,249,28,20
+ControlType.Text	Footwear	697,249,47,20
+ControlType.Text	10004	340,270,30,20
+ControlType.Text	1/1/2025	484,270,46,20
+ControlType.Text	East	537,270,20,20
+ControlType.Text	Footwear	697,270,47,20
+ControlType.Text	10005	340,291,30,20
+ControlType.Text	1/1/2025	484,291,46,20
+ControlType.Text	North	537,291,29,20
+ControlType.Text	Backpacks	697,291,50,20
+ControlType.Text	10006	340,312,30,20
+ControlType.Text	1/1/2025	484,312,46,20
+ControlType.Text	North	537,312,29,20
+ControlType.Text	Clothing	697,312,41,20
+ControlType.Text	10007	340,333,30,20
+ControlType.Text	1/1/2025	484,333,46,20
+ControlType.Text	North	537,333,29,20
+ControlType.Text	Clothing	697,333,41,20
+ControlType.Text	10008	340,354,30,20
+ControlType.Text	1/2/2025	484,354,46,20
+ControlType.Text	East	537,354,20,20
+ControlType.Text	Tents	697,354,27,20
+ControlType.Text	10009	340,375,30,20
+ControlType.Text	1/2/2025	484,375,46,20
+ControlType.Text	East	537,375,20,20
+ControlType.Text	Tents	697,375,27,20
+ControlType.Text	10010	340,396,30,20
+ControlType.Text	1/2/2025	484,396,46,20
+ControlType.Text	East	537,396,20,20
+ControlType.Text	Accessories	697,396,56,20
+ControlType.Text	10011	340,417,30,20
+ControlType.Text	1/3/2025	484,417,46,20
+ControlType.Text	North	537,417,29,20
+ControlType.Text	Backpacks	697,417,50,20
+ControlType.Text	10012	340,438,30,20
+ControlType.Text	1/3/2025	484,438,46,20
+ControlType.Text	East	537,438,20,20
+ControlType.Text	Clothing	697,438,41,20
+ControlType.Text	10013	340,459,30,20
+ControlType.Text	1/3/2025	484,459,46,20
+ControlType.Text	Central	537,459,35,20
+ControlType.Text	Clothing	697,459,41,20
+ControlType.Text	10014	340,480,30,20
+ControlType.Text	1/3/2025	484,480,46,20
+ControlType.Text	East	537,480,20,20
+ControlType.Text	Backpacks	697,480,50,20
+ControlType.Text	10015	340,501,30,20
+ControlType.Text	1/3/2025	484,501,46,20
+ControlType.Text	East	537,501,20,20
+ControlType.Text	Tents	697,501,27,20
+ControlType.Text	10016	340,522,30,20
+ControlType.Text	1/3/2025	484,522,46,20
+ControlType.Text	Central	537,522,35,20
+ControlType.Text	Backpacks	697,522,50,20
+ControlType.Text	10017	340,543,30,20
+ControlType.Text	1/4/2025	484,543,46,20
+ControlType.Text	East	537,543,20,20
+ControlType.Text	Clothing	697,543,41,20
+ControlType.Text	10018	340,564,30,20
+ControlType.Text	1/4/2025	484,564,46,20
+ControlType.Text	West	537,564,25,20
+ControlType.Text	Tents	697,564,27,20
+ControlType.Text	10019	340,585,30,20
+ControlType.Text	1/4/2025	484,585,46,20
+ControlType.Text	North	537,585,29,20
+ControlType.Text	Footwear	697,585,47,20
+ControlType.Text	10020	340,606,30,20
+ControlType.Text	1/4/2025	484,606,46,20
+ControlType.Text	North	537,606,29,20
+ControlType.Text	Clothing	697,606,41,20
+ControlType.Text	10021	340,627,30,20
+ControlType.Text	1/4/2025	484,627,46,20
+ControlType.Text	South	537,627,28,20
+ControlType.Text	Backpacks	697,627,50,20
+ControlType.Text	10022	340,648,30,20
+ControlType.Text	1/5/2025	484,648,46,20
+ControlType.Text	South	537,648,28,20
+ControlType.Text	Clothing	697,648,41,20
+ControlType.Text	10023	340,669,30,20
+ControlType.Text	1/5/2025	484,669,46,20
+ControlType.Text	Central	537,669,35,20
+ControlType.Text	Footwear	697,669,47,20
+ControlType.Text	10024	340,690,30,20
+ControlType.Text	1/5/2025	484,690,46,20
+ControlType.Text	West	537,690,25,20
+ControlType.Text	Footwear	697,690,47,20
+ControlType.Text	10025	340,711,30,20
+ControlType.Text	1/5/2025	484,711,46,20
+ControlType.Text	North	537,711,29,20
+ControlType.Text	Tents	697,711,27,20
+ControlType.Text	10026	340,732,30,20
+ControlType.Text	1/5/2025	484,732,46,20
+ControlType.Text	North	537,732,29,20
+ControlType.Text	Clothing	697,732,41,20
+ControlType.Text	10027	340,753,30,20
+ControlType.Text	1/5/2025	484,753,46,20
+ControlType.Text	South	537,753,28,20
+ControlType.Text	Accessories	697,753,56,20
+ControlType.Text	10028	340,774,30,20
+ControlType.Text	1/5/2025	484,774,46,20
+ControlType.Text	Central	537,774,35,20
+ControlType.Text	Footwear	697,774,47,20
+ControlType.Text	10029	340,795,30,20
+ControlType.Text	1/6/2025	484,795,46,20
+ControlType.Text	Central	537,795,35,20
+ControlType.Text	Clothing	697,795,41,20
+ControlType.Text	10030	340,816,30,20
+ControlType.Text	1/6/2025	484,816,46,20
+ControlType.Text	West	537,816,25,20
+ControlType.Text	Tents	697,816,27,20
+ControlType.Text	10031	340,837,30,20
+ControlType.Text	1/6/2025	484,837,46,20
+ControlType.Text	West	537,837,25,20
+ControlType.Text	Clothing	697,837,41,20
+ControlType.Text	10032	340,858,30,20
+ControlType.Text	1/7/2025	484,858,46,20
+ControlType.Text	East	537,858,20,20
+ControlType.Text	Footwear	697,858,47,20
+ControlType.Text	10033	340,879,30,20
+ControlType.Text	1/7/2025	484,879,46,20
+ControlType.Text	South	537,879,28,20
+ControlType.Text	Backpacks	697,879,50,20
+ControlType.Text	10034	340,900,30,20
+ControlType.Text	1/7/2025	484,900,46,20
+ControlType.Text	South	537,900,28,20
+ControlType.Text	Footwear	697,900,47,20
+ControlType.Text	10035	340,921,30,20
+ControlType.Text	1/8/2025	484,921,46,20
+ControlType.Text	North	537,921,29,20
+ControlType.Text	Backpacks	697,921,50,20
+ControlType.Text	10036	340,942,30,20
+ControlType.Text	1/8/2025	484,942,46,20
+ControlType.Text	North	537,942,29,20
+ControlType.Text	Clothing	697,942,41,20
+ControlType.Text	10037	340,963,30,20
+ControlType.Text	1/8/2025	484,963,46,20
+ControlType.Text	West	537,963,25,20
+ControlType.Text	Footwear	697,963,47,20
+ControlType.Text	10038	340,984,30,20
+ControlType.Text	1/8/2025	484,984,46,20
+ControlType.Text	West	537,984,25,20
+ControlType.Text	Accessories	697,984,56,20
+ControlType.Text	10039	340,1005,30,20
+ControlType.Text	1/8/2025	484,1005,46,20
+ControlType.Text	North	537,1005,29,20
+ControlType.Text	Tents	697,1005,27,20
+ControlType.Text	10040	340,1026,30,20
+ControlType.Text	1/8/2025	484,1026,46,20
+ControlType.Text	North	537,1026,29,20
+ControlType.Text	Footwear	697,1026,47,20
+ControlType.Text	Water Filter	857,207,58,20
+ControlType.Text	Smith LLC	1017,207,47,20
+ControlType.Text	1	1349,207,6,20
+ControlType.Text	49	1503,207,12,20
+ControlType.Text	Trailhead 2P Tent	857,228,85,20
+ControlType.Text	Smith LLC	1017,228,47,20
+ControlType.Text	5	1349,228,6,20
+ControlType.Text	189	1497,228,18,20
+ControlType.Text	Trail Runner	857,249,60,20
+ControlType.Text	Newton Ltd	1017,249,57,20
+ControlType.Text	5	1349,249,6,20
+ControlType.Text	129	1497,249,18,20
+ControlType.Text	Trail Runner	857,270,60,20
+ControlType.Text	Austin Inc	1017,270,48,20
+ControlType.Text	1	1349,270,6,20
+ControlType.Text	129	1497,270,18,20
+ControlType.Text	Ridge 35L Pack	857,291,72,20
+ControlType.Text	Martinez Inc	1017,291,61,20
+ControlType.Text	4	1349,291,6,20
+ControlType.Text	119	1497,291,18,20
+ControlType.Text	Storm Shell Jacket	857,312,88,20
+ControlType.Text	Morgan-Barr	1017,312,63,20
+ControlType.Text	2	1349,312,6,20
+ControlType.Text	159	1497,312,18,20
+ControlType.Text	Thermal Fleece	857,333,74,20
+ControlType.Text	Bennett LLC	1017,333,58,20
+ControlType.Text	5	1349,333,6,20
+ControlType.Text	79	1503,333,12,20
+ControlType.Text	Trailhead 2P Tent	857,354,85,20
+ControlType.Text	Norton-Nguyen	1017,354,76,20
+ControlType.Text	1	1349,354,6,20
+ControlType.Text	189	1497,354,18,20
+ControlType.Text	Summit 4P Tent	857,375,78,20
+ControlType.Text	Smith-Werner	1017,375,69,20
+ControlType.Text	2	1349,375,6,20
+ControlType.Text	329	1497,375,18,20
+ControlType.Text	Headlamp 400	857,396,71,20
+ControlType.Text	Rodriguez-Benjamin	1017,396,98,20
+ControlType.Text	1	1349,396,6,20
+ControlType.Text	35	1503,396,12,20
+ControlType.Text	Canyon 55L Pack	857,417,82,20
+ControlType.Text	Williams, Gonzalez and Jones	1017,417,142,20
+ControlType.Text	2	1349,417,6,20
+ControlType.Text	179	1497,417,18,20
+ControlType.Text	Storm Shell Jacket	857,438,88,20
+ControlType.Text	Daniels Group	1017,438,69,20
+ControlType.Text	3	1349,438,6,20
+ControlType.Text	159	1497,438,18,20
+ControlType.Text	Storm Shell Jacket	857,459,88,20
+ControlType.Text	Lopez Inc	1017,459,45,20
+ControlType.Text	3	1349,459,6,20
+ControlType.Text	159	1497,459,18,20
+ControlType.Text	Canyon 55L Pack	857,480,82,20
+ControlType.Text	Taylor-Meyer	1017,480,66,20
+ControlType.Text	4	1349,480,6,20
+ControlType.Text	179	1497,480,18,20
+ControlType.Text	Summit 4P Tent	857,501,78,20
+ControlType.Text	Lowe-Woods	1017,501,64,20
+ControlType.Text	3	1349,501,6,20
+ControlType.Text	329	1497,501,18,20
+ControlType.Text	Ridge 35L Pack	857,522,72,20
+ControlType.Text	Wallace PLC	1017,522,59,20
+ControlType.Text	2	1349,522,6,20
+ControlType.Text	119	1497,522,18,20
+ControlType.Text	Quick-Dry Shirt	857,543,74,20
+ControlType.Text	Ball Group	1017,543,51,20
+ControlType.Text	4	1349,543,6,20
+ControlType.Text	39	1503,543,12,20
+ControlType.Text	Summit 4P Tent	857,564,78,20
+ControlType.Text	Robles-King	1017,564,57,20
+ControlType.Text	4	1349,564,6,20
+ControlType.Text	329	1497,564,18,20
+ControlType.Text	Trail Runner	857,585,60,20
+ControlType.Text	Huff PLC	1017,585,41,20
+ControlType.Text	3	1349,585,6,20
+ControlType.Text	129	1497,585,18,20
+ControlType.Custom	Thermal Fleece . Column Product, row 20 . Selected	854,606,159,20
+ControlType.Text	Thermal Fleece	857,606,74,20
+ControlType.Text	Olson-Garrett	1017,606,67,20
+ControlType.Text	3	1349,606,6,20
+ControlType.Text	79	1503,606,12,20
+ControlType.Text	Canyon 55L Pack	857,627,82,20
+ControlType.Text	Bullock Inc	1017,627,52,20
+ControlType.Text	1	1349,627,6,20
+ControlType.Text	179	1497,627,18,20
+ControlType.Text	Quick-Dry Shirt	857,648,74,20
+ControlType.Text	Craig-Pearson	1017,648,68,20
+ControlType.Text	4	1349,648,6,20
+ControlType.Text	39	1503,648,12,20
+ControlType.Text	Alpine Hiking Boot	857,669,90,20
+ControlType.Text	Davis, Hernandez and Martinez	1017,669,152,20
+ControlType.Text	4	1349,669,6,20
+ControlType.Text	189	1497,669,18,20
+ControlType.Text	Trail Runner	857,690,60,20
+ControlType.Text	Williams Ltd	1017,690,60,20
+ControlType.Text	3	1349,690,6,20
+ControlType.Text	129	1497,690,18,20
+ControlType.Text	Trailhead 2P Tent	857,711,85,20
+ControlType.Text	Williams Ltd	1017,711,60,20
+ControlType.Text	3	1349,711,6,20
+ControlType.Text	189	1497,711,18,20
+ControlType.Text	Quick-Dry Shirt	857,732,74,20
+ControlType.Text	Rodriguez-Benjamin	1017,732,98,20
+ControlType.Text	1	1349,732,6,20
+ControlType.Text	39	1503,732,12,20
+ControlType.Text	Trekking Poles	857,753,70,20
+ControlType.Text	Martinez Inc	1017,753,61,20
+ControlType.Text	2	1349,753,6,20
+ControlType.Text	69	1503,753,12,20
+ControlType.Text	Alpine Hiking Boot	857,774,90,20
+ControlType.Text	Lee, Goodwin and Bishop	1017,774,124,20
+ControlType.Text	2	1349,774,6,20
+ControlType.Text	189	1497,774,18,20
+ControlType.Text	Thermal Fleece	857,795,74,20
+ControlType.Text	Calderon, Smith and Roberts	1017,795,140,20
+ControlType.Text	1	1349,795,6,20
+ControlType.Text	79	1503,795,12,20
+ControlType.Text	Trailhead 2P Tent	857,816,85,20
+ControlType.Text	Chandler, Mitchell and Beard	1017,816,142,20
+ControlType.Text	4	1349,816,6,20
+ControlType.Text	189	1497,816,18,20
+ControlType.Text	Storm Shell Jacket	857,837,88,20
+ControlType.Text	Phillips Ltd	1017,837,53,20
+ControlType.Text	3	1349,837,6,20
+ControlType.Text	159	1497,837,18,20
+ControlType.Text	Alpine Hiking Boot	857,858,90,20
+ControlType.Text	Douglas, Gonzales and Campbell	1017,858,158,20
+ControlType.Text	3	1349,858,6,20
+ControlType.Text	189	1497,858,18,20
+ControlType.Text	Canyon 55L Pack	857,879,82,20
+ControlType.Text	Gonzalez Group	1017,879,78,20
+ControlType.Text	6	1349,879,6,20
+ControlType.Text	179	1497,879,18,20
+ControlType.Text	Trail Runner	857,900,60,20
+ControlType.Text	Robles-King	1017,900,57,20
+ControlType.Text	4	1349,900,6,20
+ControlType.Text	129	1497,900,18,20
+ControlType.Text	Ridge 35L Pack	857,921,72,20
+ControlType.Text	Calderon, Smith and Roberts	1017,921,140,20
+ControlType.Text	3	1349,921,6,20
+ControlType.Text	119	1497,921,18,20
+ControlType.Text	Storm Shell Jacket	857,942,88,20
+ControlType.Text	Williams Ltd	1017,942,60,20
+ControlType.Text	2	1349,942,6,20
+ControlType.Text	159	1497,942,18,20
+ControlType.Text	Trail Runner	857,963,60,20
+ControlType.Text	Bennett LLC	1017,963,58,20
+ControlType.Text	4	1349,963,6,20
+ControlType.Text	129	1497,963,18,20
+ControlType.Text	Headlamp 400	857,984,71,20
+ControlType.Text	Ball Group	1017,984,51,20
+ControlType.Text	1	1349,984,6,20
+ControlType.Text	35	1503,984,12,20
+ControlType.Text	Basecamp 6P Tent	857,1005,89,20
+ControlType.Text	Ellis LLC	1017,1005,38,20
+ControlType.Text	1	1349,1005,6,20
+ControlType.Text	459	1497,1005,18,20
+ControlType.Text	Alpine Hiking Boot	857,1026,90,20
+ControlType.Text	Barrett, Morales and Hines	1017,1026,131,20
+ControlType.Text	1	1349,1026,6,20
+ControlType.Text	189	1497,1026,18,20
+ControlType.Text	49	1663,207,12,20
+ControlType.Text	Table	1682,207,27,20
+ControlType.Text	945	1657,228,18,20
+ControlType.Text	Table	1682,228,27,20
+ControlType.Text	645	1657,249,18,20
+ControlType.Text	Table	1682,249,27,20
+ControlType.Text	129	1657,270,18,20
+ControlType.Text	Table	1682,270,27,20
+ControlType.Text	476	1657,291,18,20
+ControlType.Text	Table	1682,291,27,20
+ControlType.Text	318	1657,312,18,20
+ControlType.Text	Table	1682,312,27,20
+ControlType.Text	395	1657,333,18,20
+ControlType.Text	Table	1682,333,27,20
+ControlType.Text	189	1657,354,18,20
+ControlType.Text	Table	1682,354,27,20
+ControlType.Text	658	1657,375,18,20
+ControlType.Text	Table	1682,375,27,20
+ControlType.Text	35	1663,396,12,20
+ControlType.Text	Table	1682,396,27,20
+ControlType.Text	358	1657,417,18,20
+ControlType.Text	Table	1682,417,27,20
+ControlType.Text	477	1657,438,18,20
+ControlType.Text	Table	1682,438,27,20
+ControlType.Text	477	1657,459,18,20
+ControlType.Text	Table	1682,459,27,20
+ControlType.Text	716	1657,480,18,20
+ControlType.Text	Table	1682,480,27,20
+ControlType.Text	987	1657,501,18,20
+ControlType.Text	Table	1682,501,27,20
+ControlType.Text	238	1657,522,18,20
+ControlType.Text	Table	1682,522,27,20
+ControlType.Text	156	1657,543,18,20
+ControlType.Text	Table	1682,543,27,20
+ControlType.Text	1316	1651,564,24,20
+ControlType.Text	Table	1682,564,27,20
+ControlType.Text	387	1657,585,18,20
+ControlType.Text	Table	1682,585,27,20
+ControlType.Text	237	1657,606,18,20
+ControlType.Text	Table	1682,606,27,20
+ControlType.Text	179	1657,627,18,20
+ControlType.Text	Table	1682,627,27,20
+ControlType.Text	156	1657,648,18,20
+ControlType.Text	Table	1682,648,27,20
+ControlType.Text	756	1657,669,18,20
+ControlType.Text	Table	1682,669,27,20
+ControlType.Text	387	1657,690,18,20
+ControlType.Text	Table	1682,690,27,20
+ControlType.Text	567	1657,711,18,20
+ControlType.Text	Table	1682,711,27,20
+ControlType.Text	39	1663,732,12,20
+ControlType.Text	Table	1682,732,27,20
+ControlType.Text	138	1657,753,18,20
+ControlType.Text	Table	1682,753,27,20
+ControlType.Text	378	1657,774,18,20
+ControlType.Text	Table	1682,774,27,20
+ControlType.Text	79	1663,795,12,20
+ControlType.Text	Table	1682,795,27,20
+ControlType.Text	756	1657,816,18,20
+ControlType.Text	Table	1682,816,27,20
+ControlType.Text	477	1657,837,18,20
+ControlType.Text	Table	1682,837,27,20
+ControlType.Text	567	1657,858,18,20
+ControlType.Text	Table	1682,858,27,20
+ControlType.Text	1074	1651,879,24,20
+ControlType.Text	Table	1682,879,27,20
+ControlType.Text	516	1657,900,18,20
+ControlType.Text	Table	1682,900,27,20
+ControlType.Text	357	1657,921,18,20
+ControlType.Text	Table	1682,921,27,20
+ControlType.Text	318	1657,942,18,20
+ControlType.Text	Table	1682,942,27,20
+ControlType.Text	516	1657,963,18,20
+ControlType.Text	Table	1682,963,27,20
+ControlType.Text	35	1663,984,12,20
+ControlType.Text	Table	1682,984,27,20
+ControlType.Text	459	1657,1005,18,20
+ControlType.Text	Table	1682,1005,27,20
+ControlType.Text	189	1657,1026,18,20
+ControlType.Text	Table	1682,1026,27,20
+ControlType.Text	Query Settings	1666,147,86,19
+ControlType.Button	Close Query Settings Pane	1880,149,16,16
+ControlType.Button	PROPERTIES	1658,179,238,20
+ControlType.Text	PROPERTIES	1678,179,70,20
+ControlType.Text	Name	1678,199,32,20
+ControlType.Edit	Name	1679,220,216,20
+ControlType.Button	All Properties	1678,246,71,20
+ControlType.Text	All Properties	1678,246,71,20
+ControlType.Button	APPLIED STEPS	1658,280,238,20
+ControlType.Text	APPLIED STEPS	1678,280,86,20
+ControlType.ListItem	Source	1679,305,216,20
+ControlType.Text	Source	1701,305,36,20
+ControlType.Text	10 COLUMNS, 999+ ROWS	5,1011,131,20
+ControlType.Button	Column profiling based on top 1000 rows	146,1011,212,20
+ControlType.Text	Column profiling based on top 1000 rows	151,1011,202,20
+ControlType.Text	PREVIEW DOWNLOADED AT 5:24 PM	1734,1011,181,20
+ControlType.MenuBar	System	0,0,22,22
+ControlType.MenuItem	System	0,0,22,22
+ControlType.Button	Minimize	1779,0,47,22
+ControlType.Button	Restore	1826,0,46,22
+ControlType.Button	Close	1872,0,48,22
+ControlType.Window	Untitled - Power BI Desktop	-8,-8,1936,1048
+ControlType.Pane	ms-pbi.pbi.microsoft.com/minerva/reportView.html	0,0,1920,1031
+ControlType.Pane	ms-pbi.pbi.microsoft.com/minerva/reportView.html - Web content	0,0,1920,1031
+ControlType.ToolBar	Untitled - Power BI Desktop	0,0,1920,34
+ControlType.Button	Save	10,0,30,34
+ControlType.Button	Undo	40,0,30,34
+ControlType.Button	Redo	70,0,30,34
+ControlType.Text	Untitled - Power BI Desktop	102,9,147,16
+ControlType.Edit	Search	794,6,351,22
+ControlType.Text	0 Suggestions available,	1148,23,149,19
+ControlType.Button	Settings	1616,0,33,34
+ControlType.Button	Using light theme	1648,0,49,34
+ControlType.Button	Sign in	1696,2,92,30
+ControlType.Button	Minimize	1788,0,44,34
+ControlType.Button	Maximize	1832,0,44,34
+ControlType.Button	Close	1876,0,44,34
+ControlType.TabItem	File	0,34,66,31
+ControlType.Group	Ribbon tabs	65,34,509,31
+ControlType.TabItem	Home	65,34,70,31
+ControlType.TabItem	Insert	135,34,65,31
+ControlType.TabItem	Modeling	201,34,90,31
+ControlType.TabItem	Design	292,34,73,31
+ControlType.TabItem	View	366,34,60,31
+ControlType.TabItem	Optimize	427,34,87,31
+ControlType.TabItem	Help	514,34,60,31
+ControlType.Button	Share	1830,38,84,24
+ControlType.Text	Share	1861,42,30,16
+ControlType.Text	Share this document, and see who it's shared with.	1871,49,58,145
+ControlType.Group	Clipboard	8,70,145,90
+ControlType.Button	Paste	8,72,40,73
+ControlType.Button	Cut	48,70,45,24
+ControlType.Button	Copy	48,94,54,24
+ControlType.Button	Format painter	48,118,105,24
+ControlType.Text	Format painter	72,122,79,16
+ControlType.Text	Like the formatting of something in your document? Use Format painter to apply that look to other content. 1. Select content with formatting you like. 2. On the Home tab, choose Format painter. 3. Select something else to apply the formatting.	49,129,1505,20
+ControlType.Text	Clipboard	58,146,44,14
+ControlType.Group	Data	169,70,345,90
+ControlType.Button	Get data	169,72,41,73
+ControlType.Button	Get data	169,72,41,37
+ControlType.Button	Get data	169,108,41,37
+ControlType.Text	Get	179,108,20,17
+ControlType.Text	data	171,124,24,17
+ControlType.Button	Excel workbook	209,72,58,73
+ControlType.Button	OneLake ​​catalog	266,72,55,73
+ControlType.Button	OneLake ​​catalog	266,72,55,37
+ControlType.Button	OneLake catalog	266,108,55,37
+ControlType.Text	OneLake	270,108,47,17
+ControlType.Text	catalog	268,124,39,17
+ControlType.Button	SQL Server	320,72,41,73
+ControlType.Button	Enter data	360,72,41,73
+ControlType.Button	Dataverse	400,72,58,73
+ControlType.Button	Recent sources	457,72,57,73
+ControlType.Text	Recent	467,108,37,17
+ControlType.Text	sources	459,124,41,17
+ControlType.Text	Manage and connect to recent sources.	484,73,244,20
+ControlType.Text	Data	330,146,22,14
+ControlType.Group	Queries	530,70,101,90
+ControlType.Button	Transform data	530,72,57,73
+ControlType.Button	Transform data	530,72,57,37
+ControlType.Button	Transform data	530,108,57,37
+ControlType.Text	Transform	532,108,53,17
+ControlType.Text	data	540,124,25,17
+ControlType.Button	Refresh	586,72,45,73
+ControlType.Text	Queries	563,146,35,14
+ControlType.Group	Insert	647,70,131,90
+ControlType.Button	New visual	647,72,41,73
+ControlType.Button	Text box	687,72,41,73
+ControlType.Button	More visuals	727,72,51,73
+ControlType.Button	More visuals	727,72,51,37
+ControlType.Button	More visuals	727,108,51,37
+ControlType.Text	More	738,108,29,17
+ControlType.Text	visuals	729,124,35,17
+ControlType.Text	Insert	700,146,25,14
+ControlType.Group	Calculations	794,70,172,90
+ControlType.Button	New visual calculation	794,72,74,73
+ControlType.Button	New visual calculation	794,72,74,37
+ControlType.Button	New visual calculation	794,108,74,37
+ControlType.Text	New visual	802,108,58,17
+ControlType.Text	calculation	796,124,58,17
+ControlType.Button	New measure	867,72,50,73
+ControlType.Button	Quick measure	916,72,50,73
+ControlType.Text	Calculations	853,146,54,14
+ControlType.Group	Sensitivity	982,70,58,90
+ControlType.Button	Sensitivity	982,72,58,73
+ControlType.Text	Sensitivity	984,108,54,17
+ControlType.Text	Apply a label to classify the sensitivity of your report and protect its content.	1010,73,471,20
+ControlType.Text	Sensitivity	988,146,46,14
+ControlType.Group	Share	1056,70,43,90
+ControlType.Button	Publish	1056,72,43,73
+ControlType.Text	Share	1065,146,26,14
+ControlType.Group	Copilot	1115,70,117,90
+ControlType.Button	Prep data for AI	1115,72,74,73
+ControlType.Button	Copilot	1188,72,44,73
+ControlType.Text	Copilot	1157,146,33,14
+ControlType.Button	Switch ribbons	1900,144,20,16
+ControlType.TabItem	Report view	0,160,40,40
+ControlType.TabItem	Table view	0,200,40,40
+ControlType.TabItem	Model view	0,240,40,40
+ControlType.TabItem	DAX query view	0,280,40,40
+ControlType.TabItem	TMDL View	0,320,40,40
+ControlType.Text	There are pending changes in your queries that haven’t been applied. 	79,168,371,16
+ControlType.Button	Apply changes	1460,164,94,24
+ControlType.Button	Discard changes	1565,164,103,24
+ControlType.Button	Expand	1672,160,32,32
+ControlType.ListItem	Show keyboard shortcuts	40,159,1,19
+ControlType.Button	Show keyboard shortcuts	40,158,158,21
+ControlType.ListItem	Show screen reader tips	40,186,1,20
+ControlType.Hyperlink	Show screen reader tips (opens in new tab)	40,185,150,21
+ControlType.ListItem	Skip to main content	40,214,1,19
+ControlType.Button	Skip to main content	40,213,131,21
+ControlType.Group	Power BI Report	134,160,1444,812
+ControlType.Text	Power BI Report	134,160,83,111
+ControlType.Text	Add data to your report	704,409,304,46
+ControlType.Text	Once loaded, your data will appear in the Data pane.	589,459,534,40
+ControlType.List	Add data to your report Once loaded, your data will appear in the Data pane.	400,525,912,156
+ControlType.ListItem	Import data from Excel	400,525,211,156
+ControlType.Text	Import data from Excel	415,647,142,19
+ControlType.ListItem	Import data from SQL Server	628,525,210,156
+ControlType.Text	Import data from SQL Server	642,647,179,19
+ControlType.ListItem	Paste data into a blank table	855,525,211,156
+ControlType.Text	Paste data into a blank table	870,647,175,19
+ControlType.ListItem	Use sample data	1083,525,211,156
+ControlType.Text	Use sample data	1098,647,102,19
+ControlType.Button	Get data from another source →	723,694,266,24
+ControlType.Text		1684,201,12,13
+ControlType.Text	Filters	1678,221,22,45
+ControlType.Button	Collapse or expand the filter pane while editing. This also determines how report readers see it	1680,171,16,16
+ControlType.Button	Desktop layout	41,976,44,27
+ControlType.Image	Desktop layout	53,976,20,21
+ControlType.Button	Mobile layout	85,976,44,27
+ControlType.Image	Mobile layout	97,976,20,21
+ControlType.Button	Previous pages	129,972,20,35
+ControlType.Button	Next pages	149,972,20,35
+ControlType.TabItem	Page 1	169,972,75,35
+ControlType.Button	New page	244,972,40,35
+ControlType.Button	Visualizations	1713,168,164,21
+ControlType.Text	Visualizations	1713,168,99,21
+ControlType.Text	Build visual	1713,197,62,16
+ControlType.TabItem	Build visual	1713,217,32,32
+ControlType.TabItem	Format page	1779,217,32,32
+ControlType.TabItem	Theme	1845,217,32,32
+ControlType.List	All visual types	1711,270,168,220
+ControlType.ListItem	Stacked bar chart	1713,270,24,24
+ControlType.ListItem	Stacked column chart	1741,270,24,24
+ControlType.ListItem	Clustered bar chart	1769,270,24,24
+ControlType.ListItem	Clustered column chart	1797,270,24,24
+ControlType.ListItem	100% Stacked bar chart	1825,270,24,24
+ControlType.ListItem	100% Stacked column chart	1853,270,24,24
+ControlType.ListItem	Line chart	1713,298,24,24
+ControlType.ListItem	Area chart	1741,298,24,24
+ControlType.ListItem	Stacked area chart	1769,298,24,24
+ControlType.ListItem	100% Stacked area chart	1797,298,24,24
+ControlType.ListItem	Line and stacked column chart	1825,298,24,24
+ControlType.ListItem	Line and clustered column chart	1853,298,24,24
+ControlType.ListItem	Ribbon chart	1713,326,24,24
+ControlType.ListItem	Waterfall chart	1741,326,24,24
+ControlType.ListItem	Funnel	1769,326,24,24
+ControlType.ListItem	Scatter chart	1797,326,24,24
+ControlType.ListItem	Pie chart	1825,326,24,24
+ControlType.ListItem	Donut chart	1853,326,24,24
+ControlType.ListItem	Treemap	1713,354,24,24
+ControlType.ListItem	Map	1741,354,24,24
+ControlType.ListItem	Filled map	1769,354,24,24
+ControlType.ListItem	Shape map	1797,354,24,24
+ControlType.ListItem	Azure Maps	1825,354,24,24
+ControlType.ListItem	Gauge	1853,354,24,24
+ControlType.ListItem	Card	1713,382,24,24
+ControlType.ListItem	KPI	1741,382,24,24
+ControlType.ListItem	Slicer	1769,382,24,24
+ControlType.ListItem	Table	1797,382,24,24
+ControlType.ListItem	Matrix	1825,382,24,24
+ControlType.ListItem	R script visual	1853,382,24,24
+ControlType.ListItem	Python visual	1713,410,24,24
+ControlType.ListItem	Key influencers	1741,410,24,24
+ControlType.ListItem	Decomposition tree	1769,410,24,24
+ControlType.ListItem	Narrative	1797,410,24,24
+ControlType.ListItem	Goals (Preview)	1825,410,24,24
+ControlType.ListItem	Gantt chart (Preview)	1853,410,24,24
+ControlType.ListItem	Paginated report	1713,438,24,24
+ControlType.ListItem	Button slicer	1741,438,24,24
+ControlType.ListItem	List slicer	1769,438,24,24
+ControlType.ListItem	Input slicer	1797,438,24,24
+ControlType.ListItem	Image	1825,438,24,24
+ControlType.ListItem	ArcGIS for Power BI	1853,438,24,24
+ControlType.ListItem	Power Apps for Power BI	1713,466,24,24
+ControlType.ListItem	Power Automate for Power BI	1741,466,24,24
+ControlType.ListItem	Get more visuals	1769,466,24,24
+ControlType.ListItem	ValuesAdd data fields here	1705,499,180,60
+ControlType.Text	Values	1717,505,34,16
+ControlType.ListItem	No data fields added. Add data fields here	1712,530,164,22
+ControlType.Text	Drill through	1713,559,172,26
+ControlType.Text	Cross-report	1717,590,67,16
+ControlType.Button	Cross-report	1830,590,1,1
+ControlType.Text	Off	1845,593,13,12
+ControlType.Text	Keep all filters	1717,617,75,16
+ControlType.Button	Keep all filters	1830,617,1,1
+ControlType.Text	On	1836,620,12,12
+ControlType.Text	Add drill-through fields here	1718,649,151,16
+ControlType.Button	Data	1894,168,18,831
+ControlType.Text	Data	1892,205,22,35
+ControlType.Text	Page 1 of 1	4,1011,60,17
+ControlType.Button	Zoom Out	1703,1009,15,17
+ControlType.Button	Zoom In	1817,1009,19,17
+ControlType.Button	Zoom level. Click to open the Zoom dialog box	1840,1009,40,19
+ControlType.Button	Fit to page	1886,1011,16,17
+ControlType.Text	Power BI Desktop	913,9,94,16
+ControlType.Text	There are pending changes in your queries that haven’t been applied.	-1,160,490,21
+ControlType.Text	Live Edit semantic models in Direct Lake mode. Select a semantic model in Direct Lake mode and begin editing it using Power BI Desktop.	-10000,160,969,21
+ControlType.Pane	ms-pbi.pbi.microsoft.com/minerva/dataExploreView.html	0,0,1920,1031
+ControlType.Pane	ms-pbi.pbi.microsoft.com/minerva/dataExploreView.html - Web content	0,0,1920,1031
+ControlType.ToolBar	Untitled - Power BI Desktop	0,0,1920,34
+ControlType.Button	Save	10,0,30,34
+ControlType.Button	Undo	40,0,30,34
+ControlType.Button	Redo	70,0,30,34
+ControlType.Text	Untitled - Power BI Desktop	102,9,147,16
+ControlType.Edit	Search	794,6,351,22
+ControlType.Text	0 Suggestions available,	1148,23,149,19
+ControlType.Button	Settings	1616,0,33,34
+ControlType.Button	Using light theme	1648,0,49,34
+ControlType.Button	Sign in	1696,2,92,30
+ControlType.Button	Minimize	1788,0,44,34
+ControlType.Button	Maximize	1832,0,44,34
+ControlType.Button	Close	1876,0,44,34
+ControlType.TabItem	File	0,34,66,31
+ControlType.Group	Ribbon tabs	65,34,130,31
+ControlType.TabItem	Home	65,34,70,31
+ControlType.TabItem	Help	134,34,60,31
+ControlType.Button	Share	1830,38,84,24
+ControlType.Text	Share	1861,42,30,16
+ControlType.Text	Share this document, and see who it's shared with.	1871,49,58,145
+ControlType.Group	Clipboard	8,70,94,90
+ControlType.Button	Paste	8,72,40,73
+ControlType.Button	Cut	48,70,45,24
+ControlType.Button	Copy	48,94,54,24
+ControlType.Text	Clipboard	33,146,44,14
+ControlType.Group	Data	118,70,345,90
+ControlType.Button	Get data	118,72,41,73
+ControlType.Button	Get data	118,72,41,37
+ControlType.Button	Get data	118,108,41,37
+ControlType.Text	Get	129,108,19,17
+ControlType.Text	data	120,124,24,17
+ControlType.Button	Excel workbook	158,72,58,73
+ControlType.Button	OneLake ​​catalog	215,72,56,73
+ControlType.Button	OneLake ​​catalog	215,72,56,37
+ControlType.Button	OneLake catalog	215,108,56,37
+ControlType.Text	OneLake	219,108,47,17
+ControlType.Text	catalog	217,124,40,17
+ControlType.Button	SQL Server	270,72,41,73
+ControlType.Button	Enter data	310,72,41,73
+ControlType.Button	Dataverse	350,72,57,73
+ControlType.Button	Recent sources	406,72,57,73
+ControlType.Text	Recent	416,108,37,17
+ControlType.Text	sources	408,124,41,17
+ControlType.Text	Manage and connect to recent sources.	433,73,244,20
+ControlType.Text	Data	280,146,21,14
+ControlType.Group	Queries	479,70,101,90
+ControlType.Button	Transform data	479,72,58,73
+ControlType.Button	Transform data	479,72,58,37
+ControlType.Button	Transform data	479,108,58,37
+ControlType.Text	Transform	481,108,54,17
+ControlType.Text	data	490,124,24,17
+ControlType.Button	Refresh	536,72,44,73
+ControlType.Text	Queries	512,146,35,14
+ControlType.Group	Relationships	596,70,72,90
+ControlType.Button	Manage relationships	596,72,72,73
+ControlType.Text	Relationships	602,146,59,14
+ControlType.Group	Calculations	684,70,182,90
+ControlType.Button	New measure	684,72,50,73
+ControlType.Button	Quick measure	733,72,50,73
+ControlType.Button	New column	782,72,44,73
+ControlType.Button	New table	825,72,41,73
+ControlType.Text	Calculations	748,146,54,14
+ControlType.Group	Security	882,70,89,90
+ControlType.Button	Manage roles	882,72,49,73
+ControlType.Button	View as	930,72,41,73
+ControlType.Text	Security	909,146,35,14
+ControlType.Group	Sensitivity	987,70,58,90
+ControlType.Button	Sensitivity	987,72,58,73
+ControlType.Text	Sensitivity	989,108,54,17
+ControlType.Text	Apply a label to classify the sensitivity of your report and protect its content.	1015,73,470,20
+ControlType.Text	Sensitivity	993,146,45,14
+ControlType.Group	Share	1061,70,43,90
+ControlType.Button	Publish	1061,72,43,73
+ControlType.Text	Share	1069,146,26,14
+ControlType.Button	Switch ribbons	1900,144,20,16
+ControlType.TabItem	Report view	0,160,40,40
+ControlType.TabItem	Table view	0,200,40,40
+ControlType.TabItem	Model view	0,240,40,40
+ControlType.TabItem	DAX query view	0,280,40,40
+ControlType.TabItem	TMDL View	0,320,40,40
+ControlType.Text	There are pending changes in your queries that haven’t been applied. 	79,168,371,16
+ControlType.Button	Apply changes	1435,164,94,24
+ControlType.Button	Discard changes	1540,164,103,24
+ControlType.Button	Expand	1647,160,32,32
+ControlType.Group	Formula bar	45,197,1630,28
+ControlType.Button	Expand to full page	1655,201,16,16
+ControlType.Button	Cancel	52,199,25,24
+ControlType.Button	Commit	83,199,24,24
+ControlType.Button	Data	1688,168,224,21
+ControlType.Text	Data	1688,168,34,21
+ControlType.Group	Search	1684,205,232,24
+ControlType.Edit	Search	1718,207,188,20
+ControlType.Text		1784,245,32,32
+ControlType.Text	You haven't loaded any data yet.	1714,285,172,16
+ControlType.Button	You haven't loaded any data yet. Get data	1774,301,52,16
+ControlType.Text	There are pending changes in your queries that haven’t been applied.	-1,-1,490,21
+ControlType.Pane	ms-pbi.pbi.microsoft.com/minerva/modelView.html	0,0,1920,1031
+ControlType.Pane	ms-pbi.pbi.microsoft.com/minerva/modelView.html - Web content	0,0,1920,1031
+ControlType.ToolBar	Untitled - Power BI Desktop	0,0,1920,34
+ControlType.Button	Save	10,0,30,34
+ControlType.Button	Undo	40,0,30,34
+ControlType.Button	Redo	70,0,30,34
+ControlType.Text	Untitled - Power BI Desktop	102,9,147,16
+ControlType.Edit	Search	794,6,351,22
+ControlType.Text	0 Suggestions available,	1148,23,149,19
+ControlType.Button	Settings	1616,0,33,34
+ControlType.Button	Using light theme	1648,0,49,34
+ControlType.Button	Sign in	1696,2,92,30
+ControlType.Button	Minimize	1788,0,44,34
+ControlType.Button	Maximize	1832,0,44,34
+ControlType.Button	Close	1876,0,44,34
+ControlType.TabItem	File	0,34,66,31
+ControlType.Group	Ribbon tabs	65,34,130,31
+ControlType.TabItem	Home	65,34,70,31
+ControlType.TabItem	Help	134,34,60,31
+ControlType.Button	Share	1830,38,84,24
+ControlType.Text	Share	1861,42,30,16
+ControlType.Text	Share this document, and see who it's shared with.	1871,49,58,145
+ControlType.Group	Clipboard	8,70,94,90
+ControlType.Button	Paste	8,72,40,73
+ControlType.Button	Cut	48,70,45,24
+ControlType.Button	Copy	48,94,54,24
+ControlType.Text	Clipboard	33,146,44,14
+ControlType.Group	Data	118,70,345,90
+ControlType.Button	Get data	118,72,41,73
+ControlType.Button	Get data	118,72,41,37
+ControlType.Button	Get data	118,108,41,37
+ControlType.Text	Get	129,108,19,17
+ControlType.Text	data	120,124,24,17
+ControlType.Button	Excel workbook	158,72,58,73
+ControlType.Button	OneLake ​​catalog	215,72,56,73
+ControlType.Button	OneLake ​​catalog	215,72,56,37
+ControlType.Button	OneLake catalog	215,108,56,37
+ControlType.Text	OneLake	219,108,47,17
+ControlType.Text	catalog	217,124,40,17
+ControlType.Button	SQL Server	270,72,41,73
+ControlType.Button	Enter data	310,72,41,73
+ControlType.Button	Dataverse	350,72,57,73
+ControlType.Button	Recent sources	406,72,57,73
+ControlType.Text	Recent	416,108,37,17
+ControlType.Text	sources	408,124,41,17
+ControlType.Text	Manage and connect to recent sources.	433,73,244,20
+ControlType.Text	Data	280,146,21,14
+ControlType.Group	Queries	479,70,101,90
+ControlType.Button	Transform data	479,72,58,73
+ControlType.Button	Transform data	479,72,58,37
+ControlType.Button	Transform data	479,108,58,37
+ControlType.Text	Transform	481,108,54,17
+ControlType.Text	data	490,124,24,17
+ControlType.Button	Refresh	536,72,44,73
+ControlType.Text	Queries	512,146,35,14
+ControlType.Group	Relationships	596,70,72,90
+ControlType.Button	Manage relationships	596,72,72,73
+ControlType.Text	Relationships	602,146,59,14
+ControlType.Group	Calculations	684,70,196,90
+ControlType.Button	New measure	684,72,50,73
+ControlType.Button	New column	733,72,44,73
+ControlType.Button	New table	776,72,41,73
+ControlType.Button	Calculation group	816,72,64,73
+ControlType.Text	Calculations	755,146,54,14
+ControlType.Group	Parameters	896,70,72,90
+ControlType.Button	New parameter	896,72,72,73
+ControlType.Text	New	919,108,25,17
+ControlType.Text	parameter	898,124,56,17
+ControlType.Text	Add parameters to visuals and DAX expressions to act as variables. Report readers can use slicers to adjust the inputs and see different outcomes.	931,73,896,20
+ControlType.Text	Parameters	907,146,50,14
+ControlType.Group	Security	984,70,88,90
+ControlType.Button	Manage roles	984,72,48,73
+ControlType.Button	View as	1031,72,41,73
+ControlType.Text	Security	1010,146,36,14
+ControlType.Group	Q&A	1088,70,153,90
+ControlType.Button	Q&A setup	1088,72,41,73
+ControlType.Button	Language	1128,72,57,73
+ControlType.Text	Language	1130,108,53,17
+ControlType.Text	Change the language used to ask questions in Q&A.	1155,73,323,20
+ControlType.Button	Linguistic schema	1184,72,57,73
+ControlType.Text	Linguistic	1187,108,50,17
+ControlType.Text	schema	1186,124,41,17
+ControlType.Text	Import or export a file containing important information Q&A uses to understand your dataset and the custom terms you've taught Q&A to understand.	1211,73,940,20
+ControlType.Text	Q&A	1153,146,23,14
+ControlType.Group	Sensitivity	1257,70,58,90
+ControlType.Button	Sensitivity	1257,72,58,73
+ControlType.Text	Sensitivity	1259,108,54,17
+ControlType.Text	Apply a label to classify the sensitivity of your report and protect its content.	1285,73,470,20
+ControlType.Text	Sensitivity	1263,146,45,14
+ControlType.Group	Share	1331,70,43,90
+ControlType.Button	Publish	1331,72,43,73
+ControlType.Text	Share	1339,146,26,14
+ControlType.Button	Switch ribbons	1900,144,20,16
+ControlType.TabItem	Report view	0,160,40,40
+ControlType.TabItem	Table view	0,200,40,40
+ControlType.TabItem	Model view	0,240,40,40
+ControlType.TabItem	DAX query view	0,280,40,40
+ControlType.TabItem	TMDL View	0,320,40,40
+ControlType.Text	There are pending changes in your queries that haven’t been applied. 	79,168,371,16
+ControlType.Button	Apply changes	1110,164,96,24
+ControlType.Button	Discard changes	1217,164,105,24
+ControlType.Button	Expand	1326,160,32,32
+ControlType.Button	Previous pages	41,972,20,35
+ControlType.Button	Next pages	61,972,20,35
+ControlType.TabItem	All tables	81,972,94,35
+ControlType.TabItem	All tables	81,972,94,35
+ControlType.Button	New Layout	174,972,40,35
+ControlType.Button	Properties	1367,168,264,21
+ControlType.Text	Properties	1367,168,75,21
+ControlType.Button	Cards	1359,197,280,42
+ControlType.Group	Cards	1359,239,280,230
+ControlType.Text	Show the database in the header when applicable	1369,244,212,32
+ControlType.CheckBox	Show the database in the header when applicable	1370,289,62,25
+ControlType.Text	Show related fields when card is collapsed	1369,334,230,16
+ControlType.CheckBox	Show related fields when card is collapsed	1370,363,62,25
+ControlType.Text	Pin related fields to top of card	1369,408,169,16
+ControlType.CheckBox	Pin related fields to top of card	1370,437,62,25
+ControlType.Button	Data	1648,168,264,21
+ControlType.Text	Data	1648,168,34,21
+ControlType.TabItem	Tables	1640,197,76,44
+ControlType.TabItem	Model	1715,197,76,44
+ControlType.Group	Search	1644,249,272,24
+ControlType.Edit	Search	1678,251,228,20
+ControlType.Button	Zoom Out	1663,1009,15,17
+ControlType.Button	Zoom In	1777,1009,19,17
+ControlType.Text	100%	1804,1010,30,17
+ControlType.Button	Reset layout	1850,1009,20,21
+ControlType.Button	Fit to page	1882,1009,20,21
+ControlType.Text	There are pending changes in your queries that haven’t been applied.	-1,7,490,21
+ControlType.Text	Report Zoomed To 100%. No results found	-9992,7,301,21
+ControlType.Pane	ms-pbi.pbi.microsoft.com/minerva/daxQueryView.html	0,0,1920,1031
+ControlType.Pane	ms-pbi.pbi.microsoft.com/minerva/daxQueryView.html - Web content	0,0,1920,1031
+ControlType.ToolBar	Untitled - Power BI Desktop	0,0,1920,34
+ControlType.Button	Save	10,0,30,34
+ControlType.Button	Undo	40,0,30,34
+ControlType.Button	Redo	70,0,30,34
+ControlType.Text	Untitled - Power BI Desktop	102,9,147,16
+ControlType.Edit	Search	794,6,351,22
+ControlType.Text	0 Suggestions available,	1148,23,149,19
+ControlType.Button	Settings	1616,0,33,34
+ControlType.Button	Using light theme	1648,0,49,34
+ControlType.Button	Sign in	1696,2,92,30
+ControlType.Button	Minimize	1788,0,44,34
+ControlType.Button	Maximize	1832,0,44,34
+ControlType.Button	Close	1876,0,44,34
+ControlType.TabItem	File	0,34,66,31
+ControlType.Group	Ribbon tabs	65,34,130,31
+ControlType.TabItem	Home	65,34,70,31
+ControlType.TabItem	Help	134,34,60,31
+ControlType.Button	Share	1830,38,84,24
+ControlType.Text	Share	1861,42,30,16
+ControlType.Text	Share this document, and see who it's shared with.	1871,49,58,145
+ControlType.Group	Clipboard	8,70,94,90
+ControlType.Button	Paste	8,72,40,73
+ControlType.Button	Cut	48,70,45,24
+ControlType.Button	Copy	48,94,54,24
+ControlType.Text	Clipboard	33,146,44,14
+ControlType.Group	Editing	118,70,312,90
+ControlType.Button	Format	118,72,42,73
+ControlType.Button	Comment	159,72,58,73
+ControlType.Button	Uncomment	216,72,70,73
+ControlType.Button	Find	285,72,41,73
+ControlType.Button	Replace	325,72,46,73
+ControlType.Button	Command palette	370,72,60,73
+ControlType.Text	Editing	258,146,32,14
+ControlType.Group	Copilot	446,70,44,90
+ControlType.Button	Copilot	446,72,44,73
+ControlType.Text	Copilot	451,146,33,14
+ControlType.Button	Switch ribbons	1900,144,20,16
+ControlType.TabItem	Report view	0,160,40,40
+ControlType.TabItem	Table view	0,200,40,40
+ControlType.TabItem	Model view	0,240,40,40
+ControlType.TabItem	DAX query view	0,280,40,40
+ControlType.TabItem	TMDL View	0,320,40,40
+ControlType.Text	DAX queries will be saved to your model	79,168,221,16
+ControlType.Text	  They won't be visible when published in the Power BI service. 	299,168,333,16
+ControlType.Group	https://go.microsoft.com/fwlink/?linkid=2247952	631,168,86,19
+ControlType.Hyperlink	Learn more Opens in new window	631,168,86,19
+ControlType.Button	Expand	1607,160,32,32
+ControlType.Text	There are pending changes in your queries that haven’t been applied. 	79,203,371,17
+ControlType.Button	Apply changes	1391,199,96,25
+ControlType.Button	Discard changes	1498,199,105,25
+ControlType.Button	Expand	1607,195,32,33
+ControlType.Button	Run the selected portion of the DAX query or the whole thing if nothing is selected (F5 or CTRL + SHIFT + E)	49,234,74,25
+ControlType.Button	Update model with changes (0)	126,234,249,25
+ControlType.Edit	Editor content;Press Alt+F1 for Accessibility Options.	101,312,1399,2
+ControlType.Button	Toggle results container	1602,701,32,33
+ControlType.Text	Results	65,706,70,22
+ControlType.Text	Your query results will show up here	676,908,328,28
+ControlType.Button	Previous pages	41,972,20,35
+ControlType.Button	Next pages	61,972,20,35
+ControlType.TabItem	Query 1	81,972,85,35
+ControlType.TabItem	Query 1	81,972,85,35
+ControlType.Button	New query	165,972,40,35
+ControlType.Button	Data	1648,168,264,21
+ControlType.Text	Data	1648,168,34,21
+ControlType.TabItem	Tables	1640,197,76,44
+ControlType.TabItem	Model	1715,197,76,44
+ControlType.Group	Search	1644,249,272,24
+ControlType.Edit	Search	1678,251,228,20
+ControlType.Text	Query 1 of 1	4,1011,66,17
+ControlType.Button	Zoom Out	1731,1007,15,21
+ControlType.Button	Zoom In	1845,1007,19,21
+ControlType.Button	Zoom level. Click to open the Zoom dialog box	1868,1010,40,17
+ControlType.Text	There are pending changes in your queries that haven’t been applied.	-1,-1,367,16
+ControlType.Window	Run DAX queries on your model	710,258,500,515
+ControlType.Text	Run DAX queries on your model	734,270,408,33
+ControlType.Button	Close Dialog	1154,270,32,33
+ControlType.Text	DAX queries are here to help you quickly explore and gain insights from your semantic data model. Let's get started by right-clicking items in the Data pane to generate DAX queries such as top 100 rows and showing the values in a data column.	734,553,447,83
+ControlType.Text	Once you get going, turn on Copilot with CTRL-I to also help you write the DAX query you need!	734,651,436,41
+ControlType.Button	Take a tour	1084,716,102,33
+ControlType.Text	No results found	-10000,-1,89,16
+ControlType.Pane	ms-pbi.pbi.microsoft.com/minerva/tmdlView.html	0,0,1920,1031
+ControlType.Pane	ms-pbi.pbi.microsoft.com/minerva/tmdlView.html - Web content	0,0,1920,1031
+ControlType.ToolBar	Untitled - Power BI Desktop	0,0,1920,34
+ControlType.Button	Save	10,0,30,34
+ControlType.Button	Undo	40,0,30,34
+ControlType.Button	Redo	70,0,30,34
+ControlType.Text	Untitled - Power BI Desktop	102,9,147,16
+ControlType.Edit	Search	794,6,351,22
+ControlType.Text	0 Suggestions available,	1148,23,149,19
+ControlType.Button	Settings	1616,0,33,34
+ControlType.Button	Using light theme	1648,0,49,34
+ControlType.Button	Sign in	1696,2,92,30
+ControlType.Button	Minimize	1788,0,44,34
+ControlType.Button	Maximize	1832,0,44,34
+ControlType.Button	Close	1876,0,44,34
+ControlType.TabItem	File	0,34,66,31
+ControlType.Group	Ribbon tabs	65,34,130,31
+ControlType.TabItem	Home	65,34,70,31
+ControlType.TabItem	Help	134,34,60,31
+ControlType.Button	Share	1830,38,84,24
+ControlType.Text	Share	1861,42,30,16
+ControlType.Text	Share this document, and see who it's shared with.	1871,49,58,145
+ControlType.Group	Clipboard	8,70,94,90
+ControlType.Button	Paste	8,72,40,73
+ControlType.Button	Cut	48,70,45,24
+ControlType.Button	Copy	48,94,54,24
+ControlType.Text	Clipboard	33,146,44,14
+ControlType.Group	Editing	118,70,187,90
+ControlType.Button	Format	118,72,42,73
+ControlType.Button	Find	159,72,41,73
+ControlType.Button	Replace	199,72,46,73
+ControlType.Button	Command palette	244,72,61,73
+ControlType.Text	Editing	195,146,32,14
+ControlType.Button	Switch ribbons	1900,144,20,16
+ControlType.TabItem	Report view	0,160,40,40
+ControlType.TabItem	Table view	0,200,40,40
+ControlType.TabItem	Model view	0,240,40,40
+ControlType.TabItem	DAX query view	0,280,40,40
+ControlType.TabItem	TMDL View	0,320,40,40
+ControlType.Text	There are pending changes in your queries that haven’t been applied. 	79,168,371,16
+ControlType.Button	Apply changes	1391,164,96,24
+ControlType.Button	Discard changes	1498,164,105,24
+ControlType.Button	Expand	1607,160,32,32
+ControlType.Button	Switch to editing mode to apply your changes.	49,199,88,24
+ControlType.Button	Preview how the script would change the semantic model.	140,199,76,24
+ControlType.Edit	Editor content;Press Alt+F1 for Accessibility Options.	93,241,1405,1
+ControlType.TabItem	Problems 0	71,932,113,35
+ControlType.TabItem	Output 0	183,932,83,35
+ControlType.Button	Expand/Collapse toggle bottom	1577,933,32,33
+ControlType.Button	Previous pages	41,972,20,35
+ControlType.Button	Next pages	61,972,20,35
+ControlType.TabItem	Script 1	81,972,83,35
+ControlType.TabItem	Script 1	81,972,83,35
+ControlType.Button	New script	163,972,40,35
+ControlType.Button	Data	1648,168,264,21
+ControlType.Text	Data	1648,168,34,21
+ControlType.TabItem	Tables	1640,197,74,44
+ControlType.TabItem	Model	1713,197,78,44
+ControlType.Text	View and organize all of the items in your semantic model. 	1684,258,180,32
+ControlType.Hyperlink	Learn how 	1684,274,159,32
+ControlType.Button	Close	1872,258,32,32
+ControlType.Group	Search	1644,327,272,24
+ControlType.Edit	Search	1678,329,228,20
+ControlType.TreeItem	 Semantic model	1645,360,270,24
+ControlType.Button	Semantic model	1651,360,16,24
+ControlType.Button	More options	1915,366,12,12
+ControlType.TreeItem	 Calculation groups (0)	1645,384,270,24
+ControlType.Button	More options	1915,390,12,12
+ControlType.TreeItem	 Cultures (1)	1645,408,270,24
+ControlType.Button	Cultures (1)	1666,408,16,24
+ControlType.Button	More options	1915,414,12,12
+ControlType.TreeItem	 Expressions (0)	1645,432,270,24
+ControlType.Button	More options	1915,438,12,12
+ControlType.TreeItem	 Functions (0)	1645,456,270,24
+ControlType.Button	More options	1915,462,12,12
+ControlType.TreeItem	 Measures (0)	1645,480,270,24
+ControlType.Button	More options	1915,486,12,12
+ControlType.TreeItem	 Perspectives (0)	1645,504,270,24
+ControlType.Button	More options	1915,510,12,12
+ControlType.TreeItem	 Relationships (0)	1645,528,270,24
+ControlType.Button	More options	1915,534,12,12
+ControlType.TreeItem	 Roles (0)	1645,552,270,24
+ControlType.Button	More options	1915,558,12,12
+ControlType.TreeItem	 Tables (0)	1645,576,270,24
+ControlType.Button	More options	1915,582,12,12
+ControlType.Button	Zoom Out	1731,1007,15,21
+ControlType.Button	Zoom In	1845,1007,19,21
+ControlType.Button	Zoom level. Click to open the Zoom dialog box	1868,1010,40,17
+ControlType.Text	There are pending changes in your queries that haven’t been applied.	-1,-1,367,16
+ControlType.Window	Edit your model with TMDL	710,257,500,517
+ControlType.Text	Edit your model with TMDL	734,269,408,33
+ControlType.Button	Close Dialog	1154,269,32,33
+ControlType.Text	TMDL view is a feature-rich code editor that allows you to edit models quickly.	734,332,433,41
+ControlType.Text	Get started by dragging and dropping objects from the Data pane.	734,652,412,20
+ControlType.Hyperlink	Learn more about TMDL view	734,687,182,20
+ControlType.Button	Try it now	1091,717,95,33
+ControlType.Text	Report Zoomed To 100%. 10 results	-10000,-1,188,16
+ControlType.TitleBar	Untitled - Power BI Desktop	0,0,1920,23
+ControlType.MenuBar	System Menu Bar	0,0,22,22
+ControlType.MenuItem	System	0,0,22,22
+ControlType.Window	System Properties	589,449,420,192
+ControlType.Button	OK	911,600,75,23
+ControlType.Text	Windows created a temporary paging file on your computer because of a problem that occurred with your paging file configuration when you started your computer.  The total paging file size for all disk drives may be somewhat larger than the size you specified.	659,503,312,67
+ControlType.TitleBar	System Properties	597,457,404,23
+ControlType.Button	Close	968,450,34,30
+ControlType.Window	C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent	-32000,-32000,160,28
+ControlType.TabItem	C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent	-31973,-31991,248,32
+ControlType.Text	C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent	-31934,-31983,164,16
+ControlType.Button	Close Tab	-31766,-31987,32,24
+ControlType.SplitButton	New Tab	-31723,-31987,63,24
+ControlType.Text	Default	-32000,-31959,1028,586
+ControlType.ScrollBar	Vertical	-30988,-31959,16,586
+ControlType.Button	Vertical Small Decrease	-30988,-31959,16,16
+ControlType.Button	Vertical Large Decrease	-30988,-31943,16,447
+ControlType.Button	Vertical Small Increase	-30988,-31389,16,16
+ControlType.TitleBar	C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent	-31992,-31992,144,23
+ControlType.MenuBar	System Menu Bar	-31992,-31992,22,22
+ControlType.MenuItem	System	-31992,-31992,22,22
+ControlType.Button	Restore	-31987,-31999,47,27
+ControlType.Button	Maximize	-31940,-31999,46,27
+ControlType.Button	Close	-31894,-31999,47,27
+ControlType.Pane	Program Manager	0,0,1920,1080
+ControlType.List	Desktop	0,0,1920,1080
+ControlType.ListItem	Recycle Bin	0,5,76,70
+ControlType.ListItem	Firefox	0,105,76,70
+ControlType.ListItem	Google Chrome	0,205,76,85
+ControlType.ListItem	Microsoft Edge	0,305,76,85
+ControlType.ListItem	Power BI Desktop	0,605,76,85
+ControlType.ListItem	R 4.6.2	0,405,76,70
+ControlType.ListItem	Unity Hub	0,505,76,70
