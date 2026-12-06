@@ -109,34 +109,82 @@ ClickAny @('Transform Data','Transform data') 6; Start-Sleep 25
 $pq = FindByName 'Untitled - Power Query Editor' 10
 if ($pq) { try { $wp=$pq.GetCurrentPattern([System.Windows.Automation.WindowPattern]::Pattern); $wp.SetWindowVisualState([System.Windows.Automation.WindowVisualState]::Maximized) } catch {} }
 Start-Sleep 3; Away; Shot 'a1_start'
-DumpNames 'names_start.txt'
 # --- reference / duplicate
 RClickName 'Sales' | Out-Null; Start-Sleep 3
 Shot 'b1_query_menu'
-DumpNames 'names_qmenu.txt'
 ClickMenu 'Reference' | Out-Null; Start-Sleep 8
 Away; Shot 'b2_referenced'
 RClickName 'Sales' | Out-Null; Start-Sleep 3
 ClickMenu 'Duplicate' | Out-Null; Start-Sleep 8
 Away; Shot 'b3_duplicated'
-DumpNames 'names_dup.txt'
+function ClickLI($name) {
+  $c = New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::ControlTypeProperty, [System.Windows.Automation.ControlType]::ListItem)
+  $t0=Get-Date
+  while (((Get-Date)-$t0).TotalSeconds -lt 5) {
+    foreach ($e in (Root).FindAll([System.Windows.Automation.TreeScope]::Descendants,$c)) { if ($e.Current.Name -eq $name) { $r=$e.Current.BoundingRectangle; if ($r.Width -gt 0) { Write-Host "LI $name $([int]$r.X),$([int]$r.Y)"; [U]::Click([int]($r.X+$r.Width/2),[int]($r.Y+$r.Height/2)); return $true } } }
+    Start-Sleep -Milliseconds 400 }
+  Write-Host "NO LI $name"; return $false }
+function HeaderIcon($col) {
+  $c = New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::ControlTypeProperty, [System.Windows.Automation.ControlType]::Custom)
+  foreach ($e in (Root).FindAll([System.Windows.Automation.TreeScope]::Descendants,$c)) { if ($e.Current.Name -like "$col, column header*") { $r=$e.Current.BoundingRectangle; Write-Host "HDR $col $([int]$r.X),$([int]$r.Y),$([int]$r.Width)"; [U]::Click([int]($r.X+$r.Width-10),[int]($r.Y+$r.Height/2)); return $true } }
+  Write-Host "NO HDR $col"; return $false }
+function SelectCombo($prefix,$item) {
+  $c = New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::ControlTypeProperty, [System.Windows.Automation.ControlType]::ComboBox)
+  foreach ($e in (Root).FindAll([System.Windows.Automation.TreeScope]::Descendants,$c)) { if ($e.Current.Name -like "$prefix*") {
+    try { $e.GetCurrentPattern([System.Windows.Automation.ExpandCollapsePattern]::Pattern).Expand(); Start-Sleep 2; if (ClickLI $item) { return $true } } catch { Write-Host "EXPAND FAIL $_" }
+    try { $e.SetFocus() } catch {}; Start-Sleep 1; Keys '%{DOWN}'; Start-Sleep 2; if (ClickLI $item) { return $true }
+    Keys (Lit $item); Start-Sleep 1; Keys '{ENTER}'; Write-Host "TYPED $item"; return $true } }
+  Write-Host "NO COMBO $prefix"; return $false }
 # --- merge
 ClickAny @('Sales') 4 | Out-Null; Start-Sleep 4
 ClickAny @('Home') 3 | Out-Null; Start-Sleep 2
-$mq=FindByName 'Merge Queries' 3; if ($mq) { $r=$mq.Current.BoundingRectangle; Write-Host "MQ $([int]$r.X),$([int]$r.Y),$([int]$r.Width),$([int]$r.Height)"; [U]::Click([int]($r.X+$r.Width-6),[int]($r.Y+$r.Height/2)) }; Start-Sleep 2
+[U]::Click(1262,62); Start-Sleep 2
 Away; Shot 'c1_merge_menu'
 ClickMenu 'Merge Queries as New' | Out-Null; Start-Sleep 8
 Away; Shot 'c2_merge_dialog'
-DumpNames 'names_merge.txt'
-Keys '{ESC}'; Start-Sleep 3
+[U]::Click(959,342); Start-Sleep 2
+[U]::Click(756,496); Start-Sleep 3
+[U]::Click(756,496); Start-Sleep 3
+Away; Shot 'c3_right_list'
+[U]::Click(756,520); Start-Sleep 8
+Away; Shot 'c4_right_products'
+DumpNames 'names_merge2.txt'
+ClickNamedAfter 'Product' 450 600 | Out-Null; Start-Sleep 4
+Away; Shot 'c5_keys_selected'
+[U]::Click(800,694); Start-Sleep 3
+[U]::Click(800,694); Start-Sleep 3
+Away; Shot 'c6_join_kinds'
+[U]::Click(800,718); Start-Sleep 3
+Away; Shot 'c7_merge_ready'
+ClickNamedAfter 'OK' 700 1100 | Out-Null; Start-Sleep 10
+Away; Shot 'c8_merged'
+HeaderIcon 'Products' | Out-Null; Start-Sleep 3
+Away; Shot 'c9_expand'
+ClickNamedAfter '(Select All Columns)' 150 | Out-Null; Start-Sleep 1
+ClickNamedAfter 'UnitCost' 150 | Out-Null; Start-Sleep 1
+Away; Shot 'c10_expand_unitcost'
+ClickNamedAfter 'OK' 150 300 | Out-Null; Start-Sleep 8
+Away; Shot 'c11_unitcost'
+DumpNames 'names_merged.txt'
 # --- append
-$aq=FindByName 'Append Queries' 3; if ($aq) { $r=$aq.Current.BoundingRectangle; Write-Host "AQ $([int]$r.X),$([int]$r.Y),$([int]$r.Width),$([int]$r.Height)"; [U]::Click([int]($r.X+$r.Width-6),[int]($r.Y+$r.Height/2)) }; Start-Sleep 2
+ClickAny @('Sales') 4 | Out-Null; Start-Sleep 4
+[U]::Click(1270,84); Start-Sleep 2
 Away; Shot 'd1_append_menu'
 ClickMenu 'Append Queries as New' | Out-Null; Start-Sleep 8
 Away; Shot 'd2_append_dialog'
-DumpNames 'names_append.txt'
-Keys '{ESC}'; Start-Sleep 3
-Away; Shot 'e1_end'
+[U]::Click(756,583); Start-Sleep 3
+[U]::Click(756,583); Start-Sleep 3
+Away; Shot 'd3_second_list'
+[U]::Click(756,647); Start-Sleep 3
+Away; Shot 'd4_append_ready'
+ClickNamedAfter 'OK' 600 1100 | Out-Null; Start-Sleep 10
+Away; Shot 'd5_appended'
+# --- enable load
+RClickName 'Products' | Out-Null; Start-Sleep 3
+Shot 'e1_load_menu'
+ClickMenu 'Enable load' | Out-Null; Start-Sleep 4
+Away; Shot 'e2_load_off'
+DumpNames 'names_end.txt'
 
 $rec.WaitForExit(5000) | Out-Null
 Stop-Transcript
