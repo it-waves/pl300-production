@@ -1,0 +1,11 @@
+0:00 What the business wants
+0:21 Lesson goals
+0:36 Choose the right data type
+1:13 Conditional column
+1:37 Custom column
+2:02 Column from examples
+2:29 Which one to use
+2:46 How this appears on PL-300
+3:10 4 common mistakes
+3:36 Knowledge check
+4:11 Recap and next lesson

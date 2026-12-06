@@ -1,0 +1,98 @@
+// ===== LESSON 11 · DATA TYPES AND NEW COLUMNS =====
+const L11C=['Problem','Goals','Types','Conditional','Custom','Examples','Choose','Exam','Mistakes','Quiz','Recap'];
+const ch11=i=>chrome(i,LBL,L11C);
+const I11=n=>`img/l11_${n}.png`;
+const DQ11=[960,520];
+const ST11=(i,l,c)=>[1679,305+20*i,216,20,l,c||C.am,'left'];
+
+SC.l11cold=(p,t)=>{
+ let h=BG+head('Tidewell','Four new asks');
+ const Q=[['tag','Prices shown as money','$ 49.00',C.gr],['filter','Bulk or single order','Units ≥ 4 → Bulk',C.cy],['calc','A revenue check','Units × UnitPrice',C.am],['clock','Month name per order','1/1/2025 → January',C.pu]];
+ Q.forEach(([n,a,b,c],i)=>{h+=`<div class="abs card" style="left:${170+(i%2)*820}px;top:${250+Math.floor(i/2)*250}px;width:760px;height:210px;padding:30px;border-color:${c}88;${pop(bt(1)+.2+i*.5,.5)}">${icBox(n,c,64)}<div style="font:800 30px 'Inter Display';margin-top:16px">${a}</div><div style="font:700 23px 'DejaVu Sans Mono';color:${c};margin-top:8px">${b}</div></div>`});
+ h+=`<div class="abs" style="left:0;right:0;top:${S.t<bt(1)?470:790}px;text-align:center;${inn(S.t<bt(1)?.3:bt(2),.5)}"><span class="chip" style="font-size:26px">${ic(S.t<bt(1)?'check':'wand',22,C.grl)} ${S.t<bt(1)?'Clean data from Lesson 10':'All built in Power Query'}</span></div>`;
+ return h+ch11(0);
+};
+
+SC.l11title=(p,t)=>{
+ let h=BG+`<div class="abs" style="inset:0;background:radial-gradient(900px 500px at 50% 35%,rgba(167,139,250,.14),transparent 70%)"></div>`;
+ h+=`<div class="abs" style="left:0;right:0;top:140px;text-align:center"><div class="kick" style="${inn(.1)}">Lesson 11 · Masterclass 3: Power Query</div><div class="disp" style="font:900 84px/1.05 'Inter Display';margin-top:22px;letter-spacing:-.02em;${inn(.3,.8,30)}">Data types and<br><span style="color:#e3c8ff">new columns</span></div></div>`;
+ const O=[['tag','The right data type',C.gr],['filter','Conditional and custom columns',C.cy],['wand','Column from examples',C.pu]];
+ O.forEach(([n,l,col],i)=>{h+=`<div class="abs card" style="left:${170+i*540}px;top:500px;width:500px;height:230px;padding:32px;border-color:${col}88;${pop(bt(i+1),.6)}">${icBox(n,col,80)}<div style="font:800 30px/1.25 'Inter Display';margin-top:22px">${l}</div></div>`});
+ return h+ch11(1);
+};
+
+SC.l11types=(p,t)=>realZ('Real software','Choose the right data type',[
+ [0,I11('a1_start'),[[1360,182,90,20,'1.2 = decimal',C.am,'left'],[1520,182,90,20,'ABC 123 icons',C.cy,'below']],[1200,376]],
+ [bt(1),I11('b1_type_icon_menu'),[[1360,200,190,310,'Every data type',C.cy,'left']],[1200,420]],
+ [bt(2),I11('b1_type_icon_menu'),[[1360,215,190,22,'Fixed decimal number',C.gr,'left']],[1200,420]],
+ [mid(2,.5),I11('b2_fixed_decimal'),[[1360,182,160,20,'$ = fixed decimal',C.gr,'left'],[1360,200,160,250,'Money values',C.gr,'left']],[1200,376]],
+ [bt(3),I11('b2_fixed_decimal'),[ST11(2,'Changed Type')],[1200,376]],
+],ch11(2),'UnitPrice');
+
+SC.l11cond=(p,t)=>realZ('Real software','Conditional column',[
+ [0,I11('c1_add_column_tab'),[[206,51,130,22,'Conditional Column',C.cy,'right']],[700,376]],
+ [bt(1),I11('c2_conditional_dialog'),[[526,424,170,26,'Order Size',C.cy,'right']],DQ11],
+ [mid(1,.3),I11('c3_colname_list'),[[576,635,130,20,'Units',C.am,'right']],DQ11],
+ [mid(1,.55),I11('c4_operator_list'),[[717,575,177,20,'is greater than or equal to',C.am,'right']],DQ11],
+ [mid(1,.7),I11('c5_conditional_filled'),[[574,490,764,26,'If Units ≥ 4 then Bulk',C.gr,'below']],DQ11],
+ [bt(2),I11('c5_conditional_filled'),[[570,612,170,26,'Else: Single',C.cy,'right'],[528,540,90,26,'Add Clause',C.am,'below']],DQ11],
+ [bt(3),I11('c6_order_size'),[[320,154,640,22,'each if [Units] >= 4 then "Bulk" else "Single"',C.cy,'below']],[700,376]],
+ [mid(3,.5),I11('c6_order_size'),[[1480,182,150,20,'Order Size',C.gr,'left'],ST11(3,'Added Conditional Column',C.gr)],[1200,376]],
+],ch11(3),'Order Size');
+
+SC.l11custom=(p,t)=>realZ('Real software','Custom column',[
+ [0,I11('c1_add_column_tab'),[[80,51,45,66,'Custom Column',C.cy,'right']],[700,376]],
+ [bt(1),I11('d2_custom_filled'),[[641,403,422,26,'Revenue Check',C.cy,'right'],[641,454,417,40,'= [Units] * [UnitPrice]',C.gr,'below'],[1073,454,197,150,'Available columns',C.am,'right']],DQ11],
+ [bt(2),I11('d3_revenue_check'),[[1475,182,155,20,'Revenue Check',C.gr,'left'],ST11(4,'Added Custom',C.gr)],[1200,376]],
+],ch11(4),'Formula');
+
+SC.l11examples=(p,t)=>realZ('Real software','Column from examples',[
+ [0,I11('c1_add_column_tab'),[[6,51,74,66,'Column From Examples',C.pu,'right']],[700,376]],
+ [bt(1),I11('e1_examples_pane'),[[1405,270,225,20,'Type: January',C.pu,'left']],[1200,376]],
+ [bt(2),I11('e2_examples_typed'),[[216,184,450,20,'Transform: Date.MonthName([OrderDate])',C.gr,'below']],[700,376]],
+ [mid(2,.55),I11('e2_examples_typed'),[[1405,270,225,320,'Filled for every row',C.cy,'left']],[1200,376]],
+ [bt(3),I11('e3_month_column'),[[1475,182,155,20,'Month Name',C.gr,'left'],ST11(5,'Inserted Month Name',C.gr)],[1200,376]],
+],ch11(5),'Date.MonthName');
+
+SC.l11choose=(p,t)=>{
+ let h=BG+head('Decision guide','Which tool should you use?');
+ const R=[['filter','Conditional column','Simple if · then · else rules, built with dropdowns',C.cy],['calc','Custom column','A formula or any M function',C.am],['wand','Column from examples','Easier to show the result than to describe it',C.pu]];
+ R.forEach(([n,l,d,c],i)=>{h+=`<div class="abs card" style="left:150px;top:${260+i*190}px;width:1620px;height:160px;padding:0 36px;display:flex;align-items:center;gap:30px;border-color:${c}88;${inn(bt(i+1),.5)}">${icBox(n,c,72)}<span style="font:900 34px 'Inter Display';color:${c};width:470px">${l}</span><span style="font:700 26px/1.3 Inter">${d}</span></div>`});
+ return h+ch11(6);
+};
+
+SC.l11exam=(p,t)=>{
+ let h=BG+head('PL-300 · skills 3.1 and 3.2','How it appears on the exam');
+ const R=[['Money values with rounding problems','Fixed decimal number',C.gr,bt(1)],['If · then · else without code','Conditional column',C.cy,bt(2)],['Describe the column with a sample value','Column from examples',C.pu,bt(3)]];
+ R.forEach(([q,a,c,s],i)=>{h+=`<div class="abs card" style="left:150px;top:${270+i*170}px;width:1620px;height:136px;padding:0 36px;display:flex;align-items:center;gap:30px;border-color:${c}88;${inn(s,.5)}">${icBox('search',c,60)}<span style="font:700 29px 'Inter Display';flex:1">${q}</span><svg width="60" height="30"><path d="M4 15H50M38 4l12 11-12 11" stroke="${c}" stroke-width="4" fill="none"/></svg><span class="chip" style="font-size:24px;border-color:${c};color:${c};${pop(s+1,.4)}">${a}</span></div>`});
+ return h+ch11(7);
+};
+
+SC.l11mistakes=(p,t)=>{
+ let h=BG+head('Watch out','4 common mistakes');
+ const M=[['Numbers left as text','Set a number type'],['Decimal number for money','Fixed decimal number'],['Conditional clauses in the wrong order','First match wins'],['DAX columns that belong in Power Query','Shape data early']];
+ M.forEach(([m,f],i)=>{const s=bt(i+1);const fx=ap(s+2.2,.5);h+=`<div class="abs card" style="left:150px;top:${260+i*165}px;width:1620px;height:140px;padding:0 34px;display:flex;align-items:center;gap:28px;${inn(s,.5)}">
+  <span style="font:900 44px 'Inter Display';color:${C.am};width:44px">${i+1}</span>
+  <div style="display:flex;align-items:center;gap:16px;width:680px">${icBox('x',C.rd,64)}<span style="font:700 27px/1.25 'Inter Display';color:${fx>.5?C.mut:C.ink};text-decoration:${fx>.5?'line-through':'none'};text-decoration-color:${C.rd}">${m}</span></div>
+  <svg width="60" height="30" style="opacity:${fx}"><path d="M4 15H50M38 4l12 11-12 11" stroke="${C.gr}" stroke-width="4" fill="none"/></svg>
+  <div style="display:flex;align-items:center;gap:16px;opacity:${fx};transform:translateX(${(1-fx)*20}px)">${icBox('check',C.gr,64)}<span style="font:800 25px/1.25 'Inter Display';color:${C.grl}">${f}</span></div></div>`});
+ return h+ch11(11);
+};
+
+SC.l11quiz=(p,t)=>{
+ let h=BG+head('Knowledge check','Four quick questions');
+ const Q=[['Best data type for prices?','FIXED DECIMAL'],['If · then · else without code?','CONDITIONAL COLUMN'],['Write Units × UnitPrice?','CUSTOM COLUMN'],['Type a sample, get the formula?','FROM EXAMPLES']];
+ const rv=bt(6);
+ Q.forEach(([q,a],i)=>{const on=S.t>=rv+i*1.4;h+=`<div class="abs card" style="left:150px;top:${260+i*135}px;width:1620px;height:112px;padding:0 36px;display:flex;align-items:center;justify-content:space-between;border-color:${on?C.am:'rgba(120,170,240,.25)'};${inn(bt(i+1),.5)}"><div style="display:flex;gap:22px;align-items:center"><span style="font:900 40px 'Inter Display';color:${C.am}">${i+1}</span><span style="font:700 28px 'Inter Display'">${q}</span></div>${on?verdict(a,C.am,rv+i*1.4):`<span style="font:800 30px Inter;color:${C.dim}">?</span>`}</div>`});
+ h+=countdown(5,960,880);
+ return h+ch11(12);
+};
+
+SC.l11summary=(p,t)=>{
+ let h=BG+head('Recap','What you learned');
+ const R=[['tag','Data types','Header icon · fixed decimal for money',C.gr],['wand','New columns','Conditional · custom · from examples',C.pu],['refresh','Applied steps','Every new column runs on every refresh',C.cy]];
+ R.forEach(([n,l,d,col],i)=>{h+=`<div class="abs card" style="left:150px;top:${250+i*150}px;width:1100px;height:128px;padding:0 30px;display:flex;gap:26px;align-items:center;border-color:${col}88;${inn(bt(i+1),.5)}">${icBox(n,col,72)}<div><div style="font:800 30px 'Inter Display'">${l}</div><div style="font:600 22px Inter;color:${C.mut};margin-top:6px">${d}</div></div></div>`});
+ h+=`<div class="abs card" style="left:1300px;top:250px;width:470px;height:428px;padding:34px;border-color:${C.am};${pop(bt(4),.6)}"><div class="kick">Next · Lesson 12</div><div style="font:900 42px/1.1 'Inter Display';margin-top:16px">Reshape tables</div><div style="margin-top:22px">${['Group by','Pivot','Unpivot','Transpose'].map((w,i)=>`<span class="chip" style="font-size:20px;${pop(bt(4)+.8+i*.3,.4)}">${w}</span>`).join('')}</div></div>`;
+ h+=`<div class="abs" style="left:150px;top:740px;display:flex;gap:24px">${[['thumb','Like',C.cy],['share','Share',C.gr],['play','Subscribe',C.rd]].map(([n,l,col],i)=>`<div class="card" style="padding:20px 36px;display:flex;gap:14px;align-items:center;border-color:${col}aa;${pop(bt(5)+.6+i*1.1,.5)}">${ic(n,34,col)}<span style="font:800 32px 'Inter Display'">${l}</span></div>`).join('')}</div>`;
+ return h+ch11(13);
+};

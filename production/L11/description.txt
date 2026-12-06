@@ -1,0 +1,36 @@
+Choose the right data types and add new columns in Power Query, on a real SQL Server table: change UnitPrice to Fixed decimal number from the header icon, build an "Order Size" conditional column (Units ≥ 4 → Bulk, else Single), add a "Revenue Check" custom column ([Units] * [UnitPrice]), and let Column From Examples write Date.MonthName for you. Lesson 11 of the complete PL-300 Power BI Data Analyst course (Masterclass 3: Power Query; exam skills 3.1 and 3.2).
+
+IN THIS LESSON
+• The header type icon and the full type list: decimal, fixed decimal, whole number, percentage, date/time types, text, true/false, binary
+• Why Fixed decimal number ($) is the right type for money
+• Add Column → Conditional Column: column, operator, value, output, Add Clause and Else
+• Add Column → Custom Column: = [Units] * [UnitPrice], available columns and Insert
+• Add Column → Column From Examples: type "January" and Power Query writes Date.MonthName([OrderDate])
+• When to use conditional, custom or example-based columns
+• Exam clue words and 4 common mistakes
+
+BUILD IT YOURSELF
+1. Connect to TidewellDB (localhost\SQLEXPRESS), tick Sales → Transform Data.
+2. Select the type icon on UnitPrice → Fixed decimal number.
+3. Add Column → Conditional Column → New column name: Order Size → If Units is greater than or equal to 4 then Bulk, Else Single → OK.
+4. Add Column → Custom Column → Revenue Check → = [Units] * [UnitPrice] → OK.
+5. Add Column → Column From Examples → in the first row type January → Enter → OK.
+
+KNOWLEDGE CHECK ANSWERS
+1. Which data type is best for prices? → Fixed decimal number
+2. An if-then-else column without writing code? → Conditional column
+3. Where do you write a formula like Units × UnitPrice? → Custom column
+4. You type a sample value and Power Query writes the formula. What is it called? → Column from examples
+
+COURSE
+PL-300 Explained: The Only Course You'll Need. Start with the course intro, then watch the lessons in order.
+Previous: Lesson 10 · Cleaning data and import errors
+Next: Lesson 12 · Group, pivot, unpivot and transpose
+
+CHAPTERS
+{CHAPTERS}
+
+❤ If our lessons have helped you, consider buying us a coffee. Your support means more than you know and helps us keep education free. Thank you for being part of this journey!
+☕ https://ko-fi.com/devopssimplifiedhq
+
+#PL300 #PowerBI #PowerQuery #DataAnalyst #MicrosoftCertified

@@ -1,0 +1,369 @@
+1
+00:00:00,300 --> 00:00:03,437
+The data is clean. Now the business wants
+more from it.
+
+2
+00:00:03,937 --> 00:00:08,461
+Prices shown as money, orders tagged as bulk
+or single, a revenue check,
+
+3
+00:00:08,461 --> 00:00:10,660
+and the month name for every order.
+
+4
+00:00:11,160 --> 00:00:13,129
+None of that is in the source.
+
+5
+00:00:13,129 --> 00:00:15,622
+You'll build all of it in Power Query,
+
+6
+00:00:15,622 --> 00:00:20,282
+without writing a single line of code by
+hand, except one tiny formula.
+
+7
+00:00:21,982 --> 00:00:24,723
+Lesson 11. Data types and new columns.
+
+8
+00:00:25,223 --> 00:00:27,540
+You'll choose the right data type for each
+column.
+
+9
+00:00:28,040 --> 00:00:30,604
+Add a conditional column, and a custom
+column.
+
+10
+00:00:31,104 --> 00:00:35,270
+And let Power Query write the formula for
+you, with column from examples.
+
+11
+00:00:36,970 --> 00:00:40,738
+Every column has a data type, and the icon
+in its header shows it.
+
+12
+00:00:41,238 --> 00:00:45,197
+Select the icon on UnitPrice. The list shows
+every type.
+
+13
+00:00:45,197 --> 00:00:50,853
+Decimal number, fixed decimal number, whole
+number, percentage, dates and times,
+
+14
+00:00:50,853 --> 00:00:53,115
+text, true or false, and binary.
+
+15
+00:00:53,615 --> 00:00:57,749
+Choose Fixed decimal number. The icon
+becomes a dollar sign.
+
+16
+00:00:57,749 --> 00:01:03,329
+Fixed decimal keeps four decimal places,
+which avoids rounding errors with money.
+
+17
+00:01:03,829 --> 00:01:04,960
+The type matters.
+
+18
+00:01:04,960 --> 00:01:10,017
+It decides which statistics, transforms, and
+DAX functions work on a column,
+
+19
+00:01:10,017 --> 00:01:11,746
+and it affects model size.
+
+20
+00:01:13,446 --> 00:01:14,802
+Next, tag each order.
+
+21
+00:01:14,802 --> 00:01:17,964
+On the Add Column tab, choose Conditional
+Column.
+
+22
+00:01:18,464 --> 00:01:19,754
+Name it Order Size.
+
+23
+00:01:19,754 --> 00:01:23,762
+If Units is greater than or equal to 4, the
+output is Bulk.
+
+24
+00:01:24,262 --> 00:01:26,412
+Otherwise, Else, the output is Single.
+
+25
+00:01:26,412 --> 00:01:30,089
+You can add more clauses, and they're
+checked from top to bottom.
+
+26
+00:01:30,589 --> 00:01:31,269
+Choose OK.
+
+27
+00:01:31,269 --> 00:01:36,368
+Every row now says Bulk or Single, and a new
+applied step records the rule.
+
+28
+00:01:38,068 --> 00:01:39,324
+Now a custom column.
+
+29
+00:01:39,324 --> 00:01:42,025
+Choose Custom Column on the Add Column tab.
+
+30
+00:01:42,525 --> 00:01:45,446
+Name it Revenue Check, and write the
+formula.
+
+31
+00:01:45,446 --> 00:01:47,457
+Units, multiplied by UnitPrice.
+
+32
+00:01:47,457 --> 00:01:51,935
+Double click a column in the list to insert
+it, with square brackets.
+
+33
+00:01:52,435 --> 00:01:53,107
+Choose OK.
+
+34
+00:01:53,107 --> 00:01:57,337
+You can compare it with Revenue, to be sure
+the source adds up.
+
+35
+00:01:57,337 --> 00:02:01,366
+A custom column can use any M function, not
+just arithmetic.
+
+36
+00:02:03,066 --> 00:02:06,077
+The most magical one is Column From
+Examples.
+
+37
+00:02:06,577 --> 00:02:08,416
+A new empty column appears.
+
+38
+00:02:08,416 --> 00:02:12,094
+In the first row, the order date is January
+the first.
+
+39
+00:02:12,094 --> 00:02:14,137
+Type January, and press Enter.
+
+40
+00:02:14,637 --> 00:02:16,808
+Power Query works out the rule.
+
+41
+00:02:16,808 --> 00:02:21,500
+The pane shows the transform it chose,
+Date.MonthName([OrderDate]),
+
+42
+00:02:21,500 --> 00:02:23,111
+and fills in every row.
+
+43
+00:02:23,611 --> 00:02:28,352
+Choose OK, and you have a month name column,
+and the M code that produces it.
+
+44
+00:02:30,052 --> 00:02:31,535
+So which one should you use?
+
+45
+00:02:32,035 --> 00:02:36,324
+Conditional column, for simple if, then,
+else rules, built with dropdowns.
+
+46
+00:02:36,824 --> 00:02:39,929
+Custom column, when you need a formula, or a
+function.
+
+47
+00:02:40,429 --> 00:02:45,042
+And column from examples, when it's easier
+to show the result than to describe it.
+
+48
+00:02:46,742 --> 00:02:50,030
+On the exam, these are skills 3.1 and 3.2.
+
+49
+00:02:50,030 --> 00:02:55,587
+Select appropriate column data types, and
+create and transform columns.
+
+50
+00:02:56,087 --> 00:03:00,091
+Money values with rounding problems, think
+fixed decimal number.
+
+51
+00:03:00,591 --> 00:03:04,091
+If, then, else rules without code, think
+conditional column.
+
+52
+00:03:04,591 --> 00:03:09,249
+A new column you can describe with a sample
+value, think column from examples.
+
+53
+00:03:10,949 --> 00:03:12,235
+Four common mistakes.
+
+54
+00:03:12,735 --> 00:03:16,699
+One. Leaving numbers as text. Sums and
+averages won't work.
+
+55
+00:03:17,199 --> 00:03:19,708
+Two. Using decimal number for money.
+
+56
+00:03:19,708 --> 00:03:23,054
+Use fixed decimal to avoid tiny rounding
+errors.
+
+57
+00:03:23,554 --> 00:03:26,945
+Three. Getting the order of conditional
+clauses wrong.
+
+58
+00:03:26,945 --> 00:03:28,264
+The first match wins.
+
+59
+00:03:28,764 --> 00:03:29,084
+Four.
+
+60
+00:03:29,084 --> 00:03:33,184
+Adding columns in DAX that could have been
+built in Power Query.
+
+61
+00:03:33,184 --> 00:03:35,234
+Shape data as early as possible.
+
+62
+00:03:36,934 --> 00:03:39,273
+Knowledge check. Pause and answer these
+four.
+
+63
+00:03:39,773 --> 00:03:42,224
+One. Which data type is best for prices?
+
+64
+00:03:42,724 --> 00:03:46,111
+Two. You need an if, then, else column
+without writing code.
+
+65
+00:03:46,111 --> 00:03:46,732
+Which tool?
+
+66
+00:03:47,232 --> 00:03:47,580
+Three.
+
+67
+00:03:47,580 --> 00:03:50,829
+Where do you write a formula like Units
+times UnitPrice?
+
+68
+00:03:51,329 --> 00:03:51,622
+Four.
+
+69
+00:03:51,622 --> 00:03:55,143
+You type a sample value, and Power Query
+writes the formula.
+
+70
+00:03:55,143 --> 00:03:56,669
+What's the feature called?
+
+71
+00:04:02,169 --> 00:04:05,942
+One, fixed decimal number. Two, conditional
+column.
+
+72
+00:04:05,942 --> 00:04:09,862
+Three, custom column. And four, column from
+examples.
+
+73
+00:04:11,562 --> 00:04:12,531
+Let's recap.
+
+74
+00:04:13,031 --> 00:04:15,499
+Set the right data type on every column.
+
+75
+00:04:15,499 --> 00:04:17,041
+The header icon shows it.
+
+76
+00:04:17,541 --> 00:04:21,782
+Add columns with conditional rules, custom
+formulas, or examples.
+
+77
+00:04:22,282 --> 00:04:26,288
+Every new column is an applied step, and
+runs on every refresh.
+
+78
+00:04:26,788 --> 00:04:29,711
+In Lesson 12, you'll reshape whole tables.
+
+79
+00:04:29,711 --> 00:04:35,279
+Group by, pivot, unpivot, transpose, and
+turn semi-structured data into a table.
+
+80
+00:04:35,779 --> 00:04:40,597
+If this helped you, please like the video,
+share it with someone learning Power BI,
+
+81
+00:04:40,597 --> 00:04:42,570
+and subscribe for the next lesson.
+
