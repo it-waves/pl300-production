@@ -150,9 +150,10 @@ DumpNames 'names_merge2.txt'
 ClickNamedAfter 'Product' 450 600 | Out-Null; Start-Sleep 4
 Away; Shot 'c5_keys_selected'
 Away; Shot 'c7_merge_ready'
-DumpNames 'names_ready.txt'
 ClickNamedAfter 'OK' 700 1100 | Out-Null; Start-Sleep 10
-Away; Shot 'c8_merged'
+[U]::SetCursorPos(900,600); Start-Sleep 1
+foreach ($k in 1..12) { [U]::mouse_event(0x1000,0,0,480,0); Start-Sleep -Milliseconds 150 }
+Start-Sleep 2; Away; Shot 'c8_merged'
 HeaderIcon 'Products' | Out-Null; Start-Sleep 3
 Away; Shot 'c9_expand'
 ClickNamedAfter '(Select All Columns)' 150 | Out-Null; Start-Sleep 1
