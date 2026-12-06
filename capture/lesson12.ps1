@@ -114,6 +114,17 @@ function ClickLI($name) {
     foreach ($e in (Root).FindAll([System.Windows.Automation.TreeScope]::Descendants,$c)) { if ($e.Current.Name -eq $name) { $r=$e.Current.BoundingRectangle; if ($r.Width -gt 0) { Write-Host "LI $name $([int]$r.X),$([int]$r.Y)"; [U]::Click([int]($r.X+$r.Width/2),[int]($r.Y+$r.Height/2)); return $true } } }
     Start-Sleep -Milliseconds 400 }
   Write-Host "NO LI $name"; return $false }
+function HeaderIcon($col) {
+  $c = New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::ControlTypeProperty, [System.Windows.Automation.ControlType]::Custom)
+  foreach ($e in (Root).FindAll([System.Windows.Automation.TreeScope]::Descendants,$c)) { if ($e.Current.Name -like "$col, column header*") { $r=$e.Current.BoundingRectangle; Write-Host "HDR $col $([int]$r.X),$([int]$r.Y),$([int]$r.Width)"; [U]::Click([int]($r.X+$r.Width-10),[int]($r.Y+$r.Height/2)); return $true } }
+  Write-Host "NO HDR $col"; return $false }
+function SelectCombo($prefix,$item) {
+  $c = New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::ControlTypeProperty, [System.Windows.Automation.ControlType]::ComboBox)
+  foreach ($e in (Root).FindAll([System.Windows.Automation.TreeScope]::Descendants,$c)) { if ($e.Current.Name -like "$prefix*") {
+    try { $e.GetCurrentPattern([System.Windows.Automation.ExpandCollapsePattern]::Pattern).Expand(); Start-Sleep 2; if (ClickLI $item) { return $true } } catch { Write-Host "EXPAND FAIL $_" }
+    try { $e.SetFocus() } catch {}; Start-Sleep 1; Keys '%{DOWN}'; Start-Sleep 2; if (ClickLI $item) { return $true }
+    Keys (Lit $item); Start-Sleep 1; Keys '{ENTER}'; Write-Host "TYPED $item"; return $true } }
+  Write-Host "NO COMBO $prefix"; return $false }
 # --- Group By on Sales
 ClickAny @('Sales') 4 | Out-Null; Start-Sleep 4
 Header 'Region'; Start-Sleep 2
@@ -128,7 +139,6 @@ ClickLI 'Sum' | Out-Null; Start-Sleep 2
 [U]::Click(1134,572); Start-Sleep 2
 ClickLI 'Revenue' | Out-Null; Start-Sleep 2
 Away; Shot 'b4_group_filled'
-DumpNames 'names_group2.txt'
 ClickNamedAfter 'OK' 580 1100; Start-Sleep 8
 Away; Shot 'b5_grouped'
 # --- RegionTargets unpivot
@@ -143,11 +153,9 @@ Away; Shot 'c3_unpivoted'
 # --- pivot back
 Header 'Attribute'; Start-Sleep 2
 ClickAny @('Pivot Column') 4 | Out-Null; Start-Sleep 4
-[U]::Click(756,493); Start-Sleep 2
-ClickLI 'Value' | Out-Null; Start-Sleep 2
+SelectCombo 'Values Column' 'Value' | Out-Null; Start-Sleep 2
 $ao=FindByName 'Advanced options' 2; if ($ao) { ClickEl $ao }; Start-Sleep 2
 Away; Shot 'd1_pivot_dialog'
-DumpNames 'names_pivot2.txt'
 ClickNamedAfter 'OK' 550 1100; Start-Sleep 7
 Away; Shot 'd2_pivoted'
 # --- transpose
@@ -164,9 +172,15 @@ $pa = FindByName 'Parse' 3; if ($pa) { ClickEl $pa }; Start-Sleep 2
 Away; Shot 'f2_parse_menu'
 ClickMenu 'JSON' | Out-Null; Start-Sleep 6
 Away; Shot 'f3_parsed'
-DumpNames 'names_parsed.txt'
-$hd=FindByName 'Payload' 3; if ($hd) { $r=$hd.Current.BoundingRectangle; Write-Host "PAYLOAD $([int]$r.X),$([int]$r.Y),$([int]$r.Width)" }
-$ex=FindByName 'Expand' 2; if ($ex) { ClickEl $ex; Start-Sleep 3; Away; Shot 'f4_expand_menu'; DumpNames 'names_expand.txt' }
+HeaderIcon 'Payload' | Out-Null; Start-Sleep 3
+Away; Shot 'f4_expand_menu'
+DumpNames 'names_expand.txt'
+ClickAny @('OK') 3 | Out-Null; Start-Sleep 6
+Away; Shot 'f5_expanded'
+HeaderIcon 'Payload.customer' | Out-Null; Start-Sleep 3
+Away; Shot 'f6_expand_customer'
+ClickAny @('OK') 3 | Out-Null; Start-Sleep 6
+Away; Shot 'f7_final'
 
 $rec.WaitForExit(5000) | Out-Null
 Stop-Transcript
