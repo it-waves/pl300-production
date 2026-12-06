@@ -91,13 +91,10 @@ DumpNames 'names_profile.txt'
 ClickAny @('Column profiling based on top 1000 rows') 4; Start-Sleep 2
 Away; Shot 'e1_profiling_menu'
 DumpNames 'names_profiling_menu.txt'
-ClickAny @('Column profiling based on entire data set') 4; Start-Sleep 12
+[U]::Click(286,1018); Start-Sleep 15
 Away; Shot 'e2_entire'
-ClickAny @('Region') 4; Start-Sleep 5
-Away; Shot 'f1_region'
-DumpNames 'names_region.txt'
-ClickAny @('Revenue') 4; Start-Sleep 5
-Away; Shot 'f2_revenue'
+DumpNames 'names_entire.txt'
+foreach ($c in @('OrderID','Region','Customer','Units','UnitPrice','Revenue')) { ClickAny @($c) 4 | Out-Null; Start-Sleep 6; Away; Shot "f_$c"; DumpNames "names_f_$c.txt" }
 
 $rec.WaitForExit(5000) | Out-Null
 Stop-Transcript
