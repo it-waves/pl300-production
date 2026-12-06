@@ -52,14 +52,75 @@ ClickAny @('OK') 4; Start-Sleep 15
 [U]::Click(632, 357); Start-Sleep 3; Keys ' '; Start-Sleep 6
 Away; Shot 'b1_nav'
 ClickAny @('Transform Data','Transform data') 6; Start-Sleep 25
+# maximize the Power Query Editor
+$pq = FindByName 'Untitled - Power Query Editor' 10
+if ($pq) { try { $wp=$pq.GetCurrentPattern([System.Windows.Automation.WindowPattern]::Pattern); $wp.SetWindowVisualState([System.Windows.Automation.WindowVisualState]::Maximized) } catch { Write-Host "max failed $_" } }
+Start-Sleep 3
 Away; Shot 'c1_pq_editor'
 DumpNames 'names_pq.txt'
-ClickAny @('Manage Parameters','Manage parameters') 6; Start-Sleep 3
-Away; Shot 'c2_manage_menu'
-DumpNames 'names_manage_menu.txt'
-ClickAny @('New Parameter','New parameter') 4; Start-Sleep 4
-Away; Shot 'd1_new_param'
-DumpNames 'names_new_param.txt'
+
+function Lit($t) { ($t -replace '([\+\^%~\(\)\{\}\[\]])','{$1}') }
+function ClickEl($el) { $r=$el.Current.BoundingRectangle; [U]::Click([int]($r.X+$r.Width/2),[int]($r.Y+$r.Height/2)) }
+function FindTyped($name,$type,$timeout=5) {
+  $c1 = New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::NameProperty, $name)
+  $c2 = New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::ControlTypeProperty, $type)
+  $c = New-Object System.Windows.Automation.AndCondition($c1,$c2)
+  $t0=Get-Date; while (((Get-Date)-$t0).TotalSeconds -lt $timeout) { $e=(Root).FindFirst([System.Windows.Automation.TreeScope]::Descendants,$c); if ($e) { return $e }; Start-Sleep -Milliseconds 500 }; return $null }
+function FillEdit($name,$text) { $e=FindTyped $name ([System.Windows.Automation.ControlType]::Edit); if ($e) { ClickEl $e; Start-Sleep 1; Keys '^a'; Keys (Lit $text); Start-Sleep 1; return $true } else { Write-Host "NO EDIT $name"; return $false } }
+function PickType($typ) { $cb=FindTyped 'Type' ([System.Windows.Automation.ControlType]::ComboBox); if ($cb) { ClickEl $cb; Start-Sleep 2; Shot "x_typelist_$($typ -replace '\W','')"; $li=FindTyped $typ ([System.Windows.Automation.ControlType]::ListItem); if ($li) { ClickEl $li } else { Write-Host "NO LISTITEM $typ"; DumpNames "names_typelist.txt"; Keys '{ESC}' }; Start-Sleep 1 } }
+function NewParam($name,$desc,$typ,$val,$shot) {
+  ClickByName 'New' 5; Start-Sleep 2
+  FillEdit 'Name' $name | Out-Null
+  FillEdit 'Description' $desc | Out-Null
+  $req = FindTyped 'Required' ([System.Windows.Automation.ControlType]::CheckBox); if ($req) { ClickEl $req; Start-Sleep 1 }
+  PickType $typ
+  FillEdit 'Current Value' $val | Out-Null
+  Keys '{TAB}'; Start-Sleep 1
+  Away; Shot $shot
+}
+ClickAny @('Manage Parameters','Manage parameters') 6; Start-Sleep 4
+Away; Shot 'c2_manage_dialog'
+NewParam 'ServerName' 'SQL Server instance to connect to' 'Text' 'localhost\SQLEXPRESS' 'd1_param_server'
+DumpNames 'names_param1.txt'
+NewParam 'DatabaseName' 'Database on that server' 'Text' 'TidewellDB' 'd2_param_db'
+NewParam 'StartDate' 'First order date to load' 'Date' '7/1/2025' 'd3_param_date'
+DumpNames 'names_param3.txt'
+ClickAny @('OK') 5; Start-Sleep 6
+Away; Shot 'e1_params_created'
+DumpNames 'names_after_params.txt'
+
+# ===== use the parameters in the Source step
+ClickByName 'Sales' 5; Start-Sleep 3
+ClickByName 'Source' 5; Start-Sleep 4
+Away; Shot 'f1_source_step'
+$fb = FindTyped 'Formula Bar' ([System.Windows.Automation.ControlType]::Edit) 3
+if (-not $fb) { $fb = FindByName 'Formula bar' 3 }
+if ($fb) { ClickEl $fb } else { Write-Host 'NO FORMULA BAR'; [U]::Click(800,262) }
+Start-Sleep 1; Keys '^a'; Start-Sleep 1
+Keys (Lit '= Sql.Database(ServerName, DatabaseName)'); Start-Sleep 2
+Away; Shot 'f2_source_typed'
+Keys '{ENTER}'; Start-Sleep 10
+Away; Shot 'f3_source_done'
+DumpNames 'names_source.txt'
+
+# ===== filter rows with StartDate (add a step)
+ClickByName 'Navigation' 5; Start-Sleep 4
+ClickAny @('Add Step','Insert Step') 3; Start-Sleep 3
+Away; Shot 'g1_add_step'
+DumpNames 'names_addstep.txt'
+if ($fb) { ClickEl $fb } else { [U]::Click(800,262) }
+Start-Sleep 1; Keys '^a'; Start-Sleep 1
+Keys (Lit '= Table.SelectRows(Navigation, each [OrderDate] >= StartDate)'); Start-Sleep 2
+Away; Shot 'g2_filter_typed'
+Keys '{ENTER}'; Start-Sleep 10
+Away; Shot 'g3_filter_done'
+DumpNames 'names_filter.txt'
+
+# ===== Close & Apply, then a card
+ClickAny @('Close & Apply','Close &Apply') 6; Start-Sleep 25
+ClickAny @('No thanks') 2
+Away; Shot 'h1_report'
+DumpNames 'names_report.txt'
 
 $rec.WaitForExit(5000) | Out-Null
 Stop-Transcript
