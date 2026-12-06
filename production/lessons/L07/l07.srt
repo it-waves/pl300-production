@@ -1,0 +1,660 @@
+1
+00:00:00,300 --> 00:00:03,062
+Tidewell's sales manager asks two questions.
+
+2
+00:00:03,062 --> 00:00:05,699
+Why does my report take 3 seconds to load?
+
+3
+00:00:05,699 --> 00:00:08,586
+And why doesn't it show this morning's
+orders?
+
+4
+00:00:09,086 --> 00:00:13,553
+Both answers come from one setting, that
+most beginners never look at.
+
+5
+00:00:13,553 --> 00:00:14,637
+The storage mode.
+
+6
+00:00:15,137 --> 00:00:17,973
+Today you'll see the three storage modes for
+real,
+
+7
+00:00:17,973 --> 00:00:20,354
+and learn exactly when to choose each one.
+
+8
+00:00:22,054 --> 00:00:25,539
+Lesson 7. Import, DirectQuery, or Direct
+Lake.
+
+9
+00:00:26,039 --> 00:00:30,498
+You'll connect to SQL Server in DirectQuery
+mode, and watch what changes.
+
+10
+00:00:30,998 --> 00:00:33,736
+Measure a visual with Performance analyzer.
+
+11
+00:00:34,236 --> 00:00:38,418
+Switch a table to Import, and learn why that
+door only opens one way.
+
+12
+00:00:38,918 --> 00:00:42,875
+And see how Direct Lake in Microsoft Fabric
+gives you the best of both.
+
+13
+00:00:44,575 --> 00:00:46,039
+First, the big picture.
+
+14
+00:00:46,039 --> 00:00:49,286
+Every table in a semantic model has a
+storage mode,
+
+15
+00:00:49,286 --> 00:00:53,232
+and it decides where the data lives when a
+visual asks for it.
+
+16
+00:00:53,732 --> 00:00:57,860
+Import copies the data into the model,
+compressed in memory.
+
+17
+00:00:57,860 --> 00:01:02,537
+Visuals are fast, but the data is only as
+fresh as the last refresh.
+
+18
+00:01:03,037 --> 00:01:04,924
+DirectQuery stores no data.
+
+19
+00:01:04,924 --> 00:01:09,955
+Every time a visual needs numbers, Power BI
+sends a query to the source.
+
+20
+00:01:09,955 --> 00:01:14,147
+The data is current, but each visual waits
+for the database.
+
+21
+00:01:14,647 --> 00:01:19,646
+Direct Lake reads Delta tables straight from
+OneLake in Microsoft Fabric,
+
+22
+00:01:19,646 --> 00:01:23,275
+and loads only the columns a query needs
+into memory.
+
+23
+00:01:23,275 --> 00:01:26,083
+Fast like Import, fresh like DirectQuery.
+
+24
+00:01:27,783 --> 00:01:29,703
+Let's see DirectQuery for real.
+
+25
+00:01:29,703 --> 00:01:32,056
+On the Home ribbon, choose SQL Server.
+
+26
+00:01:32,556 --> 00:01:38,567
+The server is localhost\SQLEXPRESS, and the
+database is TidewellDB.
+
+27
+00:01:39,067 --> 00:01:43,978
+This time, under Data connectivity mode,
+select DirectQuery, and choose OK.
+
+28
+00:01:44,478 --> 00:01:47,348
+Sign in with your current Windows
+credentials,
+
+29
+00:01:47,348 --> 00:01:50,468
+accept the encryption warning on this test
+server,
+
+30
+00:01:50,468 --> 00:01:54,211
+then tick the Sales table in the Navigator,
+and choose Load.
+
+31
+00:01:55,911 --> 00:01:58,086
+Notice what didn't happen.
+
+32
+00:01:58,086 --> 00:02:01,181
+There was no long load of 1,989 rows.
+
+33
+00:02:01,181 --> 00:02:04,610
+Power BI only read the table's structure.
+
+34
+00:02:05,110 --> 00:02:08,530
+Now look at the bottom right corner of the
+status bar.
+
+35
+00:02:08,530 --> 00:02:11,254
+Storage Mode, DirectQuery, click to change.
+
+36
+00:02:11,254 --> 00:02:14,484
+That's your first clue to which mode a
+report uses.
+
+37
+00:02:14,984 --> 00:02:19,117
+Tick Revenue, and choose the Card visual.
+1.34 million.
+
+38
+00:02:19,117 --> 00:02:24,902
+That number was calculated by SQL Server,
+the moment the visual asked for it.
+
+39
+00:02:25,402 --> 00:02:27,950
+And look at the view icons on the left.
+
+40
+00:02:27,950 --> 00:02:30,824
+Report view, Model view, and DAX query view.
+
+41
+00:02:30,824 --> 00:02:35,854
+Table view is gone, because there's no copy
+of the data in the model to show.
+
+42
+00:02:37,554 --> 00:02:42,222
+To see the queries, open the Optimize
+ribbon, and choose Performance analyzer.
+
+43
+00:02:42,722 --> 00:02:45,637
+Choose Start recording, then Refresh
+visuals.
+
+44
+00:02:45,637 --> 00:02:47,839
+Every visual on the page is timed.
+
+45
+00:02:48,339 --> 00:02:49,599
+Expand the Card row.
+
+46
+00:02:49,599 --> 00:02:53,503
+The time is split into parts, and one of
+them is Direct query.
+
+47
+00:02:53,503 --> 00:02:56,966
+That's the time spent waiting for SQL Server
+to answer.
+
+48
+00:02:57,466 --> 00:03:02,379
+With Import, that row doesn't appear,
+because the data is already in memory.
+
+49
+00:03:02,379 --> 00:03:06,129
+Performance analyzer is how you prove where
+the time goes.
+
+50
+00:03:07,829 --> 00:03:12,002
+The storage mode belongs to each table, not
+to the whole report.
+
+51
+00:03:12,002 --> 00:03:14,871
+Open Model view, and select the Sales table.
+
+52
+00:03:15,371 --> 00:03:17,988
+In the Properties pane, expand Advanced.
+
+53
+00:03:17,988 --> 00:03:20,606
+Here's Storage mode, set to DirectQuery.
+
+54
+00:03:21,106 --> 00:03:23,101
+The list offers three choices.
+
+55
+00:03:23,101 --> 00:03:25,096
+Import, DirectQuery, and Dual.
+
+56
+00:03:26,796 --> 00:03:28,299
+Dual is the clever one.
+
+57
+00:03:28,299 --> 00:03:32,870
+A Dual table is stored in memory, and it can
+also be queried directly.
+
+58
+00:03:33,370 --> 00:03:36,522
+Power BI picks the faster path for each
+query.
+
+59
+00:03:36,522 --> 00:03:41,249
+When a Dual table is used with Import
+tables, it answers from memory.
+
+60
+00:03:41,249 --> 00:03:45,908
+When it's used with DirectQuery tables, it
+joins them at the source.
+
+61
+00:03:46,408 --> 00:03:51,183
+That makes Dual ideal for small dimension
+tables, like Products or Dates,
+
+62
+00:03:51,183 --> 00:03:56,219
+in a composite model, where some tables are
+Import, and some are DirectQuery.
+
+63
+00:03:57,919 --> 00:04:01,621
+Now the sales manager says, the reports must
+be faster,
+
+64
+00:04:01,621 --> 00:04:05,255
+and yesterday's data is fine. That's a job
+for Import.
+
+65
+00:04:05,755 --> 00:04:09,011
+Select the storage mode text in the status
+bar.
+
+66
+00:04:09,011 --> 00:04:12,682
+Power BI offers to switch every table to
+Import mode,
+
+67
+00:04:12,682 --> 00:04:15,938
+and warns you that this change can't be
+undone.
+
+68
+00:04:16,438 --> 00:04:21,507
+Confirm, and Power BI loads all 1,989 rows
+into the model.
+
+69
+00:04:21,507 --> 00:04:24,042
+Here they are, in Table view.
+
+70
+00:04:24,542 --> 00:04:29,083
+Table view is back on the left, because the
+data now lives in the model.
+
+71
+00:04:29,083 --> 00:04:32,867
+And in Model view, the storage mode is
+greyed out at Import.
+
+72
+00:04:32,867 --> 00:04:33,624
+It's locked.
+
+73
+00:04:34,124 --> 00:04:37,310
+Remember the rule. DirectQuery to Import,
+allowed.
+
+74
+00:04:37,310 --> 00:04:39,541
+Import to DirectQuery, not allowed.
+
+75
+00:04:39,541 --> 00:04:44,256
+To go back, you'd have to connect again, so
+choose carefully at the start.
+
+76
+00:04:45,956 --> 00:04:50,303
+The third mode, Direct Lake, only exists in
+Microsoft Fabric,
+
+77
+00:04:50,303 --> 00:04:54,579
+so it needs a Fabric capacity. This part is
+an illustration.
+
+78
+00:04:55,079 --> 00:04:59,598
+In Fabric, data lands in a lakehouse or a
+warehouse, as Delta tables.
+
+79
+00:04:59,598 --> 00:05:03,068
+Underneath, they're Parquet files, stored in
+OneLake.
+
+80
+00:05:03,568 --> 00:05:06,369
+A Direct Lake model doesn't copy those
+files.
+
+81
+00:05:06,369 --> 00:05:10,787
+When a visual needs a column, the engine
+loads that column into memory,
+
+82
+00:05:10,787 --> 00:05:12,281
+straight from the files.
+
+83
+00:05:12,781 --> 00:05:14,875
+There's no long import refresh.
+
+84
+00:05:14,875 --> 00:05:20,281
+When new data lands, the model simply points
+at the latest version of each Delta
+
+85
+00:05:20,281 --> 00:05:22,646
+table. That step is called framing.
+
+86
+00:05:23,146 --> 00:05:24,659
+There are two flavors.
+
+87
+00:05:24,659 --> 00:05:27,410
+Direct Lake on OneLake never falls back.
+
+88
+00:05:27,410 --> 00:05:31,399
+Direct Lake on SQL endpoints can fall back
+to DirectQuery,
+
+89
+00:05:31,399 --> 00:05:35,870
+for example when a query uses a SQL view,
+and fallback is slower.
+
+90
+00:05:37,570 --> 00:05:38,761
+So how do you choose?
+
+91
+00:05:39,261 --> 00:05:43,937
+Choose Import for the fastest reports, full
+DAX and Power Query features,
+
+92
+00:05:43,937 --> 00:05:47,396
+and data that only needs to refresh a few
+times a day.
+
+93
+00:05:47,896 --> 00:05:53,011
+Choose DirectQuery when the data is too big
+to copy, it changes every few minutes,
+
+94
+00:05:53,011 --> 00:05:56,067
+or security rules say it must stay in the
+source.
+
+95
+00:05:56,567 --> 00:06:00,993
+Choose Direct Lake when your data is already
+in Fabric as Delta tables,
+
+96
+00:06:00,993 --> 00:06:04,048
+and you want Import speed without long
+refreshes.
+
+97
+00:06:04,548 --> 00:06:08,218
+And choose Dual for shared dimension tables
+in a composite model.
+
+98
+00:06:09,918 --> 00:06:12,173
+On the exam, this is skill 1.3.
+
+99
+00:06:12,173 --> 00:06:15,955
+Choose between DirectQuery, Import, and
+Direct Lake.
+
+100
+00:06:16,455 --> 00:06:17,931
+Look for the clue words.
+
+101
+00:06:17,931 --> 00:06:21,497
+Near real time, or very large data, points
+to DirectQuery.
+
+102
+00:06:21,997 --> 00:06:25,465
+Best performance, or offline analysis,
+points to Import.
+
+103
+00:06:25,965 --> 00:06:29,083
+Fabric, lakehouse, or OneLake, points to
+Direct Lake.
+
+104
+00:06:29,583 --> 00:06:34,519
+And a dimension table shared by Import and
+DirectQuery tables points to Dual.
+
+105
+00:06:36,219 --> 00:06:37,504
+Four common mistakes.
+
+106
+00:06:38,004 --> 00:06:38,273
+One.
+
+107
+00:06:38,273 --> 00:06:42,101
+Choosing DirectQuery just because it sounds
+more current.
+
+108
+00:06:42,101 --> 00:06:46,198
+If the data changes once a day, Import is
+faster and simpler.
+
+109
+00:06:46,698 --> 00:06:46,966
+Two.
+
+110
+00:06:46,966 --> 00:06:51,123
+Forgetting that every DirectQuery visual
+waits for the source.
+
+111
+00:06:51,123 --> 00:06:53,537
+A slow database means a slow report.
+
+112
+00:06:54,037 --> 00:06:54,415
+Three.
+
+113
+00:06:54,415 --> 00:06:58,882
+Building a model in Import, then hoping to
+switch to DirectQuery later.
+
+114
+00:06:58,882 --> 00:07:00,517
+That switch isn't allowed.
+
+115
+00:07:01,017 --> 00:07:03,739
+Four. Thinking Direct Lake works anywhere.
+
+116
+00:07:03,739 --> 00:07:07,302
+It needs Delta tables in Fabric, and a
+Fabric capacity.
+
+117
+00:07:09,002 --> 00:07:11,341
+Knowledge check. Pause and answer these
+four.
+
+118
+00:07:11,841 --> 00:07:12,126
+One.
+
+119
+00:07:12,126 --> 00:07:18,048
+Users need sales data that's at most 5
+minutes old, from a very large SQL database.
+
+120
+00:07:18,048 --> 00:07:18,832
+Which mode?
+
+121
+00:07:19,332 --> 00:07:19,593
+Two.
+
+122
+00:07:19,593 --> 00:07:23,768
+Which mode lets one table answer from memory
+or from the source,
+
+123
+00:07:23,768 --> 00:07:25,072
+whichever is faster?
+
+124
+00:07:25,572 --> 00:07:27,858
+Three. Your model is in Import mode.
+
+125
+00:07:27,858 --> 00:07:30,461
+Can you switch its tables to DirectQuery?
+
+126
+00:07:30,961 --> 00:07:31,305
+Four.
+
+127
+00:07:31,305 --> 00:07:35,306
+Your data is stored as Delta tables in a
+Fabric lakehouse.
+
+128
+00:07:35,306 --> 00:07:39,238
+Which mode avoids long refreshes, and keeps
+Import speed?
+
+129
+00:07:44,738 --> 00:07:46,825
+One, DirectQuery. Two, Dual.
+
+130
+00:07:46,825 --> 00:07:50,478
+Three, no, only DirectQuery to Import is
+allowed.
+
+131
+00:07:50,478 --> 00:07:52,118
+And four, Direct Lake.
+
+132
+00:07:53,818 --> 00:07:54,786
+Let's recap.
+
+133
+00:07:55,286 --> 00:07:57,489
+Import copies data into memory.
+
+134
+00:07:57,489 --> 00:08:00,972
+It's fast, but only as fresh as the last
+refresh.
+
+135
+00:08:01,472 --> 00:08:06,262
+DirectQuery leaves the data in the source,
+and queries it for every visual.
+
+136
+00:08:06,262 --> 00:08:09,263
+You saw the status bar, the missing Table
+view,
+
+137
+00:08:09,263 --> 00:08:12,456
+and the Direct query time in Performance
+analyzer.
+
+138
+00:08:12,956 --> 00:08:17,753
+Dual can do both, and Direct Lake reads
+Delta tables from OneLake in Fabric.
+
+139
+00:08:18,253 --> 00:08:22,340
+In Lesson 8, you'll make your queries
+flexible with parameters,
+
+140
+00:08:22,340 --> 00:08:26,103
+so one report can switch servers, folders,
+or date ranges,
+
+141
+00:08:26,103 --> 00:08:28,049
+without editing a single step.
+
+142
+00:08:28,549 --> 00:08:33,367
+If this helped you, please like the video,
+share it with someone learning Power BI,
+
+143
+00:08:33,367 --> 00:08:35,341
+and subscribe for the next lesson.
+

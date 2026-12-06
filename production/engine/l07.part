@@ -1,0 +1,158 @@
+// ===== LESSON 07 · IMPORT, DIRECTQUERY OR DIRECT LAKE =====
+const L7C=['Problem','Goals','3 modes','Connect','DirectQuery','Analyzer','Per table','Dual','Switch','Direct Lake','Choose','Exam','Mistakes','Quiz','Recap'];
+const ch7=i=>chrome(i,LBL,L7C);
+const I7=n=>`img/l07_${n}.png`;
+const MC={imp:C.gr,dq:C.pu,dl:C.cy,du:C.am};
+
+SC.l7cold=(p,t)=>{
+ let h=BG+head('Tidewell','The sales manager has two questions');
+ const Q=[['clock','“Why does my report take three seconds to load?”','Speed',C.rd,.3],['bell','“Why don\'t I see this morning\'s orders?”','Freshness',C.am,2.6]];
+ Q.forEach(([n,q,tag,c,s],i)=>{h+=`<div class="abs card" style="left:${170+i*820}px;top:270px;width:760px;height:300px;padding:36px;border-color:${c};${pop(s,.6)}"><div style="display:flex;gap:20px;align-items:center">${icBox(n,c,80)}<span class="chip" style="font-size:22px;border-color:${c};color:${c}">${tag}</span></div><div style="font:800 36px/1.3 'Inter Display';margin-top:26px">${q}</div></div>`});
+ const s1=bt(1);
+ h+=`<div class="abs card" style="left:560px;top:640px;width:800px;padding:28px 36px;display:flex;gap:24px;align-items:center;border-color:${C.cy};box-shadow:0 0 50px rgba(76,201,240,.25);${pop(s1+.8,.6)}">${icBox('layers',C.cy,72)}<div><div class="kick">One setting answers both</div><div style="font:900 44px 'Inter Display';margin-top:6px">Storage mode</div></div></div>`;
+ h+=`<div class="abs" style="left:0;right:0;top:860px;text-align:center;${inn(bt(2),.6)}">${[['Import',MC.imp],['DirectQuery',MC.dq],['Direct Lake',MC.dl]].map(([w,c],i)=>`<span class="chip" style="font-size:26px;border-color:${c};color:${c};${pop(bt(2)+.4+i*.5,.4)}">${w}</span>`).join('')}</div>`;
+ return h+ch7(0);
+};
+
+SC.l7title=(p,t)=>{
+ let h=BG+`<div class="abs" style="inset:0;background:radial-gradient(900px 500px at 50% 35%,rgba(76,201,240,.13),transparent 70%)"></div>`;
+ h+=`<div class="abs" style="left:0;right:0;top:140px;text-align:center"><div class="kick" style="${inn(.1)}">Lesson 07 · Masterclass 2: Get or connect to data</div><div class="disp" style="font:900 84px/1.05 'Inter Display';margin-top:22px;letter-spacing:-.02em;${inn(.3,.8,30)}">Import, DirectQuery<br>or <span style="color:${C.cyl}">Direct Lake</span></div></div>`;
+ const O=[['db','Connect with DirectQuery',MC.dq],['clock','Measure with Performance analyzer',C.rd],['refresh','Switch to Import: one way only',MC.imp],['layers','Direct Lake in Fabric',MC.dl]];
+ O.forEach(([n,l,col],i)=>{h+=`<div class="abs card" style="left:${120+i*430}px;top:500px;width:400px;height:230px;padding:30px;border-color:${col}88;${pop(bt(i+1),.6)}">${icBox(n,col,72)}<div style="font:800 28px/1.25 'Inter Display';margin-top:20px">${l}</div></div>`});
+ return h+ch7(1);
+};
+
+// where the data lives: source on the left, model in the middle, visual on the right
+SC.l7three=(p,t)=>{
+ let h=BG+head('Key idea','Where does the data live?');
+ const R=[['Import','Copy in memory','Fast · fresh as last refresh',MC.imp,bt(1),'db'],['DirectQuery','No copy · query per visual','Current · waits for the source',MC.dq,bt(2),'db'],['Direct Lake','Columns loaded from OneLake','Fast · no long refresh',MC.dl,bt(3),'layers']];
+ R.forEach(([m,how,tr,c,s,src],i)=>{
+  const y=250+i*215,o=ap(s,.6);
+  h+=`<div class="abs card" style="left:120px;top:${y}px;width:1680px;height:180px;padding:0 34px;display:flex;align-items:center;gap:30px;border-color:${c}88;${inn(s,.5)}">
+   <div style="width:250px"><div style="font:900 34px 'Inter Display';color:${c}">${m}</div><div style="font:600 20px Inter;color:${C.mut};margin-top:6px">${tr}</div></div>
+   <div style="display:flex;align-items:center;gap:12px">${icBox(src,C.mut,64)}<span style="font:700 20px Inter;color:${C.mut}">${i==2?'Delta tables':'Source'}</span></div>
+   <svg width="150" height="30"><path d="M4 15H140M128 4l12 11-12 11" stroke="${c}" stroke-width="4" fill="none" stroke-dasharray="10 8" stroke-dashoffset="${-t*30}" opacity="${o}"/></svg>
+   <div style="display:flex;align-items:center;gap:12px;width:430px">${icBox(i==1?'search':'cube',c,64)}<span style="font:800 24px 'Inter Display'">${how}</span></div>
+   <svg width="110" height="30"><path d="M4 15H100M88 4l12 11-12 11" stroke="${c}" stroke-width="4" fill="none" opacity="${o}"/></svg>
+   <div style="display:flex;align-items:center;gap:12px">${icBox('chart',c,64)}<span style="font:700 22px Inter">Visual</span></div></div>`});
+ if(S.t<bt(1)) h+=`<div class="abs" style="left:0;right:0;top:920px;text-align:center;${inn(.6,.5)}"><span class="chip" style="font-size:24px">${ic('table',22,C.cyl)} Every table has a storage mode</span></div>`;
+ return h+ch7(2);
+};
+
+SC.l7dq=(p,t)=>realZ('Real software','SQL Server in DirectQuery mode',[
+ [0,I7('a_blank'),[[318,72,44,73,'SQL Server',C.am,'below']],[700,376]],
+ [bt(1),I7('b1_dq_selected'),[[640,421,232,26,'localhost\\SQLEXPRESS',C.cy,'right'],[640,470,232,26,'TidewellDB',C.cy,'right']],DLG],
+ [bt(2),I7('b1_dq_selected'),[[637,552,98,22,'DirectQuery',MC.dq,'right'],[1135,635,66,26,'OK',C.gr,'below']],DLG],
+ [bt(3),I7('c1_nav_sales'),[[558,344,292,26,'Sales ticked',C.gr,'right'],[1132,825,62,26,'Load',C.am,'above']],[960,515]],
+],ch7(3),'DirectQuery');
+
+SC.l7loaded=(p,t)=>realZ('Real software','What changes in DirectQuery',[
+ [0,I7('c3_loaded'),[[1752,240,160,40,'Sales: structure only',MC.dq,'left']],[1220,500]],
+ [bt(1),I7('c3_loaded'),[[1455,1009,240,21,'Storage Mode: DirectQuery',MC.dq,'above']],[1300,800]],
+ [bt(2),I7('d1_card'),[[1708,408,110,22,'Revenue',C.gr,'left'],[1565,380,28,28,'Card',C.am,'left']],[1220,450]],
+ [mid(2,.45),I7('d1_card'),[[46,193,196,197,'1.34M from SQL Server',MC.dq,'right']],[700,376]],
+ [bt(3),I7('d1_card'),[[0,160,40,160,'Report · Model · DAX query · TMDL: no Table view',C.rd,'right']],[700,376]],
+],ch7(4),'1,989 rows stay in SQL Server');
+
+SC.l7perf=(p,t)=>realZ('Real software','Performance analyzer',[
+ [0,I7('e0_optimize'),[[426,34,88,31,'Optimize',C.am,'below'],[197,72,72,73,'Performance analyzer',C.cy,'below']],[700,376]],
+ [bt(1),I7('e1_perf'),[[1146,200,123,24,'Start recording',C.gr,'below'],[1361,200,122,24,'Refresh visuals',C.am,'below']],[1200,376]],
+ [bt(2),I7('e2_perf_expand'),[[1155,317,386,20,'Card · 172 ms',C.cy,'left'],[1155,357,386,20,'Direct query: waiting for SQL Server',MC.dq,'left']],[1200,420]],
+ [bt(3),I7('e2_perf_expand'),[[1155,337,386,80,'DAX query · Direct query · Visual display · Other',C.am,'left']],[1200,420]],
+],ch7(5));
+
+SC.l7model=(p,t)=>realZ('Real software','Storage mode per table',[
+ [0,I7('g1_model_sales'),[[116,235,234,296,'Sales table selected',C.cy,'right']],[700,420]],
+ [mid(0,.5),I7('g1_model_sales'),[[1359,190,280,30,'Properties',C.am,'left']],[1220,420]],
+ [bt(1),I7('g2_advanced'),[[1359,620,280,42,'Advanced',C.am,'left'],[1369,687,260,32,'Storage mode: DirectQuery',MC.dq,'left']],[1200,560]],
+ [bt(2),I7('g3_storage_dropdown'),[[1373,723,252,96,'Import · DirectQuery · Dual',MC.du,'left']],[1200,620]],
+],ch7(6),'Model view');
+
+SC.l7dual=(p,t)=>{
+ let h=BG+head('Key idea','Dual: memory or source, whichever is faster');
+ // centre: Dual Products table
+ const d=ap(.3,.6);
+ h+=`<div class="abs card" style="left:760px;top:250px;width:400px;height:200px;padding:26px;text-align:center;border-color:${MC.du};box-shadow:0 0 50px rgba(255,181,71,.25);opacity:${d};transform:scale(${.94+.06*d})"><div style="display:flex;justify-content:center;gap:14px">${icBox('cube',MC.imp,60)}${icBox('db',MC.dq,60)}</div><div style="font:900 30px 'Inter Display';margin-top:14px">Products <span style="color:${MC.du}">· Dual</span></div><div style="font:600 19px Inter;color:${C.mut}">in memory and queryable at the source</div></div>`;
+ const s=bt(1);
+ const P=[['Used with an Import table','Answers from memory',MC.imp,'cube',230],['Used with a DirectQuery table','Joins at the source',MC.dq,'db',1010]];
+ let ln='';P.forEach(([a,b,c,n,x],i)=>{const k=ap(s+.5+i*1.6,.5);ln+=`<path d="M960 450 C 960 540, ${x+340} 520, ${x+340} 600" stroke="${c}" stroke-width="4" fill="none" stroke-dasharray="10 8" stroke-dashoffset="${-t*30}" opacity="${k}"/>`});
+ h+=`<svg class="abs" style="left:0;top:0" width="1920" height="1080">${ln}</svg>`;
+ P.forEach(([a,b,c,n,x],i)=>{h+=`<div class="abs card" style="left:${x}px;top:610px;width:680px;height:150px;padding:0 30px;display:flex;gap:22px;align-items:center;border-color:${c};${pop(s+.5+i*1.6,.5)}">${icBox(n,c,64)}<div><div style="font:800 28px 'Inter Display'">${a}</div><div style="font:700 22px Inter;color:${c};margin-top:6px">→ ${b}</div></div></div>`});
+ h+=`<div class="abs" style="left:0;right:0;top:830px;text-align:center;${inn(bt(2),.5)}"><span class="chip" style="font-size:24px;border-color:${MC.du};color:${MC.du}">${ic('star',22,MC.du)} Best for small shared dimension tables in a composite model</span></div>`;
+ return h+ch7(7);
+};
+
+SC.l7switch=(p,t)=>{
+ if(S.t>=bt(4)){
+  let h=BG+head('Remember','The switch is one way');
+  const R=[['DirectQuery','Import','Allowed',C.gr,'check'],['Import','DirectQuery','Not allowed',C.rd,'x']];
+  R.forEach(([a,b,v,c,n],i)=>{const s=bt(4)+.3+i*1.6;h+=`<div class="abs card" style="left:260px;top:${280+i*220}px;width:1400px;height:180px;padding:0 40px;display:flex;align-items:center;gap:34px;border-color:${c};${pop(s,.5)}"><span class="chip" style="font-size:30px;border-color:${a=='Import'?MC.imp:MC.dq};color:${a=='Import'?MC.imp:MC.dq}">${a}</span><svg width="130" height="34"><path d="M4 17H118M104 4l14 13-14 13" stroke="${c}" stroke-width="5" fill="none"/></svg><span class="chip" style="font-size:30px;border-color:${b=='Import'?MC.imp:MC.dq};color:${b=='Import'?MC.imp:MC.dq}">${b}</span><div style="flex:1"></div>${icBox(n,c,72)}<span style="font:900 38px 'Inter Display';color:${c}">${v}</span></div>`});
+  h+=`<div class="abs" style="left:0;right:0;top:780px;text-align:center;${inn(bt(4)+4,.5)}"><span class="chip" style="font-size:24px">${ic('alert',22,C.aml)} Going back means connecting again: choose at the start</span></div>`;
+  return h+ch7(8);
+ }
+ return realZ('Real software','Switch DirectQuery to Import',[
+  [0,I7('g2_advanced'),[[1415,1009,240,21,'Storage Mode: DirectQuery (click to change)',MC.dq,'above']],[1300,800]],
+  [bt(1),I7('h1_switch_dialog'),[[624,440,670,40,'Irreversible: no way back to DirectQuery',C.rd,'below'],[1035,590,181,26,'Switch all tables to Import',MC.imp,'below']],[960,500]],
+  [bt(2),I7('h3_table_view'),[[0,1009,230,21,'Table: Sales (1,989 rows)',MC.imp,'above']],[700,640]],
+  [bt(3),I7('h3_table_view'),[[0,200,40,40,'Table view is back',MC.imp,'right']],[700,376]],
+  [mid(3,.5),I7('h2_after_switch'),[[1369,788,260,32,'Storage mode: Import (locked)',MC.imp,'left']],[1200,620]],
+ ],ch7(8),'One way only');
+};
+
+SC.l7lake=(p,t)=>{
+ let h=BG+head('Microsoft Fabric','Direct Lake')+`<div class="abs" style="right:120px;top:110px"><span class="chip" style="font-size:20px;color:${C.mut}">Illustration</span></div>`;
+ // pipeline: lakehouse/warehouse -> OneLake delta (parquet) -> semantic model (columns in memory) -> visual
+ const st=[['building','Lakehouse or warehouse','Data lands here',C.mut,.3],['layers','OneLake','Delta tables · Parquet files',MC.dl,bt(1)],['cube','Direct Lake model','Loads only the columns needed',MC.imp,bt(2)],['chart','Report','Import-like speed',C.am,bt(2)+2]];
+ st.forEach(([n,l,d,c,s],i)=>{h+=`<div class="abs card" style="left:${110+i*440}px;top:260px;width:380px;height:230px;padding:28px;border-color:${c};${pop(s,.6)}">${icBox(n,c,68)}<div style="font:900 28px 'Inter Display';margin-top:16px">${l}</div><div style="font:600 20px/1.3 Inter;color:${C.mut};margin-top:6px">${d}</div></div>`;
+  if(i<3)h+=`<svg class="abs" style="left:${490+i*440}px;top:360px;opacity:${ap(st[i+1][4],.5)}" width="60" height="30"><path d="M2 15H50M38 4l12 11-12 11" stroke="${st[i+1][3]}" stroke-width="4" fill="none" stroke-dasharray="8 6" stroke-dashoffset="${-t*30}"/></svg>`});
+ // columns flying into memory
+ if(S.t>=bt(2)){const k=ap(bt(2)+.6,.8);['Region','Revenue'].forEach((c,i)=>{h+=`<span class="abs chip grn" style="left:${700+i*150}px;top:${520-60*k}px;font-size:18px;opacity:${k*(1-ap(bt(3),.4))}">${ic('table',16,C.grl)} ${c}</span>`})}
+ if(S.t>=bt(3)) h+=`<div class="abs card" style="left:420px;top:560px;width:1080px;padding:24px 32px;display:flex;gap:20px;align-items:center;border-color:${MC.dl};${inn(bt(3),.5)}">${icBox('refresh',MC.dl,60)}<div><div style="font:800 28px 'Inter Display'">Framing</div><div style="font:600 21px Inter;color:${C.mut};margin-top:4px">New data lands → the model points at the latest version of each Delta table · no long import refresh</div></div></div>`;
+ if(S.t>=bt(4)){const F=[['Direct Lake on OneLake','Never falls back to DirectQuery',C.gr,'check'],['Direct Lake on SQL endpoints','Can fall back to DirectQuery (e.g. SQL views) · slower',C.am,'alert']];
+  F.forEach(([a,b,c,n],i)=>{h+=`<div class="abs card" style="left:${200+i*780}px;top:760px;width:740px;height:150px;padding:0 28px;display:flex;gap:20px;align-items:center;border-color:${c};${pop(bt(4)+.4+i*2,.5)}">${icBox(n,c,60)}<div><div style="font:800 26px 'Inter Display'">${a}</div><div style="font:600 20px Inter;color:${C.mut};margin-top:4px">${b}</div></div></div>`})}
+ else h+=`<div class="abs" style="left:0;right:0;top:${S.t>=bt(3)?780:600}px;text-align:center;${inn(.6,.5)}"><span class="chip" style="font-size:22px">${ic('bolt',20,C.aml)} Needs a Fabric capacity</span></div>`;
+ return h+ch7(9);
+};
+
+SC.l7choose=(p,t)=>{
+ let h=BG+head('Decision guide','Which mode should you choose?');
+ const R=[['Import','Fastest visuals · full DAX and Power Query · refresh a few times a day',MC.imp,'bolt'],['DirectQuery','Too big to copy · changes every few minutes · must stay in the source',MC.dq,'db'],['Direct Lake','Data already in Fabric as Delta tables · Import speed, no long refresh',MC.dl,'layers'],['Dual','Shared dimension tables in a composite model',MC.du,'cube']];
+ R.forEach(([m,d,c,n],i)=>{const s=bt(i+1);h+=`<div class="abs card" style="left:150px;top:${250+i*160}px;width:1620px;height:134px;padding:0 34px;display:flex;align-items:center;gap:28px;border-color:${c}88;${inn(s,.5)}">${icBox(n,c,64)}<span style="font:900 32px 'Inter Display';color:${c};width:260px">${m}</span><span style="font:700 25px/1.3 Inter">${d}</span></div>`});
+ return h+ch7(10);
+};
+
+SC.l7exam=(p,t)=>{
+ let h=BG+head('PL-300 · skill 1.3','How it appears on the exam');
+ const R=[['“Near real time” · “very large data”','DirectQuery',MC.dq,bt(1)],['“Best performance” · “offline analysis”','Import',MC.imp,bt(2)],['“Fabric” · “lakehouse” · “OneLake”','Direct Lake',MC.dl,bt(3)],['Dimension shared by Import and DirectQuery tables','Dual',MC.du,bt(4)]];
+ R.forEach(([q,a,c,s],i)=>{h+=`<div class="abs card" style="left:150px;top:${250+i*150}px;width:1620px;height:124px;padding:0 36px;display:flex;align-items:center;gap:30px;border-color:${c}88;${inn(s,.5)}">${icBox('search',c,60)}<span style="font:700 29px 'Inter Display';flex:1">${q}</span><svg width="60" height="30"><path d="M4 15H50M38 4l12 11-12 11" stroke="${c}" stroke-width="4" fill="none"/></svg><span class="chip" style="font-size:24px;border-color:${c};color:${c};${pop(s+1,.4)}">${a}</span></div>`});
+ return h+ch7(11);
+};
+
+SC.l7mistakes=(p,t)=>{
+ let h=BG+head('Watch out','4 common mistakes');
+ const M=[['DirectQuery “because it sounds fresher”','Data changes daily? Import'],['Ignoring the source\'s speed','Slow database = slow report'],['Import now, DirectQuery later','That switch isn\'t allowed'],['Direct Lake anywhere','Needs Delta tables + Fabric capacity']];
+ M.forEach(([m,f],i)=>{const s=bt(i+1);const fx=ap(s+2.2,.5);h+=`<div class="abs card" style="left:150px;top:${260+i*165}px;width:1620px;height:140px;padding:0 34px;display:flex;align-items:center;gap:28px;${inn(s,.5)}">
+  <span style="font:900 44px 'Inter Display';color:${C.am};width:44px">${i+1}</span>
+  <div style="display:flex;align-items:center;gap:16px;width:680px">${icBox('x',C.rd,64)}<span style="font:700 27px/1.25 'Inter Display';color:${fx>.5?C.mut:C.ink};text-decoration:${fx>.5?'line-through':'none'};text-decoration-color:${C.rd}">${m}</span></div>
+  <svg width="60" height="30" style="opacity:${fx}"><path d="M4 15H50M38 4l12 11-12 11" stroke="${C.gr}" stroke-width="4" fill="none"/></svg>
+  <div style="display:flex;align-items:center;gap:16px;opacity:${fx};transform:translateX(${(1-fx)*20}px)">${icBox('check',C.gr,64)}<span style="font:800 25px/1.25 'Inter Display';color:${C.grl}">${f}</span></div></div>`});
+ return h+ch7(12);
+};
+
+SC.l7quiz=(p,t)=>{
+ let h=BG+head('Knowledge check','Four quick questions');
+ const Q=[['Data at most 5 minutes old, from a very large SQL database?','DIRECTQUERY'],['One table answers from memory or the source?','DUAL'],['Import model: switch its tables to DirectQuery?','NO'],['Delta tables in a Fabric lakehouse, Import speed?','DIRECT LAKE']];
+ const rv=bt(6);
+ Q.forEach(([q,a],i)=>{const on=S.t>=rv+i*1.4;h+=`<div class="abs card" style="left:150px;top:${260+i*135}px;width:1620px;height:112px;padding:0 36px;display:flex;align-items:center;justify-content:space-between;border-color:${on?C.am:'rgba(120,170,240,.25)'};${inn(bt(i+1),.5)}"><div style="display:flex;gap:22px;align-items:center"><span style="font:900 40px 'Inter Display';color:${C.am}">${i+1}</span><span style="font:700 28px 'Inter Display'">${q}</span></div>${on?verdict(a,C.am,rv+i*1.4):`<span style="font:800 30px Inter;color:${C.dim}">?</span>`}</div>`});
+ h+=countdown(5,960,880);
+ return h+ch7(13);
+};
+
+SC.l7summary=(p,t)=>{
+ let h=BG+head('Recap','What you learned');
+ const R=[['bolt','Import','Copy in memory · fast · fresh as last refresh',MC.imp],['db','DirectQuery','Status bar · no Table view · Direct query time',MC.dq],['layers','Dual and Direct Lake','Both paths · Delta tables from OneLake',MC.dl]];
+ R.forEach(([n,l,d,col],i)=>{h+=`<div class="abs card" style="left:150px;top:${250+i*150}px;width:1100px;height:128px;padding:0 30px;display:flex;gap:26px;align-items:center;border-color:${col}88;${inn(bt(i+1),.5)}">${icBox(n,col,72)}<div><div style="font:800 30px 'Inter Display'">${l}</div><div style="font:600 22px Inter;color:${C.mut};margin-top:6px">${d}</div></div></div>`});
+ h+=`<div class="abs card" style="left:1300px;top:250px;width:470px;height:428px;padding:34px;border-color:${C.am};${pop(bt(4),.6)}"><div class="kick">Next · Lesson 8</div><div style="font:900 42px/1.1 'Inter Display';margin-top:16px">Parameters</div><div style="margin-top:22px">${['Servers','Folders','Date ranges'].map((w,i)=>`<span class="chip" style="font-size:20px;${pop(bt(4)+.8+i*.3,.4)}">${w}</span>`).join('')}</div></div>`;
+ h+=`<div class="abs" style="left:150px;top:740px;display:flex;gap:24px">${[['thumb','Like',C.cy],['share','Share',C.gr],['play','Subscribe',C.rd]].map(([n,l,col],i)=>`<div class="card" style="padding:20px 36px;display:flex;gap:14px;align-items:center;border-color:${col}aa;${pop(bt(5)+.6+i*1.1,.5)}">${ic(n,34,col)}<span style="font:800 32px 'Inter Display'">${l}</span></div>`).join('')}</div>`;
+ return h+ch7(14);
+};

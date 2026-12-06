@@ -1,0 +1,15 @@
+0:00 Slow report or stale data?
+0:21 Lesson goals
+0:44 The three storage modes
+1:27 Connect with DirectQuery
+1:55 What changes in DirectQuery
+2:37 Performance analyzer
+3:07 Storage mode per table
+3:26 Dual mode explained
+3:57 Switch DirectQuery to Import
+4:45 Direct Lake in Fabric
+5:37 Which mode to choose
+6:09 How this appears on PL-300
+6:35 4 common mistakes
+7:08 Knowledge check
+7:53 Recap and next lesson

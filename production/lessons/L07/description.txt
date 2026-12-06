@@ -1,0 +1,41 @@
+Import, DirectQuery or Direct Lake? Connect Power BI Desktop to a real SQL Server database in DirectQuery mode, see exactly what changes (status bar, no Table view, a query per visual), measure it with Performance analyzer, set storage mode per table (Import, DirectQuery, Dual), switch DirectQuery to Import (and why you can never switch back), and learn how Direct Lake works in Microsoft Fabric. Lesson 7 of the complete PL-300 Power BI Data Analyst course (Masterclass 2: Get or connect to data; exam skill 1.3).
+
+IN THIS LESSON
+• The three storage modes: where the data lives, speed vs freshness
+• SQL Server connector with Data connectivity mode = DirectQuery
+• What changes in DirectQuery: "Storage Mode: DirectQuery (click to change)" in the status bar, no Table view, values calculated by the source
+• Optimize → Performance analyzer → Start recording → Refresh visuals: DAX query, Direct query, Visual display and Other times
+• Model view → table Properties → Advanced → Storage mode: Import, DirectQuery, Dual
+• Dual mode and composite models: answer from memory or join at the source
+• The real "Switch all tables to Import mode" warning: DirectQuery → Import is allowed, Import → DirectQuery is not
+• Direct Lake (illustration): Delta tables (Parquet) in OneLake, columns loaded on demand, framing, Direct Lake on OneLake vs on SQL endpoints and DirectQuery fallback
+• A decision guide, exam clue words, and 4 common mistakes
+
+BUILD IT YOURSELF
+1. Use the TidewellDB SQL Server database from Lesson 6.
+2. Power BI Desktop → Home → SQL Server → Server: localhost\SQLEXPRESS, Database: TidewellDB → Data connectivity mode: DirectQuery → OK.
+3. Use my current credentials → Connect; on a local test server, OK the Encryption Support message. Tick Sales → Load.
+4. Check the status bar (Storage Mode: DirectQuery) and the view icons on the left (no Table view).
+5. Tick Revenue and choose the Card visual. Then Optimize → Performance analyzer → Start recording → Refresh visuals, and expand the Card row.
+6. Model view → select Sales → Properties → Advanced → Storage mode.
+7. Select the storage mode text in the status bar → Switch all tables to Import. Table view appears, and Storage mode is locked to Import.
+Direct Lake needs Microsoft Fabric capacity, so it is explained with a labelled illustration.
+
+KNOWLEDGE CHECK ANSWERS
+1. Sales data at most five minutes old, from a very large SQL database. Which mode? → DirectQuery
+2. Which mode lets one table answer from memory or from the source? → Dual
+3. Your model is in Import mode. Can you switch its tables to DirectQuery? → No. Only DirectQuery → Import is allowed
+4. Delta tables in a Fabric lakehouse, Import speed without long refreshes? → Direct Lake
+
+COURSE
+PL-300 Explained: The Only Course You'll Need. Start with the course intro, then watch the lessons in order.
+Previous: Lesson 6 · Databases, shared models and source settings
+Next: Lesson 8 · Parameters
+
+CHAPTERS
+{CHAPTERS}
+
+❤ If our lessons have helped you, consider buying us a coffee. Your support means more than you know and helps us keep education free. Thank you for being part of this journey!
+☕ https://ko-fi.com/devopssimplifiedhq
+
+#PL300 #PowerBI #DirectQuery #DirectLake #MicrosoftFabric
