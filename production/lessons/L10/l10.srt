@@ -1,0 +1,409 @@
+1
+00:00:00,300 --> 00:00:04,108
+In Lesson 9, profiling found the problems in
+SalesRaw.
+
+2
+00:00:04,108 --> 00:00:08,481
+Missing regions, messy text, duplicate
+orders, negative units,
+
+3
+00:00:08,481 --> 00:00:11,020
+and a revenue column stored as text.
+
+4
+00:00:11,520 --> 00:00:16,072
+Today you fix every one of them, in Power
+Query, without deleting good rows.
+
+5
+00:00:16,572 --> 00:00:20,676
+And you'll see what happens when errors
+reach the load, and how to resolve them.
+
+6
+00:00:22,376 --> 00:00:25,337
+Lesson 10. Cleaning data and import errors.
+
+7
+00:00:25,837 --> 00:00:28,139
+You'll change a type and meet real errors.
+
+8
+00:00:28,639 --> 00:00:32,248
+Find them with View errors, and replace them
+without losing rows.
+
+9
+00:00:32,748 --> 00:00:37,338
+Then clean text, nulls, duplicates, and bad
+values, one step at a time.
+
+10
+00:00:39,038 --> 00:00:40,485
+Start with Revenue.
+
+11
+00:00:40,485 --> 00:00:44,216
+Its type is text, because seven rows contain
+N/A.
+
+12
+00:00:44,716 --> 00:00:48,715
+Right click the column header, choose Change
+Type, then Decimal Number.
+
+13
+00:00:49,215 --> 00:00:52,167
+Power Query converts every value it can.
+
+14
+00:00:52,167 --> 00:00:57,186
+The seven N/A values can't become numbers,
+so they turn into errors.
+
+15
+00:00:57,186 --> 00:01:01,098
+The quality bar for Revenue now shows
+errors, in red.
+
+16
+00:01:02,798 --> 00:01:05,506
+What if you don't notice, and choose Close &
+Apply?
+
+17
+00:01:06,006 --> 00:01:09,179
+The load finishes, but with a warning.
+
+18
+00:01:09,179 --> 00:01:12,769
+One of the loaded queries contained errors.
+
+19
+00:01:12,769 --> 00:01:16,276
+SalesRaw, 1,997 rows loaded, seven errors.
+
+20
+00:01:16,776 --> 00:01:18,080
+Choose View errors.
+
+21
+00:01:18,080 --> 00:01:21,648
+Power Query creates a new query, Errors in
+SalesRaw,
+
+22
+00:01:21,648 --> 00:01:26,725
+with one row for each failed row, its row
+number, and its original values.
+
+23
+00:01:26,725 --> 00:01:29,538
+Now you know exactly which orders failed.
+
+24
+00:01:31,238 --> 00:01:33,577
+Back in SalesRaw, select Revenue.
+
+25
+00:01:33,577 --> 00:01:39,108
+On the Transform tab, open the Replace
+Values menu, and choose Replace Errors.
+
+26
+00:01:39,608 --> 00:01:41,989
+Type null as the value, and choose OK.
+
+27
+00:01:42,489 --> 00:01:45,723
+The errors are gone, and the rows are still
+there.
+
+28
+00:01:45,723 --> 00:01:48,763
+Their revenue is simply empty, which is
+honest.
+
+29
+00:01:48,763 --> 00:01:53,614
+Removing those rows would also remove their
+units, products, and customers.
+
+30
+00:01:55,314 --> 00:01:56,923
+Next, the region names.
+
+31
+00:01:56,923 --> 00:02:00,562
+Select Region, and open Format on the
+Transform tab.
+
+32
+00:02:01,062 --> 00:02:03,815
+Trim removes spaces at the start and end.
+
+33
+00:02:03,815 --> 00:02:07,710
+Then Capitalize Each Word turns lower case
+east into East.
+
+34
+00:02:08,210 --> 00:02:11,499
+Look at row 12. It used to say lower case
+east.
+
+35
+00:02:11,499 --> 00:02:16,116
+Now it's East, and the formula bar shows the
+Text.Proper function.
+
+36
+00:02:17,816 --> 00:02:19,352
+Now the missing regions.
+
+37
+00:02:19,352 --> 00:02:22,166
+With Region selected, choose Replace Values.
+
+38
+00:02:22,666 --> 00:02:25,405
+Value to find, null. Replace with, Unknown.
+
+39
+00:02:25,905 --> 00:02:30,850
+Every order now has a region, and reports
+can show Unknown, instead of a blank.
+
+40
+00:02:32,550 --> 00:02:33,683
+Duplicates next.
+
+41
+00:02:33,683 --> 00:02:37,578
+Select OrderID, then on the Home tab, open
+Remove Rows,
+
+42
+00:02:37,578 --> 00:02:39,631
+and choose Remove Duplicates.
+
+43
+00:02:40,131 --> 00:02:43,389
+Power Query keeps the first row for each
+OrderID,
+
+44
+00:02:43,389 --> 00:02:45,982
+so the eight duplicate orders are gone.
+
+45
+00:02:45,982 --> 00:02:49,373
+A new step, Removed Duplicates, records the
+change.
+
+46
+00:02:51,073 --> 00:02:52,811
+Finally, negative units.
+
+47
+00:02:52,811 --> 00:02:58,387
+Select Units, and on the Transform tab, open
+Scientific, then Absolute Value.
+
+48
+00:02:58,887 --> 00:03:01,403
+Every negative quantity becomes positive.
+
+49
+00:03:01,403 --> 00:03:03,489
+But check with the business first.
+
+50
+00:03:03,489 --> 00:03:07,906
+A negative quantity might be a return, and
+then it should stay negative.
+
+51
+00:03:09,606 --> 00:03:11,046
+Look at Applied Steps.
+
+52
+00:03:11,046 --> 00:03:15,367
+Every fix is a step, in order, and it runs
+again on every refresh.
+
+53
+00:03:15,867 --> 00:03:20,825
+So when IT sends tomorrow's extract, the
+same problems are fixed automatically.
+
+54
+00:03:21,325 --> 00:03:25,283
+Close & Apply. This time, the load finishes
+with no errors.
+
+55
+00:03:26,983 --> 00:03:30,583
+On the exam, these are skills 2.2 and 2.3.
+
+56
+00:03:31,083 --> 00:03:34,574
+Inconsistent text, think Trim, Clean, and
+Capitalize.
+
+57
+00:03:35,074 --> 00:03:36,900
+Nulls, think Replace Values.
+
+58
+00:03:37,400 --> 00:03:41,497
+Errors after a type change, think Replace
+Errors to keep the rows,
+
+59
+00:03:41,497 --> 00:03:44,477
+or Remove Errors only when the rows are
+useless.
+
+60
+00:03:44,977 --> 00:03:48,851
+And for load errors, View errors shows
+exactly which rows failed.
+
+61
+00:03:50,551 --> 00:03:51,836
+Four common mistakes.
+
+62
+00:03:52,336 --> 00:03:55,969
+One. Removing errors when the rest of the
+row is good data.
+
+63
+00:03:55,969 --> 00:03:57,262
+Replace them instead.
+
+64
+00:03:57,762 --> 00:04:01,239
+Two. Changing the type before cleaning the
+text.
+
+65
+00:04:01,239 --> 00:04:02,760
+N/A becomes an error.
+
+66
+00:04:03,260 --> 00:04:06,354
+Three. Removing duplicates on the wrong
+column.
+
+67
+00:04:06,354 --> 00:04:08,263
+Choose the key, like OrderID.
+
+68
+00:04:08,763 --> 00:04:10,999
+Four. Fixing data in the report.
+
+69
+00:04:10,999 --> 00:04:14,425
+Fix it in Power Query, so every refresh is
+clean.
+
+70
+00:04:16,125 --> 00:04:18,464
+Knowledge check. Pause and answer these
+four.
+
+71
+00:04:18,964 --> 00:04:22,654
+One. A column has values with extra spaces
+at the end.
+
+72
+00:04:22,654 --> 00:04:24,363
+Which transform fixes it?
+
+73
+00:04:24,863 --> 00:04:25,110
+Two.
+
+74
+00:04:25,110 --> 00:04:29,070
+A type change creates errors, but the rest
+of each row is valid.
+
+75
+00:04:29,070 --> 00:04:29,999
+What do you do?
+
+76
+00:04:30,499 --> 00:04:33,461
+Three. After loading, Power BI reports
+errors.
+
+77
+00:04:33,461 --> 00:04:35,651
+Where do you see the failing rows?
+
+78
+00:04:36,151 --> 00:04:39,015
+Four. How do you keep only one row per
+OrderID?
+
+79
+00:04:44,515 --> 00:04:48,310
+One, Trim. Two, Replace Errors. Three, View
+errors.
+
+80
+00:04:48,310 --> 00:04:51,212
+And four, Remove Duplicates on OrderID.
+
+81
+00:04:52,913 --> 00:04:53,881
+Let's recap.
+
+82
+00:04:54,381 --> 00:04:58,327
+Fix types carefully, and resolve errors with
+Replace Errors,
+
+83
+00:04:58,327 --> 00:04:59,971
+so no good rows are lost.
+
+84
+00:05:00,471 --> 00:05:04,754
+Clean text with Trim and Capitalize, fill
+nulls with Replace Values,
+
+85
+00:05:04,754 --> 00:05:06,833
+and remove duplicates on the key.
+
+86
+00:05:07,333 --> 00:05:10,430
+Every fix is a step that runs on every
+refresh.
+
+87
+00:05:10,930 --> 00:05:15,821
+In Lesson 11, you'll choose the right data
+types, and add conditional, custom,
+
+88
+00:05:15,821 --> 00:05:17,451
+and example based columns.
+
+89
+00:05:17,951 --> 00:05:22,769
+If this helped you, please like the video,
+share it with someone learning Power BI,
+
+90
+00:05:22,769 --> 00:05:24,743
+and subscribe for the next lesson.
+

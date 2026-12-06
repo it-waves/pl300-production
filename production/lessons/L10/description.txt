@@ -1,0 +1,42 @@
+Clean messy data and resolve import errors in Power Query, on a real SQL Server extract: change a column type and meet real errors, see the "loaded queries contained errors" warning and use View errors, fix them with Replace Errors without losing rows, then Trim and Capitalize text, replace nulls, remove duplicate orders and fix negative values. Lesson 10 of the complete PL-300 Power BI Data Analyst course (Masterclass 3: Power Query; exam skills 2.2 and 2.3).
+
+IN THIS LESSON
+• Right-click a column → Change Type → Decimal Number, and why "N/A" becomes an error
+• Close & Apply with errors: "1 of the loaded queries contained errors" → View errors → the "Errors in SalesRaw" query
+• Transform → Replace Values ▾ → Replace Errors → null: keep the rows, lose only the bad value
+• Transform → Format → Trim and Capitalize Each Word: 16 region spellings down to 5
+• Replace Values: null → Unknown
+• Home → Remove Rows → Remove Duplicates on the key column (1,997 → 1,989 rows)
+• Transform → Scientific → Absolute Value for negative units (check with the business first)
+• Applied steps: every fix runs again on every refresh
+• Exam clue words and 4 common mistakes
+
+BUILD IT YOURSELF
+1. Use the SalesRaw table from Lesson 9 and open it with Transform Data.
+2. Right-click Revenue → Change Type → Decimal Number. Check the column profile for errors.
+3. Close & Apply → View errors. Inspect the "Errors in SalesRaw" query.
+4. Back in SalesRaw: select Revenue → Transform → Replace Values ▾ → Replace Errors → null → OK.
+5. Select Region → Transform → Format → Trim, then Format → Capitalize Each Word.
+6. Region → Replace Values → Value to find: null, Replace with: Unknown.
+7. Select OrderID → Home → Remove Rows → Remove Duplicates.
+8. Select Units → Transform → Scientific → Absolute Value.
+9. Close & Apply: no errors this time.
+
+KNOWLEDGE CHECK ANSWERS
+1. A column has values with extra spaces at the end. Which transform fixes it? → Trim
+2. A type change creates errors, but the rest of each row is valid. What do you do? → Replace Errors
+3. After loading, Power BI reports errors. Where do you see the failing rows? → View errors
+4. How do you keep only one row per OrderID? → Remove Duplicates on OrderID
+
+COURSE
+PL-300 Explained: The Only Course You'll Need. Start with the course intro, then watch the lessons in order.
+Previous: Lesson 9 · Profiling data
+Next: Lesson 11 · Types and columns
+
+CHAPTERS
+{CHAPTERS}
+
+❤ If our lessons have helped you, consider buying us a coffee. Your support means more than you know and helps us keep education free. Thank you for being part of this journey!
+☕ https://ko-fi.com/devopssimplifiedhq
+
+#PL300 #PowerBI #PowerQuery #DataCleaning #DataAnalyst

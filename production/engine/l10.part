@@ -1,0 +1,107 @@
+// ===== LESSON 10 · CLEANING DATA AND IMPORT ERRORS =====
+const L10C=['Problem','Goals','Types','Load','Replace','Text','Nulls','Duplicates','Values','Steps','Exam','Mistakes','Quiz','Recap'];
+const ch10=i=>chrome(i,LBL,L10C);
+const I10=n=>`img/l10_${n}.png`;
+const FQ10=[960,560];
+
+SC.l10cold=(p,t)=>{
+ let h=BG+head('From Lesson 9','Profiling found the problems');
+ const Q=[['Missing regions','Replace Values',C.rd],['"east" · "East  "','Trim · Capitalize',C.am],['8 duplicate orders','Remove Duplicates',C.am],['Negative units','Absolute Value',C.rd],['"N/A" in Revenue','Replace Errors',C.rd]];
+ Q.forEach(([a,b,c],i)=>{const s=.3+i*.45;const fx=ap(bt(1)+.3+i*.4,.5);h+=`<div class="abs card" style="left:260px;top:${240+i*118}px;width:1400px;height:98px;padding:0 30px;display:flex;align-items:center;gap:24px;border-color:${fx>.5?C.gr+'88':c+'88'};${inn(s,.5)}">${icBox(fx>.5?'check':'alert',fx>.5?C.gr:c,52)}<span style="font:800 28px 'Inter Display';width:520px">${a}</span><svg width="60" height="30" style="opacity:${fx}"><path d="M4 15H50M38 4l12 11-12 11" stroke="${C.gr}" stroke-width="4" fill="none"/></svg><span class="chip grn" style="font-size:22px;opacity:${fx}">${b}</span></div>`});
+ h+=`<div class="abs" style="left:0;right:0;top:860px;text-align:center;${inn(bt(2),.5)}"><span class="chip" style="font-size:24px">${ic('alert',22,C.aml)} Plus: what happens when errors reach the load</span></div>`;
+ return h+ch10(0);
+};
+
+SC.l10title=(p,t)=>{
+ let h=BG+`<div class="abs" style="inset:0;background:radial-gradient(900px 500px at 50% 35%,rgba(52,211,153,.13),transparent 70%)"></div>`;
+ h+=`<div class="abs" style="left:0;right:0;top:140px;text-align:center"><div class="kick" style="${inn(.1)}">Lesson 10 · Masterclass 3: Power Query</div><div class="disp" style="font:900 84px/1.05 'Inter Display';margin-top:22px;letter-spacing:-.02em;${inn(.3,.8,30)}">Cleaning data and<br><span style="color:${C.grl}">import errors</span></div></div>`;
+ const O=[['alert','Type change → real errors',C.rd],['search','View errors · Replace Errors',C.am],['wand','Text, nulls, duplicates, values',C.gr]];
+ O.forEach(([n,l,col],i)=>{h+=`<div class="abs card" style="left:${170+i*540}px;top:500px;width:500px;height:230px;padding:32px;border-color:${col}88;${pop(bt(i+1),.6)}">${icBox(n,col,80)}<div style="font:800 30px/1.25 'Inter Display';margin-top:22px">${l}</div></div>`});
+ return h+ch10(1);
+};
+
+SC.l10exam=(p,t)=>{
+ let h=BG+head('PL-300 · skills 2.2 and 2.3','How it appears on the exam');
+ const R=[['Inconsistent text','Trim · Clean · Capitalize',C.cy,bt(1)],['Null values','Replace Values',C.am,bt(2)],['Errors after a type change','Replace Errors (keep rows)',C.gr,bt(3)],['Load errors','View errors',C.rd,bt(4)]];
+ R.forEach(([q,a,c,s],i)=>{h+=`<div class="abs card" style="left:150px;top:${250+i*150}px;width:1620px;height:124px;padding:0 36px;display:flex;align-items:center;gap:30px;border-color:${c}88;${inn(s,.5)}">${icBox('search',c,60)}<span style="font:700 29px 'Inter Display';flex:1">${q}</span><svg width="60" height="30"><path d="M4 15H50M38 4l12 11-12 11" stroke="${c}" stroke-width="4" fill="none"/></svg><span class="chip" style="font-size:24px;border-color:${c};color:${c};${pop(s+1,.4)}">${a}</span></div>`});
+ return h+ch10(10);
+};
+
+SC.l10mistakes=(p,t)=>{
+ let h=BG+head('Watch out','4 common mistakes');
+ const M=[['Removing errors from good rows','Replace Errors instead'],['Changing type before cleaning text','Clean "N/A" first'],['Remove Duplicates on the wrong column','Use the key: OrderID'],['Fixing data in the report','Fix it in Power Query']];
+ M.forEach(([m,f],i)=>{const s=bt(i+1);const fx=ap(s+2.2,.5);h+=`<div class="abs card" style="left:150px;top:${260+i*165}px;width:1620px;height:140px;padding:0 34px;display:flex;align-items:center;gap:28px;${inn(s,.5)}">
+  <span style="font:900 44px 'Inter Display';color:${C.am};width:44px">${i+1}</span>
+  <div style="display:flex;align-items:center;gap:16px;width:680px">${icBox('x',C.rd,64)}<span style="font:700 27px/1.25 'Inter Display';color:${fx>.5?C.mut:C.ink};text-decoration:${fx>.5?'line-through':'none'};text-decoration-color:${C.rd}">${m}</span></div>
+  <svg width="60" height="30" style="opacity:${fx}"><path d="M4 15H50M38 4l12 11-12 11" stroke="${C.gr}" stroke-width="4" fill="none"/></svg>
+  <div style="display:flex;align-items:center;gap:16px;opacity:${fx};transform:translateX(${(1-fx)*20}px)">${icBox('check',C.gr,64)}<span style="font:800 25px/1.25 'Inter Display';color:${C.grl}">${f}</span></div></div>`});
+ return h+ch10(11);
+};
+
+SC.l10quiz=(p,t)=>{
+ let h=BG+head('Knowledge check','Four quick questions');
+ const Q=[['Extra spaces at the end of values?','TRIM'],['Type change errors, rest of the row is valid?','REPLACE ERRORS'],['Power BI reports load errors. Where are the rows?','VIEW ERRORS'],['One row per OrderID?','REMOVE DUPLICATES']];
+ const rv=bt(6);
+ Q.forEach(([q,a],i)=>{const on=S.t>=rv+i*1.4;h+=`<div class="abs card" style="left:150px;top:${260+i*135}px;width:1620px;height:112px;padding:0 36px;display:flex;align-items:center;justify-content:space-between;border-color:${on?C.am:'rgba(120,170,240,.25)'};${inn(bt(i+1),.5)}"><div style="display:flex;gap:22px;align-items:center"><span style="font:900 40px 'Inter Display';color:${C.am}">${i+1}</span><span style="font:700 28px 'Inter Display'">${q}</span></div>${on?verdict(a,C.am,rv+i*1.4):`<span style="font:800 30px Inter;color:${C.dim}">?</span>`}</div>`});
+ h+=countdown(5,960,880);
+ return h+ch10(12);
+};
+
+SC.l10summary=(p,t)=>{
+ let h=BG+head('Recap','What you learned');
+ const R=[['alert','Types and errors','Replace Errors keeps the rows · View errors finds them',C.rd],['wand','Clean','Trim · Capitalize · Replace Values · Remove Duplicates',C.gr],['refresh','Applied steps','Every fix runs again on every refresh',C.cy]];
+ R.forEach(([n,l,d,col],i)=>{h+=`<div class="abs card" style="left:150px;top:${250+i*150}px;width:1100px;height:128px;padding:0 30px;display:flex;gap:26px;align-items:center;border-color:${col}88;${inn(bt(i+1),.5)}">${icBox(n,col,72)}<div><div style="font:800 30px 'Inter Display'">${l}</div><div style="font:600 22px Inter;color:${C.mut};margin-top:6px">${d}</div></div></div>`});
+ h+=`<div class="abs card" style="left:1300px;top:250px;width:470px;height:428px;padding:34px;border-color:${C.am};${pop(bt(4),.6)}"><div class="kick">Next · Lesson 11</div><div style="font:900 42px/1.1 'Inter Display';margin-top:16px">Types and columns</div><div style="margin-top:22px">${['Data types','Conditional','Custom','From examples'].map((w,i)=>`<span class="chip" style="font-size:20px;${pop(bt(4)+.8+i*.3,.4)}">${w}</span>`).join('')}</div></div>`;
+ h+=`<div class="abs" style="left:150px;top:740px;display:flex;gap:24px">${[['thumb','Like',C.cy],['share','Share',C.gr],['play','Subscribe',C.rd]].map(([n,l,col],i)=>`<div class="card" style="padding:20px 36px;display:flex;gap:14px;align-items:center;border-color:${col}aa;${pop(bt(5)+.6+i*1.1,.5)}">${ic(n,34,col)}<span style="font:800 32px 'Inter Display'">${l}</span></div>`).join('')}</div>`;
+ return h+ch10(13);
+};
+
+const ST10=(i,l,c)=>[1679,305+20*i,216,20,l,c||C.am,'left'];
+SC.l10types=(p,t)=>realZ('Real software','Change type: errors appear',[
+ [0,I10('a1_start'),[[1472,182,170,24,'Revenue: ABC = text',C.am,'left']],[1200,376]],
+ [bt(1),I10('b1_type_menu'),[[1518,366,242,22,'Change Type',C.cy,'left'],[1326,368,190,22,'Decimal Number',C.gr,'left']],[1200,376]],
+ [bt(2),I10('b2_revenue_errors'),[[1472,206,170,48,'Errors in red',C.rd,'left'],ST10(2,'Changed Type')],[1200,376]],
+],ch10(2),'7 × "N/A"');
+
+SC.l10load=(p,t)=>realZ('Real software','Load errors',[
+ [0,I10('b2_revenue_errors'),[[0,46,60,70,'Close & Apply',C.am,'right']],[700,376]],
+ [bt(1),I10('c1_load_errors'),[[745,512,432,28,'1 query contained errors',C.rd,'above'],[767,578,200,22,'1,997 rows loaded · 7 errors',C.am,'below']],[960,520]],
+ [bt(2),I10('c1_load_errors'),[[1100,513,75,24,'View errors',C.gr,'right']],[960,520]],
+ [mid(2,.35),I10('c2_errors_query'),[[4,203,176,24,'Errors in SalesRaw',C.rd,'right'],[197,262,1180,150,'One row per failed row',C.am,'below']],[700,376]],
+],ch10(3),'View errors');
+
+SC.l10replace=(p,t)=>realZ('Real software','Replace Errors',[
+ [0,I10('d1_replace_menu'),[[387,97,150,22,'Replace Errors',C.gr,'below']],[700,376]],
+ [bt(1),I10('d2_replace_errors_dialog'),[[641,521,230,26,'Value: null',C.cy,'right'],[1135,581,66,26,'OK',C.gr,'below']],[960,520]],
+ [bt(2),I10('d4_errors_fixed'),[[1472,206,170,48,'0% errors',C.gr,'left'],ST10(3,'Replaced Errors',C.gr)],[1200,376]],
+],ch10(4),'Rows kept');
+
+SC.l10text=(p,t)=>realZ('Real software','Trim and Capitalize',[
+ [0,I10('e1_format_menu'),[[505,182,160,24,'Region',C.am,'below'],[640,73,48,60,'Format',C.cy,'right']],[700,376]],
+ [bt(1),I10('e1_format_menu'),[[644,185,150,22,'Trim',C.gr,'right'],[644,163,150,22,'Capitalize Each Word',C.cy,'right']],[700,376]],
+ [bt(2),I10('e2_region_clean'),[[505,494,160,21,'east → East',C.gr,'right'],[299,154,600,22,'Text.Proper',C.cy,'below']],[700,376]],
+],ch10(5),'16 spellings → 5');
+
+SC.l10nulls=(p,t)=>realZ('Real software','Replace null values',[
+ [0,I10('e2_region_clean'),[[505,599,160,21,'null',C.rd,'right']],[700,376]],
+ [bt(1),I10('f2_replace_typed'),[[641,514,230,26,'Value To Find: null',C.cy,'right'],[641,566,230,26,'Replace With: Unknown',C.gr,'right']],[960,520]],
+ [bt(2),I10('f3_region_unknown'),[[505,599,160,21,'Unknown',C.gr,'right']],[700,450]],
+ [mid(2,.55),I10('f3_region_unknown'),[ST10(6,'Replaced Value',C.gr)],[1200,376]],
+],ch10(6),'Region');
+
+SC.l10dupes=(p,t)=>realZ('Real software','Remove duplicates',[
+ [0,I10('g1_remove_rows_menu'),[[214,182,160,24,'OrderID',C.am,'below'],[799,187,180,22,'Remove Duplicates',C.gr,'right']],[700,376]],
+ [bt(1),I10('g2_dupes_removed'),[[299,154,600,22,'Table.Distinct(… {"OrderID"})',C.cy,'below']],[700,376]],
+ [mid(1,.5),I10('g2_dupes_removed'),[ST10(7,'Removed Duplicates',C.gr)],[1200,376]],
+],ch10(7),'Key: OrderID');
+
+SC.l10values=(p,t)=>realZ('Real software','Fix negative values',[
+ [0,I10('h1_scientific_menu'),[[940,60,50,73,'Scientific',C.cy,'below'],[1003,128,140,22,'Absolute Value',C.gr,'right']],[700,376]],
+ [bt(1),I10('h2_units_abs'),[[299,154,600,22,'Number.Abs',C.cy,'below']],[700,376]],
+ [mid(1,.45),I10('h2_units_abs'),[ST10(8,'Calculated Absolute Value',C.gr)],[1200,376]],
+],ch10(8),'Units');
+
+SC.l10steps=(p,t)=>realZ('Real software','Applied steps',[
+ [0,I10('h2_units_abs'),[[1679,305,216,184,'Every fix is a step',C.gr,'left']],[1200,376]],
+ [bt(2),I10('i1_loaded_clean'),[[1680,170,230,40,'Loaded · no errors',C.gr,'left']],[1200,376]],
+],ch10(9),'Runs on every refresh');

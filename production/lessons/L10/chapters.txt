@@ -1,0 +1,14 @@
+0:00 Fix what profiling found
+0:22 Lesson goals
+0:38 Change type: errors appear
+1:02 Load errors and View errors
+1:30 Replace Errors without losing rows
+1:55 Trim and Capitalize text
+2:17 Replace null values
+2:32 Remove duplicates
+2:50 Fix negative values
+3:09 Applied steps run every refresh
+3:26 How this appears on PL-300
+3:50 4 common mistakes
+4:15 Knowledge check
+4:52 Recap and next lesson
