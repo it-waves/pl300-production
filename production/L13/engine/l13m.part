@@ -1,0 +1,12 @@
+
+SC.l13merge=(p,t)=>realZ('Real software','Merge queries',[
+ [0,I13('c1_merge_menu'),[[1157,51,111,22,'Merge Queries',C.am,'left'],[1159,97,170,20,'Merge Queries as New',C.gr,'left']],[1200,376]],
+ [bt(1),I13('c2_merge_dialog'),[[640,295,232,26,'First table: Sales',C.cy,'right'],[912,332,95,126,'Product',C.am,'right']],DQ13],
+ [bt(2),I13('c3_right_list'),[[640,509,232,100,'Second table: Products',C.cy,'right']],DQ13],
+ [mid(2,.5),I13('c7_merge_ready'),[[912,332,95,126,'Match',C.gr,'right'],[640,520,98,126,'Product',C.gr,'right']],DQ13],
+ [bt(3),I13('c7_merge_ready'),[[640,681,322,26,'Left Outer',C.am,'right'],[640,780,345,20,'1989 of 1989 rows match',C.gr,'right']],DQ13],
+ [bt(4),I13('c8_merged'),[[1474,182,160,20,'Products',C.cy,'left'],[1474,207,160,400,'A table in every row',C.am,'left']],[1200,376]],
+ [mid(4,.3),I13('c9_expand'),[[1620,183,16,18,'Expand',C.am,'left'],[1312,262,297,101,'Product · Category · UnitPrice · UnitCost',C.cy,'left']],[1200,376]],
+ [mid(4,.5),I13('c10_expand_unitcost'),[[1323,344,257,24,'Only UnitCost',C.gr,'left'],[1479,410,60,22,'OK',C.gr,'left']],[1200,376]],
+ [mid(4,.72),I13('c11_unitcost'),[[1474,182,160,425,'Products.UnitCost',C.gr,'left'],ST13(1,'Expanded Products',C.gr)],[1200,376]],
+],ch13(3),'Add columns');

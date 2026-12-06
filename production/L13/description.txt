@@ -1,0 +1,37 @@
+Combine queries in Power Query on real SQL Server data: Reference vs Duplicate, Merge Queries as New with a Left Outer join to bring UnitCost from Products onto every sale, the six join kinds, Append Queries as New to stack Sales and Sales2024, and Enable load to keep staging queries out of the model. Lesson 13 of the complete PL-300 Power BI Data Analyst course (Masterclass 3: Power Query; exam skills 3.7, 3.8 and 3.10).
+
+IN THIS LESSON
+• Right-click a query: Duplicate, Reference, Enable load, Include in report refresh
+• Reference (= Sales, one step) vs Duplicate (copies every step)
+• Home → Merge Queries → Merge Queries as New: matching columns, Join Kind, expand the merged table
+• The six join kinds: Left outer, Right outer, Full outer, Inner, Left anti, Right anti
+• Home → Append Queries → Append Queries as New: two tables or three or more
+• Enable load and Include in report refresh
+• Which tool to use, exam clue words and 4 common mistakes
+
+BUILD IT YOURSELF
+1. Connect to TidewellDB (localhost\SQLEXPRESS), tick Products, Sales and Sales2024 → Transform Data.
+2. Right-click Sales → Reference. Right-click Sales → Duplicate. Compare their applied steps.
+3. Select Sales → Home → Merge Queries ▾ → Merge Queries as New → select Product in Sales → second table Products → select Product → Join Kind: Left Outer → OK.
+4. Expand the Products column → keep only UnitCost → OK.
+5. Home → Append Queries ▾ → Append Queries as New → Two tables → Sales + Sales2024 → OK.
+6. Right-click Products → clear Enable load.
+
+KNOWLEDGE CHECK ANSWERS
+1. UnitCost from Products on every sale → Merge
+2. Only rows that match in both tables → Inner join
+3. Start from another query's result → Reference
+4. Keep a helper query out of the model → Clear Enable load
+
+COURSE
+PL-300 Explained: The Only Course You'll Need. Start with the course intro, then watch the lessons in order.
+Previous: Lesson 12 · Group By, pivot, unpivot, transpose and JSON
+Next: Lesson 14 · Fact and dimension tables, and keys
+
+CHAPTERS
+{CHAPTERS}
+
+❤ If our lessons have helped you, consider buying us a coffee. Your support means more than you know and helps us keep education free. Thank you for being part of this journey!
+☕ https://ko-fi.com/devopssimplifiedhq
+
+#PL300 #PowerBI #PowerQuery #DataAnalyst #MicrosoftCertified

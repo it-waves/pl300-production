@@ -1,0 +1,25 @@
+
+SC.l13refdup=(p,t)=>realZ('Real software','Reference vs duplicate',[
+ [0,I13('b1_query_menu'),[[8,203,168,24,'Right click Sales',C.cy,'right']],[700,376]],
+ [mid(0,.35),I13('b1_query_menu'),[[50,368,195,42,'Duplicate · Reference',C.gr,'right'],[50,318,195,42,'Enable load · Include in report refresh',C.am,'right']],[700,376]],
+ [bt(1),I13('b2_referenced'),[[8,255,168,24,'Sales (2)',C.cy,'right'],[299,154,200,22,'= Sales',C.gr,'below']],[700,376]],
+ [mid(1,.55),I13('b2_referenced'),[ST13(0,'Only one step: Source',C.gr)],[1200,376]],
+ [bt(2),I13('b3_duplicated'),[ST13(0,'Source'),ST13(1,'Navigation · copied steps',C.am)],[1200,376]],
+ [mid(2,.4),I13('b3_duplicated'),[[8,279,168,24,'Sales (3)',C.am,'right']],[700,376]],
+ [bt(3),I13('b3_duplicated'),[[8,255,168,48,'Reference · Duplicate',C.gr,'right']],[700,376]],
+],ch13(2),'Two ways to copy');
+
+SC.l13append=(p,t)=>realZ('Real software','Append queries',[
+ [0,I13('d1_append_menu'),[[1157,73,119,22,'Append Queries',C.am,'right'],[1159,119,170,20,'Append Queries as New',C.gr,'left']],[1200,376]],
+ [bt(1),I13('d2_append_dialog'),[[641,448,220,20,'Two tables · Three or more',C.cy,'right'],[640,511,232,26,'First table: Sales',C.cy,'right']],DQ13],
+ [mid(1,.5),I13('d3_second_list'),[[640,597,232,125,'Every query',C.am,'right']],DQ13],
+ [mid(1,.75),I13('d4_append_ready'),[[640,570,232,26,'Second table: Sales2024',C.gr,'right']],DQ13],
+ [bt(2),I13('d5_appended'),[[8,323,168,24,'Append1',C.gr,'right'],[299,154,420,22,'Table.Combine({Sales, Sales2024})',C.cy,'below']],[700,376]],
+],ch13(5),'Add rows');
+
+SC.l13load=(p,t)=>realZ('Real software','Enable load',[
+ [0,I13('e1_load_menu'),[[8,179,168,24,'Products',C.cy,'right']],[700,376]],
+ [bt(1),I13('e1_load_menu'),[[50,293,195,20,'Enable load ✓',C.am,'right']],[700,376]],
+ [bt(2),I13('e2_load_off'),[[8,179,168,24,'Italic = not loaded',C.gr,'right']],[700,376]],
+ [bt(3),I13('e1_load_menu'),[[50,315,195,20,'Include in report refresh',C.cy,'right']],[700,376]],
+],ch13(6),'Keep the model lean');

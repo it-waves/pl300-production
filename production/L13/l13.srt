@@ -1,0 +1,435 @@
+1
+00:00:00,300 --> 00:00:02,623
+This year's orders are in one table.
+
+2
+00:00:02,623 --> 00:00:04,818
+Last year's orders are in another.
+
+3
+00:00:04,818 --> 00:00:06,947
+And product costs are in a third.
+
+4
+00:00:07,447 --> 00:00:12,332
+To answer one simple question, what did each
+order cost us, you need them together.
+
+5
+00:00:12,832 --> 00:00:16,026
+In this lesson, you'll combine queries in
+Power Query,
+
+6
+00:00:16,026 --> 00:00:18,628
+and control which ones load into your model.
+
+7
+00:00:20,328 --> 00:00:22,672
+Lesson thirteen. Combine queries.
+
+8
+00:00:23,172 --> 00:00:25,466
+You'll choose between reference and
+duplicate.
+
+9
+00:00:25,966 --> 00:00:29,782
+Merge queries to add columns, and append
+queries to add rows.
+
+10
+00:00:30,282 --> 00:00:32,538
+And decide which queries load into the
+model.
+
+11
+00:00:34,238 --> 00:00:36,910
+Right click a query in the Queries pane.
+
+12
+00:00:36,910 --> 00:00:42,119
+The menu has Duplicate, Reference, Enable
+load, and Include in report refresh.
+
+13
+00:00:42,619 --> 00:00:43,753
+Choose Reference.
+
+14
+00:00:43,753 --> 00:00:47,754
+The new query has one step, and its formula
+just says Sales.
+
+15
+00:00:47,754 --> 00:00:52,622
+It starts from the result of Sales, so any
+change to Sales flows into it.
+
+16
+00:00:53,122 --> 00:00:54,513
+Now choose Duplicate.
+
+17
+00:00:54,513 --> 00:00:57,231
+The new query copies every step of Sales.
+
+18
+00:00:57,231 --> 00:00:59,683
+From now on, the two are independent.
+
+19
+00:01:00,183 --> 00:01:04,082
+Use reference to build on a query without
+repeating its steps.
+
+20
+00:01:04,082 --> 00:01:08,169
+Use duplicate when you want a separate copy
+to change on its own.
+
+21
+00:01:09,869 --> 00:01:10,567
+Now, merge.
+
+22
+00:01:10,567 --> 00:01:14,180
+With Sales selected, on the Home tab, open
+Merge Queries,
+
+23
+00:01:14,180 --> 00:01:16,209
+and choose Merge Queries as New.
+
+24
+00:01:16,709 --> 00:01:20,250
+In the top table, Sales, select the matching
+column, Product.
+
+25
+00:01:20,750 --> 00:01:23,100
+For the second table, choose Products.
+
+26
+00:01:23,100 --> 00:01:25,264
+Then select its Product column too.
+
+27
+00:01:25,264 --> 00:01:27,552
+The matching columns are highlighted.
+
+28
+00:01:28,052 --> 00:01:29,656
+Join kind is Left outer.
+
+29
+00:01:29,656 --> 00:01:33,999
+All rows from the first table, and matching
+rows from the second.
+
+30
+00:01:33,999 --> 00:01:34,667
+Choose OK.
+
+31
+00:01:35,167 --> 00:01:39,696
+The new query has a Products column, with a
+table in every row.
+
+32
+00:01:39,696 --> 00:01:43,937
+Select the expand icon, keep only Unit Cost,
+and choose OK.
+
+33
+00:01:43,937 --> 00:01:46,165
+Now every order knows its cost.
+
+34
+00:01:47,865 --> 00:01:51,070
+Merge has six join kinds, and the exam loves
+them.
+
+35
+00:01:51,570 --> 00:01:54,549
+Left outer keeps all rows from the first
+table.
+
+36
+00:01:54,549 --> 00:01:57,274
+Right outer keeps all rows from the second.
+
+37
+00:01:57,274 --> 00:01:59,555
+Full outer keeps all rows from both.
+
+38
+00:02:00,055 --> 00:02:02,889
+Inner keeps only the rows that match in both
+tables.
+
+39
+00:02:03,389 --> 00:02:07,118
+Left anti keeps rows from the first table
+with no match.
+
+40
+00:02:07,118 --> 00:02:09,782
+Right anti does the same for the second.
+
+41
+00:02:09,782 --> 00:02:12,845
+Anti joins are great for finding missing
+data.
+
+42
+00:02:14,545 --> 00:02:16,793
+Append is different. It stacks rows.
+
+43
+00:02:16,793 --> 00:02:20,165
+Open Append Queries, and choose Append
+Queries as New.
+
+44
+00:02:20,665 --> 00:02:22,920
+Choose two tables, or three or more.
+
+45
+00:02:22,920 --> 00:02:24,487
+The first table is Sales.
+
+46
+00:02:24,487 --> 00:02:27,870
+For the second table, choose Sales twenty
+twenty four.
+
+47
+00:02:28,370 --> 00:02:29,025
+Choose OK.
+
+48
+00:02:29,025 --> 00:02:32,431
+The new query holds both years, one under
+the other.
+
+49
+00:02:32,431 --> 00:02:36,098
+Columns are matched by name, so keep the
+names the same.
+
+50
+00:02:37,798 --> 00:02:41,559
+Last, data loading. Not every query belongs
+in the model.
+
+51
+00:02:42,059 --> 00:02:45,444
+Right click Products. Enable load is
+checked. Clear it.
+
+52
+00:02:45,944 --> 00:02:47,786
+The query name turns italic.
+
+53
+00:02:47,786 --> 00:02:52,654
+It still runs, and other queries can use it,
+but it won't load as a table.
+
+54
+00:02:52,654 --> 00:02:55,089
+That keeps the model small and clean.
+
+55
+00:02:55,589 --> 00:03:00,687
+Include in report refresh controls whether
+the query refreshes with the rest of the
+
+56
+00:03:00,687 --> 00:03:01,117
+report.
+
+57
+00:03:02,817 --> 00:03:04,437
+So, which one should you use?
+
+58
+00:03:04,937 --> 00:03:08,253
+Merge, to add columns from another table,
+like a lookup.
+
+59
+00:03:08,753 --> 00:03:11,852
+Append, to add rows from tables with the
+same columns.
+
+60
+00:03:12,352 --> 00:03:14,305
+Reference, to build on a query.
+
+61
+00:03:14,305 --> 00:03:16,510
+Duplicate, for an independent copy.
+
+62
+00:03:17,010 --> 00:03:20,617
+And disable load for staging queries you
+don't need in the model.
+
+63
+00:03:22,317 --> 00:03:26,083
+On the exam, these are skills three point
+seven, three point eight,
+
+64
+00:03:26,083 --> 00:03:27,208
+and three point ten.
+
+65
+00:03:27,708 --> 00:03:30,482
+Monthly files with the same columns, think
+append.
+
+66
+00:03:30,982 --> 00:03:33,568
+Add a column from a lookup table, think
+merge.
+
+67
+00:03:34,068 --> 00:03:37,576
+Find customers with no orders, think left
+anti join.
+
+68
+00:03:38,076 --> 00:03:41,966
+A helper query that shouldn't appear in the
+model, think disable load.
+
+69
+00:03:43,666 --> 00:03:44,951
+Four common mistakes.
+
+70
+00:03:45,451 --> 00:03:49,075
+One. Mixing up merge and append. Merge adds
+columns.
+
+71
+00:03:49,075 --> 00:03:50,260
+Append adds rows.
+
+72
+00:03:50,760 --> 00:03:51,020
+Two.
+
+73
+00:03:51,020 --> 00:03:55,118
+Choosing inner join, and silently losing
+rows that don't match.
+
+74
+00:03:55,618 --> 00:03:58,802
+Three. Appending tables with different
+column names.
+
+75
+00:03:58,802 --> 00:04:01,006
+You get extra columns full of nulls.
+
+76
+00:04:01,506 --> 00:04:04,338
+Four. Loading every staging query into the
+model.
+
+77
+00:04:06,038 --> 00:04:08,376
+Knowledge check. Pause and answer these
+four.
+
+78
+00:04:08,876 --> 00:04:12,325
+One. You need Unit Cost from Products on
+every sale.
+
+79
+00:04:12,325 --> 00:04:13,386
+Merge or append?
+
+80
+00:04:13,886 --> 00:04:14,141
+Two.
+
+81
+00:04:14,141 --> 00:04:17,973
+Which join kind returns only rows that match
+in both tables?
+
+82
+00:04:18,473 --> 00:04:18,847
+Three.
+
+83
+00:04:18,847 --> 00:04:22,469
+A new query should start from the result of
+another query.
+
+84
+00:04:22,469 --> 00:04:23,906
+Reference or duplicate?
+
+85
+00:04:24,406 --> 00:04:24,670
+Four.
+
+86
+00:04:24,670 --> 00:04:27,787
+How do you stop a helper query from loading
+into the model?
+
+87
+00:04:33,287 --> 00:04:36,317
+One, merge. Two, inner join. Three,
+reference.
+
+88
+00:04:36,317 --> 00:04:38,161
+And four, clear Enable load.
+
+89
+00:04:39,861 --> 00:04:40,829
+Let's recap.
+
+90
+00:04:41,329 --> 00:04:44,406
+Reference builds on a query. Duplicate
+copies it.
+
+91
+00:04:44,906 --> 00:04:48,951
+Merge adds columns, with six join kinds.
+Append adds rows.
+
+92
+00:04:49,451 --> 00:04:52,537
+Clear Enable load for queries the model
+doesn't need.
+
+93
+00:04:53,037 --> 00:04:56,555
+In Lesson 4teen, you'll shape fact and
+dimension tables,
+
+94
+00:04:56,555 --> 00:04:58,691
+and create keys for relationships.
+
+95
+00:04:59,191 --> 00:05:04,009
+If this helped you, please like the video,
+share it with someone learning Power BI,
+
+96
+00:05:04,009 --> 00:05:05,983
+and subscribe for the next lesson.
+

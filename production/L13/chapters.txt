@@ -1,0 +1,12 @@
+0:00 Data in three tables
+0:20 Lesson goals
+0:33 Reference vs duplicate
+1:09 Merge queries
+1:47 The six join kinds
+2:14 Append queries
+2:37 Enable load
+3:02 Which one to use
+3:22 How this appears on PL-300
+3:43 4 common mistakes
+4:05 Knowledge check
+4:39 Recap and next lesson
