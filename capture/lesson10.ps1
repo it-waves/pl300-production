@@ -52,7 +52,7 @@ $raw | Out-File 'C:\Tidewell\raw.sql' -Encoding ascii
 # ===== Power BI Desktop
 StartDesktop
 "version: $((Get-Item 'C:\Program Files\Microsoft Power BI Desktop\bin\PBIDesktop.exe').VersionInfo.ProductVersion)"
-$rec = Rec 'l10_capture' 1500
+$rec = Rec 'l10_capture' 1800
 Start-Sleep 2
 [U]::Click(328, 186); Start-Sleep 30
 [U]::Click(640, 33); Start-Sleep 2
@@ -99,39 +99,33 @@ Header 'Revenue'; Start-Sleep 3
 $c=FindByName 'Revenue' 4; $r=$c.Current.BoundingRectangle; $hx=[int]($r.X+$r.Width/2); $hy=[int]($r.Y+$r.Height/2)
 [U]::SetCursorPos($hx,$hy); Start-Sleep 1; [U]::mouse_event(8,0,0,0,0); [U]::mouse_event(16,0,0,0,0); Start-Sleep 2
 Shot 'b1_context_menu'
-DumpNames 'names_context.txt'
 ClickMenu 'Change Type' $true | Out-Null; Start-Sleep 2
 Shot 'b1_type_menu'
-DumpNames 'names_type_menu.txt'
 ClickMenu 'Decimal Number' | Out-Null
 Start-Sleep 10
 Away; Shot 'b2_revenue_errors'
-DumpNames 'names_rev_errors.txt'
 
 # --- 2. Close & Apply with errors
 ClickAny @('Home') 3 | Out-Null; Start-Sleep 2
 ClickAny @('Close & Apply','Close &Apply') 6; Start-Sleep 30
 Away; Shot 'c1_load_errors'
-DumpNames 'names_load_errors.txt'
 if (-not (ClickAny @('View errors') 8)) { ClickAny @('Transform data') 5 | Out-Null }; Start-Sleep 20
 $pq = FindByName 'Untitled - Power Query Editor' 10
 if ($pq) { try { $wp=$pq.GetCurrentPattern([System.Windows.Automation.WindowPattern]::Pattern); $wp.SetWindowVisualState([System.Windows.Automation.WindowVisualState]::Maximized) } catch {} }
 Start-Sleep 5; Away; Shot 'c2_errors_query'
-DumpNames 'names_errors_query.txt'
+ClickAny @('View') 4 | Out-Null; Start-Sleep 2; ClickAny @('Column profile') 4 | Out-Null; Start-Sleep 3
+[U]::Click(286,1011); Start-Sleep 2; [U]::Click(286,1018); Start-Sleep 12
 
 # --- 3. Replace Errors on Revenue
 ClickAny @('SalesRaw') 4 | Out-Null; Start-Sleep 4
 Header 'Revenue'; Start-Sleep 3
 ClickAny @('Transform') 4 | Out-Null; Start-Sleep 2
 Away; Shot 'd0_transform_tab'
-DumpNames 'names_transform_tab.txt'
 $rv = FindByName 'Replace Values' 3
 if ($rv) { $r=$rv.Current.BoundingRectangle; [U]::Click([int]($r.X+$r.Width-8),[int]($r.Y+$r.Height/2)) }
 Start-Sleep 2; Away; Shot 'd1_replace_menu'
-DumpNames 'names_replace_menu.txt'
 ClickMenu 'Replace Errors' | Out-Null; Start-Sleep 3
 Away; Shot 'd2_replace_errors_dialog'
-DumpNames 'names_replace_errors.txt'
 Keys 'null'; Start-Sleep 1; Away; Shot 'd3_typed'
 ClickNamedAfter 'OK' 300 900 | Out-Null; Start-Sleep 8
 Away; Shot 'd4_errors_fixed'
@@ -141,7 +135,6 @@ Header 'Region'; Start-Sleep 3
 $fm = FindByName 'Format' 3
 if ($fm) { ClickEl $fm } ; Start-Sleep 2
 Away; Shot 'e1_format_menu'
-DumpNames 'names_format_menu.txt'
 ClickMenu 'Trim' | Out-Null; Start-Sleep 6
 $fm = FindByName 'Format' 3; if ($fm) { ClickEl $fm }; Start-Sleep 2
 ClickMenu 'Capitalize Each Word' | Out-Null; Start-Sleep 8
@@ -151,7 +144,6 @@ Away; Shot 'e2_region_clean'
 $rv = FindByName 'Replace Values' 3
 if ($rv) { ClickEl $rv }; Start-Sleep 3
 Away; Shot 'f1_replace_dialog'
-DumpNames 'names_replace_dialog.txt'
 Keys 'null'; Keys '{TAB}'; Start-Sleep 1; Keys 'Unknown'; Start-Sleep 1
 Away; Shot 'f2_replace_typed'
 ClickNamedAfter 'OK' 300 900 | Out-Null; Start-Sleep 8
@@ -163,7 +155,6 @@ Header 'OrderID'; Start-Sleep 3
 $rr = FindByName 'Remove Rows' 3
 if ($rr) { ClickEl $rr }; Start-Sleep 2
 Away; Shot 'g1_remove_rows_menu'
-DumpNames 'names_remove_rows.txt'
 ClickMenu 'Remove Duplicates' | Out-Null; Start-Sleep 8
 Away; Shot 'g2_dupes_removed'
 
@@ -172,16 +163,13 @@ Header 'Units'; Start-Sleep 3
 ClickAny @('Transform') 4 | Out-Null; Start-Sleep 2
 $sc = FindByName 'Scientific' 3; if ($sc) { ClickEl $sc }; Start-Sleep 2
 Away; Shot 'h1_scientific_menu'
-DumpNames 'names_scientific.txt'
 ClickMenu 'Absolute Value' | Out-Null; Start-Sleep 8
 Away; Shot 'h2_units_abs'
-DumpNames 'names_final_steps.txt'
 
 # --- 8. Close & Apply again
 ClickAny @('Home') 3 | Out-Null; Start-Sleep 2
 ClickAny @('Close & Apply','Close &Apply') 6; Start-Sleep 35
 Away; Shot 'i1_loaded_clean'
-DumpNames 'names_loaded_clean.txt'
 
 $rec.WaitForExit(5000) | Out-Null
 Stop-Transcript
