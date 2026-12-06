@@ -104,10 +104,13 @@ DumpNames 'names_add_column.txt'
 ClickAny @('Conditional Column') 4 | Out-Null; Start-Sleep 4
 Away; Shot 'c2_conditional_dialog'
 [U]::Click(570,436); Start-Sleep 1; Keys '^a'; Keys 'Order Size'; Start-Sleep 1
-[U]::Click(574,500); Start-Sleep 2; Shot 'c3_colname_list'
-if (-not (ClickNamedAfter 'Units' 500 520)) { Keys 'Units{ENTER}' }; Start-Sleep 2
-[U]::Click(716,500); Start-Sleep 2; Shot 'c4_operator_list'
-if (-not (ClickNamedAfter 'is greater than or equal to' 500 650)) { DumpNames 'names_operator.txt'; Keys '{ESC}' }; Start-Sleep 2
+Keys '{TAB}'; Start-Sleep 1; Keys '%{DOWN}'; Start-Sleep 2; Shot 'c3_colname_list'
+Keys 'Units'; Start-Sleep 1; Keys '{ENTER}'; Start-Sleep 2
+Shot 'c3b_units_set'
+Keys '{TAB}'; Start-Sleep 1; Keys '%{DOWN}'; Start-Sleep 2; Shot 'c4_operator_list'
+DumpNames 'names_operator.txt'
+Keys 'is greater than or equal to'; Start-Sleep 1; Keys '{ENTER}'; Start-Sleep 2
+Shot 'c4b_operator_set'
 [U]::Click(910,500); Start-Sleep 1; Keys '4'; Start-Sleep 1
 [U]::Click(1180,500); Start-Sleep 1; Keys 'Bulk'; Start-Sleep 1
 [U]::Click(660,624); Start-Sleep 1; Keys 'Single'; Start-Sleep 1
@@ -118,7 +121,7 @@ ClickAny @('Add Column') 4 | Out-Null; Start-Sleep 2
 ClickAny @('Custom Column') 4 | Out-Null; Start-Sleep 4
 Away; Shot 'd1_custom_dialog'
 [U]::Click(850,416); Start-Sleep 1; Keys '^a'; Keys 'Revenue Check'; Start-Sleep 1
-[U]::Click(850,520); Start-Sleep 1; Keys '^a'; Keys (Lit '= [Units] * [UnitPrice]'); Start-Sleep 2
+[U]::Click(850,520); Start-Sleep 1; Keys '^a'; Keys (Lit '[Units] * [UnitPrice]'); Start-Sleep 2
 Away; Shot 'd2_custom_filled'
 ClickNamedAfter 'OK' 600 1050 | Out-Null; Start-Sleep 8
 Away; Shot 'd3_revenue_check'
