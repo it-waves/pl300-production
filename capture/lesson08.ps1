@@ -119,13 +119,13 @@ Start-Sleep 2
 [U]::Click(839,517); Start-Sleep 2
 Away; Shot 'g5_input_type'
 DumpNames 'names_input_type.txt'
-if (-not (ClickNamedAfter 'Parameter' 520 600)) { Keys '{ESC}' }
+[U]::Click(902,565)
 Start-Sleep 2
 Away; Shot 'g6_param_mode'
 [U]::Click(945,517); Start-Sleep 2
 Away; Shot 'g7_param_list'
 DumpNames 'names_param_list.txt'
-if (-not (ClickNamedAfter 'StartDate' 520 850)) { Keys '{ESC}' }
+Keys '{DOWN}'; Start-Sleep 1; Keys '{ENTER}'
 Start-Sleep 2
 Away; Shot 'g8_filter_ready'
 ClickNamedAfter 'OK' 600 1100 | Out-Null; Start-Sleep 10
