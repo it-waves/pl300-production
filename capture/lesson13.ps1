@@ -154,12 +154,13 @@ ClickNamedAfter 'OK' 700 1100 | Out-Null; Start-Sleep 10
 [U]::SetCursorPos(900,600); Start-Sleep 1
 foreach ($k in 1..12) { [U]::mouse_event(0x1000,0,0,480,0); Start-Sleep -Milliseconds 150 }
 Start-Sleep 2; Away; Shot 'c8_merged'
-HeaderIcon 'Products' | Out-Null; Start-Sleep 3
+if (-not (HeaderIcon 'Products')) { [U]::Click(1620,192) }; Start-Sleep 3
 Away; Shot 'c9_expand'
 ClickNamedAfter '(Select All Columns)' 150 | Out-Null; Start-Sleep 1
 ClickNamedAfter 'UnitCost' 150 | Out-Null; Start-Sleep 1
 Away; Shot 'c10_expand_unitcost'
-ClickNamedAfter 'OK' 150 300 | Out-Null; Start-Sleep 8
+DumpNames 'names_expand.txt'
+ClickNamedAfter 'OK' 150 1000 | Out-Null; Start-Sleep 8
 Away; Shot 'c11_unitcost'
 DumpNames 'names_merged.txt'
 # --- append
