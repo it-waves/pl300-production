@@ -251,18 +251,17 @@ Keys '{ENTER}'; Start-Sleep 8
 Away; Shot 'x1_error'
 DumpNames 'n_error.txt'
 [U]::Click(700,178); Start-Sleep 1; Keys '^a'; Start-Sleep 1
-Keys (Lit 'Bad Revenue = SUMX(Sales, Sales[Units] * Sales[UnitPrice])'); Start-Sleep 2
+Keys (Lit 'Revenue SUMX = SUMX(Sales, Sales[Units] * Sales[UnitPrice])'); Start-Sleep 2
 Away; Shot 'x2_sumx_typed'
 Keys '{ENTER}'; Start-Sleep 8
 DumpNames 'n_sumx.txt'
-ClickAny @('Rename') 2 | Out-Null
 Away; Shot 'x3_sumx_done'
 # 4. more iterators
 NewM 'Gross Margin = SUMX(Sales, Sales[Units] * (Sales[UnitPrice] - RELATED(Products[UnitCost])))' 'Currency' 'g1'
 NewM 'Avg Line Value = AVERAGEX(Sales, Sales[Units] * Sales[UnitPrice])' 'Currency' 'g2'
 [U]::Click(250,330); Start-Sleep 3
 Chk 'Total Revenue' | Out-Null; Start-Sleep 6
-Chk 'Bad Revenue' | Out-Null; Start-Sleep 6
+Chk 'Revenue SUMX' | Out-Null; Start-Sleep 6
 Away; Shot 'v1_sum_vs_sumx'
 Chk 'Gross Margin' | Out-Null; Start-Sleep 6
 Away; Shot 'v2_margin'
