@@ -1,0 +1,11 @@
+0:00 One flat table
+0:20 Lesson goals
+0:34 Facts, dimensions and the star schema
+1:03 Build a product dimension
+1:27 Add a surrogate key
+1:49 Build the fact table
+2:22 Primary, foreign, natural, surrogate keys
+2:50 How this appears on PL-300
+3:09 4 common mistakes
+3:29 Knowledge check
+4:00 Recap and next lesson

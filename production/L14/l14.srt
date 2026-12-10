@@ -1,0 +1,360 @@
+1
+00:00:00,300 --> 00:00:02,279
+Here's one flat Sales table.
+
+2
+00:00:02,279 --> 00:00:07,369
+Every row repeats the product name and the
+category, nearly 2,000 times.
+
+3
+00:00:07,869 --> 00:00:11,464
+It works, but it's big, slow to filter, and
+easy to get wrong.
+
+4
+00:00:11,965 --> 00:00:14,523
+Power BI works best with a star schema.
+
+5
+00:00:14,523 --> 00:00:18,458
+Facts in the middle, dimensions around them,
+joined by keys.
+
+6
+00:00:18,458 --> 00:00:19,507
+Let's build one.
+
+7
+00:00:21,207 --> 00:00:24,645
+Lesson fourteen. Fact and dimension tables,
+and keys.
+
+8
+00:00:25,145 --> 00:00:28,170
+You'll learn what a fact table and a
+dimension table are.
+
+9
+00:00:28,670 --> 00:00:31,085
+Build a product dimension from the flat
+table.
+
+10
+00:00:31,585 --> 00:00:33,280
+And create a key that joins them.
+
+11
+00:00:34,980 --> 00:00:38,283
+A fact table stores events, the things you
+measure.
+
+12
+00:00:38,283 --> 00:00:42,039
+Each row is one sale, with numbers like
+units and revenue.
+
+13
+00:00:42,539 --> 00:00:45,184
+Dimension tables describe those events.
+
+14
+00:00:45,184 --> 00:00:47,016
+Who, what, where, and when.
+
+15
+00:00:47,016 --> 00:00:49,457
+Product, customer, region, and date.
+
+16
+00:00:49,957 --> 00:00:52,918
+The fact table holds a key for each
+dimension.
+
+17
+00:00:52,918 --> 00:00:54,785
+Relationships use those keys.
+
+18
+00:00:54,785 --> 00:00:57,874
+One row in the dimension, many rows in the
+fact.
+
+19
+00:00:58,374 --> 00:01:01,860
+Facts are long and narrow. Dimensions are
+short and wide.
+
+20
+00:01:03,560 --> 00:01:06,978
+Start from Sales. Right click it, and choose
+Reference.
+
+21
+00:01:06,978 --> 00:01:09,091
+Rename the new query, Dim Product.
+
+22
+00:01:09,591 --> 00:01:12,235
+On the Home tab, choose Choose Columns.
+
+23
+00:01:12,235 --> 00:01:15,828
+Clear Select All, and keep only Product and
+Category.
+
+24
+00:01:15,828 --> 00:01:16,506
+Choose OK.
+
+25
+00:01:17,006 --> 00:01:21,061
+Right click the Product header, and choose
+Remove Duplicates.
+
+26
+00:01:21,061 --> 00:01:23,189
+Now there's one row per product.
+
+27
+00:01:23,189 --> 00:01:25,781
+Thirteen rows, instead of nearly 2,000.
+
+28
+00:01:27,481 --> 00:01:29,853
+Every dimension needs a unique key.
+
+29
+00:01:29,853 --> 00:01:33,918
+On the Add Column tab, open Index Column,
+and choose From 1.
+
+30
+00:01:34,418 --> 00:01:38,273
+Each product gets a number. Rename the
+column Product Key.
+
+31
+00:01:38,273 --> 00:01:39,869
+This is a surrogate key.
+
+32
+00:01:39,869 --> 00:01:44,522
+A simple whole number that never changes,
+even if a product name does.
+
+33
+00:01:45,022 --> 00:01:47,754
+Whole number keys are small, and fast to
+join.
+
+34
+00:01:49,454 --> 00:01:50,679
+Now the fact table.
+
+35
+00:01:50,679 --> 00:01:55,063
+Right click Sales again, choose Reference,
+and rename it Fact Sales.
+
+36
+00:01:55,063 --> 00:01:57,126
+Both new queries build on Sales.
+
+37
+00:01:57,626 --> 00:02:02,258
+On the Home tab, choose Merge Queries, and
+match Product with Dim Product.
+
+38
+00:02:02,258 --> 00:02:05,326
+Expand the new column, and keep only Product
+Key.
+
+39
+00:02:05,826 --> 00:02:08,847
+Then remove Product and Category from Fact
+Sales.
+
+40
+00:02:08,847 --> 00:02:10,882
+They belong in the dimension now.
+
+41
+00:02:11,382 --> 00:02:13,879
+Finally, clear Enable load on Sales.
+
+42
+00:02:13,879 --> 00:02:15,683
+It's only a staging query.
+
+43
+00:02:15,683 --> 00:02:20,609
+The model gets one fact table and one
+dimension, joined by Product Key.
+
+44
+00:02:22,309 --> 00:02:24,055
+A few key words for the exam.
+
+45
+00:02:24,555 --> 00:02:29,025
+A primary key is unique in its table, like
+Product Key in Dim Product.
+
+46
+00:02:29,525 --> 00:02:33,476
+A foreign key is the same column in the fact
+table, where it repeats.
+
+47
+00:02:33,976 --> 00:02:37,557
+A natural key comes from the source, like a
+product code.
+
+48
+00:02:37,557 --> 00:02:40,635
+A surrogate key is one you create, like an
+index.
+
+49
+00:02:41,135 --> 00:02:44,337
+And a composite key uses more than one
+column.
+
+50
+00:02:44,337 --> 00:02:49,488
+Power BI relationships need a single column,
+so merge them into one first.
+
+51
+00:02:51,188 --> 00:02:55,014
+On the exam, these are skills three point
+six and three point nine.
+
+52
+00:02:55,514 --> 00:02:59,594
+Descriptive attributes repeated on every
+row, think dimension table.
+
+53
+00:03:00,094 --> 00:03:02,823
+A table of numeric events, think fact table.
+
+54
+00:03:03,323 --> 00:03:06,397
+A relationship needs a unique column, think
+key.
+
+55
+00:03:06,397 --> 00:03:08,447
+Create one with an index column.
+
+56
+00:03:10,147 --> 00:03:11,433
+Four common mistakes.
+
+57
+00:03:11,933 --> 00:03:13,992
+One. Keeping one huge flat table.
+
+58
+00:03:13,992 --> 00:03:15,740
+Split it into a star schema.
+
+59
+00:03:16,240 --> 00:03:18,713
+Two. A dimension key that isn't unique.
+
+60
+00:03:18,713 --> 00:03:20,235
+Remove duplicates first.
+
+61
+00:03:20,735 --> 00:03:23,160
+Three. Text keys where a whole number would
+do.
+
+62
+00:03:23,660 --> 00:03:26,387
+Four. Composite keys left as two columns.
+
+63
+00:03:26,387 --> 00:03:27,850
+Combine them into one.
+
+64
+00:03:29,550 --> 00:03:31,888
+Knowledge check. Pause and answer these
+four.
+
+65
+00:03:32,388 --> 00:03:35,680
+One. Which table type stores numeric events,
+like sales?
+
+66
+00:03:36,180 --> 00:03:39,408
+Two. Which transform makes each product
+appear only once?
+
+67
+00:03:39,908 --> 00:03:42,885
+Three. How do you create a surrogate key in
+Power Query?
+
+68
+00:03:43,385 --> 00:03:46,668
+Four. A key that's unique in its own table
+is called what?
+
+69
+00:03:52,168 --> 00:03:55,248
+One, a fact table. Two, remove duplicates.
+
+70
+00:03:55,248 --> 00:03:59,062
+Three, add an index column. And four, a
+primary key.
+
+71
+00:04:00,762 --> 00:04:01,730
+Let's recap.
+
+72
+00:04:02,230 --> 00:04:06,089
+Facts hold events and numbers. Dimensions
+hold descriptions.
+
+73
+00:04:06,589 --> 00:04:11,171
+Build a dimension with reference, choose
+columns, and remove duplicates.
+
+74
+00:04:11,171 --> 00:04:13,144
+Add an index column as its key.
+
+75
+00:04:13,644 --> 00:04:17,689
+Merge the key into the fact table, and
+remove the descriptive columns.
+
+76
+00:04:18,189 --> 00:04:20,310
+Next, we start Masterclass four.
+
+77
+00:04:20,310 --> 00:04:25,148
+Modeling the data, with relationships,
+cardinality, and filter direction.
+
+78
+00:04:25,648 --> 00:04:30,466
+If this helped you, please like the video,
+share it with someone learning Power BI,
+
+79
+00:04:30,466 --> 00:04:32,440
+and subscribe for the next lesson.
+

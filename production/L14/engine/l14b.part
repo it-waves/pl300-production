@@ -1,0 +1,28 @@
+
+SC.l14dim=(p,t)=>realZ('Real software','Build a product dimension',[
+ [0,I14('b1_dim_ref'),[[8,203,168,24,'Reference → DimProduct',C.cy,'right'],[299,154,200,22,'= Sales',C.gr,'right']],[700,376]],
+ [bt(1),I14('b1_dim_ref'),[[628,51,60,66,'Choose Columns',C.am,'right']],[700,376]],
+ [mid(1,.35),I14('b2_choose_dialog'),[[820,330,200,150,'All columns',C.cy,'right']],DQ14],
+ [mid(1,.65),I14('b3_choose_picked'),[[820,410,150,32,'Category · Product',C.gr,'right'],[960,773,66,26,'OK',C.gr,'right']],DQ14],
+ [bt(2),I14('b5_header_menu'),[[418,316,240,22,'Remove Duplicates',C.am,'right']],[700,376]],
+ [mid(2,.45),I14('b6_distinct'),[[184,207,350,260,'13 rows · one per product',C.gr,'right']],[700,376]],
+ [mid(2,.75),I14('b6_distinct'),[ST14(2,'Removed Duplicates',C.gr)],[1200,376]],
+],ch14(3),'DimProduct');
+
+SC.l14key=(p,t)=>realZ('Real software','Add a surrogate key',[
+ [0,I14('b7_index_menu'),[[206,73,107,22,'Index Column',C.am,'right'],[208,119,80,20,'From 1',C.gr,'right']],[700,376]],
+ [bt(1),I14('b9_productkey'),[[534,182,160,285,'ProductKey 1 … 13',C.gr,'right']],[700,376]],
+ [mid(1,.5),I14('b9_productkey'),[ST14(4,'Renamed Columns',C.gr)],[1200,376]],
+ [bt(2),I14('b8_index'),[[299,154,700,22,'Table.AddIndexColumn … Int64.Type',C.cy,'below']],[700,376]],
+],ch14(4),'Whole number key');
+
+SC.l14fact=(p,t)=>realZ('Real software','Build the fact table',[
+ [0,I14('c0_fact_ref'),[[8,227,168,24,'Reference → FactSales',C.cy,'right'],[299,154,200,22,'= Sales',C.gr,'right']],[700,376]],
+ [bt(1),I14('c2_merge_ready'),[[912,322,95,105,'Product',C.am,'right'],[640,480,232,26,'DimProduct',C.cy,'right'],[710,517,97,105,'Product',C.am,'right']],DQ14],
+ [mid(1,.55),I14('c4_expand_key'),[[1318,322,200,22,'ProductKey only',C.gr,'left'],[1308,368,250,22,'No prefix',C.cy,'left']],[1200,376]],
+ [mid(1,.8),I14('c5_key_added'),[[1473,182,160,425,'ProductKey',C.gr,'left']],[1200,376]],
+ [bt(2),I14('c6_fact'),[[299,154,620,22,'Table.RemoveColumns … {"Product", "Category"}',C.cy,'below'],[1357,182,160,425,'Key + numbers',C.gr,'left']],[960,376]],
+ [bt(3),I14('c7_sales_menu'),[[48,293,190,20,'Enable load',C.am,'right']],[700,376]],
+ [mid(3,.45),I14('c8_final'),[[8,179,168,24,'Sales: staging only',C.mut,'right']],[700,376]],
+ [mid(3,.72),I14('c8_final'),[[8,203,168,48,'DimProduct · FactSales',C.gr,'right']],[700,376]],
+],ch14(5),'FactSales');

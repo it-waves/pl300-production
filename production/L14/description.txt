@@ -1,0 +1,38 @@
+Turn one flat Sales table into a star schema in Power Query on real SQL Server data: build DimProduct with Reference, Choose Columns and Remove Duplicates, add a surrogate ProductKey with Index Column, then build FactSales by merging the key in and removing the descriptive columns. Lesson 14 of the complete PL-300 Power BI Data Analyst course (Masterclass 3: Power Query; exam skills 3.6 and 3.9).
+
+IN THIS LESSON
+• Fact tables vs dimension tables, and the star schema
+• Reference Sales → rename DimProduct → Choose Columns (Category, Product) → Remove Duplicates
+• Add Column → Index Column → From 1 → rename ProductKey (a surrogate key)
+• Reference Sales → FactSales → Merge Queries with DimProduct → expand ProductKey only
+• Remove Product and Category from the fact table; clear Enable load on the staging query
+• Primary, foreign, natural, surrogate and composite keys
+• Exam clue words and 4 common mistakes
+
+BUILD IT YOURSELF
+1. Connect to TidewellDB (localhost\SQLEXPRESS), tick Sales → Transform Data.
+2. Right-click Sales → Reference → rename DimProduct → Home → Choose Columns → keep Category and Product → OK.
+3. Right-click the Product header → Remove Duplicates.
+4. Add Column → Index Column ▾ → From 1 → rename Index to ProductKey.
+5. Right-click Sales → Reference → rename FactSales → Home → Merge Queries → Product ↔ DimProduct Product → Left Outer → OK.
+6. Expand DimProduct → keep only ProductKey, clear "Use original column name as prefix" → OK.
+7. Remove Product and Category from FactSales. Right-click Sales → clear Enable load.
+
+KNOWLEDGE CHECK ANSWERS
+1. Stores numeric events like sales → Fact table
+2. Each product appears only once → Remove duplicates
+3. Create a surrogate key → Add an index column
+4. Unique in its own table → Primary key
+
+COURSE
+PL-300 Explained: The Only Course You'll Need. Start with the course intro, then watch the lessons in order.
+Previous: Lesson 13 · Merge vs append, join kinds, reference vs duplicate
+Next: Lesson 15 · Relationships, cardinality and filter direction (Masterclass 4: Model the data)
+
+CHAPTERS
+{CHAPTERS}
+
+❤ If our lessons have helped you, consider buying us a coffee. Your support means more than you know and helps us keep education free. Thank you for being part of this journey!
+☕ https://ko-fi.com/devopssimplifiedhq
+
+#PL300 #PowerBI #PowerQuery #DataAnalyst #MicrosoftCertified

@@ -1,0 +1,81 @@
+// ===== LESSON 14 · FACTS, DIMENSIONS AND KEYS =====
+const L14C=['Problem','Goals','Star','Dimension','Key','Fact','Key types','Exam','Mistakes','Quiz','Recap'];
+const ch14=i=>chrome(i,LBL,L14C);
+const I14=n=>`img/l14_${n}.png`;
+const DQ14=[960,520];
+const ST14=(i,l,c)=>[1679,305+20*i,216,20,l,c||C.am,'left'];
+
+SC.l14cold=(p,t)=>{
+ let h=BG+head('Tidewell','One flat table');
+ const rows=[['10001','Water Filter','Accessories','1','49'],['10002','Trailhead 2P Tent','Tents','5','945'],['10003','Trail Runner','Footwear','5','645'],['10004','Trail Runner','Footwear','1','129'],['10005','Ridge 35L Pack','Backpacks','4','476'],['10006','Trail Runner','Footwear','2','258']];
+ const hd=['OrderID','Product','Category','Units','Revenue'];
+ h+=`<div class="abs card" style="left:260px;top:240px;width:1400px;padding:22px;${inn(.2,.5)}"><div style="display:grid;grid-template-columns:150px 1fr 260px 120px 140px;gap:6px">`+hd.map(x=>`<div style="font:800 22px Inter;color:${C.cyl};padding:8px 12px;background:rgba(76,201,240,.12);border-radius:8px">${x}</div>`).join('')+rows.map((r,ri)=>r.map((v,ci)=>{const rep=(ci==1||ci==2)&&S.t>bt(0)+1.5;const hl=rep&&(v=='Trail Runner'||v=='Footwear');return `<div style="font:600 22px 'DejaVu Sans Mono';padding:8px 12px;border-radius:8px;background:${hl?'rgba(251,191,36,.22)':'rgba(255,255,255,.04)'};color:${hl?C.aml:C.ink};transition:none">${v}</div>`}).join('')).join('')+`</div></div>`;
+ h+=`<div class="abs" style="left:0;right:0;top:720px;text-align:center;${inn(bt(1),.5)}"><span class="chip" style="font-size:26px;border-color:${C.rd};color:#fecaca">${ic('alert',22,'#fecaca')} Big · slow to filter · easy to get wrong</span></div>`;
+ h+=`<div class="abs" style="left:0;right:0;top:810px;text-align:center;${inn(bt(2),.5)}"><span class="chip" style="font-size:26px;border-color:${C.gr};color:${C.grl}">${ic('target',22,C.grl)} Build a star schema</span></div>`;
+ return h+ch14(0);
+};
+
+SC.l14title=(p,t)=>{
+ let h=BG+`<div class="abs" style="inset:0;background:radial-gradient(900px 500px at 50% 35%,rgba(251,191,36,.12),transparent 70%)"></div>`;
+ h+=`<div class="abs" style="left:0;right:0;top:140px;text-align:center"><div class="kick" style="${inn(.1)}">Lesson 14 · Masterclass 3: Power Query</div><div class="disp" style="font:900 84px/1.05 'Inter Display';margin-top:22px;letter-spacing:-.02em;${inn(.3,.8,30)}">Facts, dimensions<br><span style="color:${C.aml}">and keys</span></div></div>`;
+ const O=[['table','Fact vs dimension',C.cy],['layers','Build a dimension',C.gr],['key','Create a key',C.am]];
+ O.forEach(([n,l,col],i)=>{h+=`<div class="abs card" style="left:${170+i*540}px;top:500px;width:500px;height:230px;padding:32px;border-color:${col}88;${pop(bt(i+1),.6)}">${icBox(n,col,80)}<div style="font:800 30px/1.25 'Inter Display';margin-top:22px">${l}</div></div>`});
+ return h+ch14(1);
+};
+
+SC.l14star=(p,t)=>{
+ let h=BG+head('Data modeling','The star schema');
+ const cx=960,cy=560;
+ const D=[['Product','box',-430,-170],['Customer','users',430,-170],['Region','globe',-430,170],['Date','clock',430,170]];
+ const showD=ap(bt(1),.6), showK=ap(bt(2),.6);
+ let svg=`<svg class="abs" style="left:0;top:0" width="1920" height="1080">`;
+ D.forEach(([n,ico,dx,dy],i)=>{const x2=cx+dx*.62,y2=cy+dy*.62;svg+=`<line x1="${cx}" y1="${cy}" x2="${cx+dx}" y2="${cy+dy}" stroke="${C.am}" stroke-width="4" stroke-dasharray="10 8" opacity="${showK}"/>`;
+  svg+=`<text x="${cx+dx*.5}" y="${cy+dy*.5-12}" fill="${C.aml}" font-size="22" font-weight="800" font-family="Inter" text-anchor="middle" opacity="${showK}">1 → *</text>`;});
+ svg+='</svg>';h+=svg;
+ h+=`<div class="abs card" style="left:${cx-220}px;top:${cy-130}px;width:440px;height:260px;padding:26px;border-color:${C.cy};${pop(bt(0)+.2,.6)}"><div style="display:flex;gap:14px;align-items:center">${icBox('table',C.cy,56)}<div style="font:900 34px 'Inter Display';color:${C.cyl}">FactSales</div></div><div style="font:600 22px/1.6 'DejaVu Sans Mono';margin-top:14px;color:${C.ink}">ProductKey · CustomerKey<br>OrderDate · Units · Revenue</div><div style="font:700 20px Inter;color:${C.mut};margin-top:8px">Long and narrow · events</div></div>`;
+ D.forEach(([n,ico,dx,dy],i)=>{h+=`<div class="abs card" style="left:${cx+dx-170}px;top:${cy+dy-70}px;width:340px;height:140px;padding:22px;border-color:${C.gr}88;opacity:${showD};transform:scale(${.9+.1*showD})"><div style="display:flex;gap:14px;align-items:center">${icBox(ico,C.gr,52)}<div><div style="font:900 28px 'Inter Display';color:${C.grl}">Dim${n}</div><div style="font:600 19px Inter;color:${C.mut}">Short and wide</div></div></div></div>`});
+ return h+ch14(2);
+};
+
+SC.l14keys=(p,t)=>{
+ let h=BG+head('Vocabulary','Key types');
+ const K=[['Primary key','Unique in its own table','ProductKey in DimProduct',C.gr],['Foreign key','Repeats in the fact table','ProductKey in FactSales',C.cy],['Natural vs surrogate','From the source · created by you','Product code · Index column',C.am],['Composite key','More than one column','Combine into one first',C.pu]];
+ K.forEach(([a,b,c,col],i)=>{h+=`<div class="abs card" style="left:${150+(i%2)*820}px;top:${250+Math.floor(i/2)*290}px;width:780px;height:250px;padding:30px;border-color:${col}88;${pop(bt(i+1),.5)}">${icBox('key',col,60)}<div style="font:900 32px 'Inter Display';color:${col};margin-top:14px">${a}</div><div style="font:700 25px Inter;margin-top:8px">${b}</div><div style="font:600 22px 'DejaVu Sans Mono';color:${C.mut};margin-top:8px">${c}</div></div>`});
+ return h+ch14(6);
+};
+
+SC.l14exam=(p,t)=>{
+ let h=BG+head('PL-300 · skills 3.6 and 3.9','How it appears on the exam');
+ const R=[['Descriptive attributes repeated on every row','Dimension table',C.gr,bt(1)],['A table of numeric events','Fact table',C.cy,bt(2)],['A relationship needs a unique column','Key · index column',C.am,bt(3)]];
+ R.forEach(([q,a,c,s],i)=>{h+=`<div class="abs card" style="left:150px;top:${270+i*170}px;width:1620px;height:136px;padding:0 36px;display:flex;align-items:center;gap:30px;border-color:${c}88;${inn(s,.5)}">${icBox('search',c,60)}<span style="font:700 29px 'Inter Display';flex:1">${q}</span><svg width="60" height="30"><path d="M4 15H50M38 4l12 11-12 11" stroke="${c}" stroke-width="4" fill="none"/></svg><span class="chip" style="font-size:24px;border-color:${c};color:${c};${pop(s+1,.4)}">${a}</span></div>`});
+ return h+ch14(7);
+};
+
+SC.l14mistakes=(p,t)=>{
+ let h=BG+head('Watch out','4 common mistakes');
+ const M=[['One huge flat table','Split into a star schema'],['Dimension key not unique','Remove duplicates first'],['Text keys','Whole number keys'],['Composite key left as two columns','Combine into one column']];
+ M.forEach(([m,f],i)=>{const s=bt(i+1);const fx=ap(s+2.2,.5);h+=`<div class="abs card" style="left:150px;top:${260+i*165}px;width:1620px;height:140px;padding:0 34px;display:flex;align-items:center;gap:28px;${inn(s,.5)}">
+  <span style="font:900 44px 'Inter Display';color:${C.am};width:44px">${i+1}</span>
+  <div style="display:flex;align-items:center;gap:16px;width:680px">${icBox('x',C.rd,64)}<span style="font:700 27px/1.25 'Inter Display';color:${fx>.5?C.mut:C.ink};text-decoration:${fx>.5?'line-through':'none'};text-decoration-color:${C.rd}">${m}</span></div>
+  <svg width="60" height="30" style="opacity:${fx}"><path d="M4 15H50M38 4l12 11-12 11" stroke="${C.gr}" stroke-width="4" fill="none"/></svg>
+  <div style="display:flex;align-items:center;gap:16px;opacity:${fx};transform:translateX(${(1-fx)*20}px)">${icBox('check',C.gr,64)}<span style="font:800 25px/1.25 'Inter Display';color:${C.grl}">${f}</span></div></div>`});
+ return h+ch14(8);
+};
+
+SC.l14quiz=(p,t)=>{
+ let h=BG+head('Knowledge check','Four quick questions');
+ const Q=[['Stores numeric events, like sales?','FACT TABLE'],['Each product only once?','REMOVE DUPLICATES'],['Create a surrogate key?','INDEX COLUMN'],['Unique in its own table?','PRIMARY KEY']];
+ const rv=bt(6);
+ Q.forEach(([q,a],i)=>{const on=S.t>=rv+i*1.4;h+=`<div class="abs card" style="left:150px;top:${260+i*135}px;width:1620px;height:112px;padding:0 36px;display:flex;align-items:center;justify-content:space-between;border-color:${on?C.am:'rgba(120,170,240,.25)'};${inn(bt(i+1),.5)}"><div style="display:flex;gap:22px;align-items:center"><span style="font:900 40px 'Inter Display';color:${C.am}">${i+1}</span><span style="font:700 28px 'Inter Display'">${q}</span></div>${on?verdict(a,C.am,rv+i*1.4):`<span style="font:800 30px Inter;color:${C.dim}">?</span>`}</div>`});
+ h+=countdown(5,960,880);
+ return h+ch14(9);
+};
+
+SC.l14summary=(p,t)=>{
+ let h=BG+head('Recap','What you learned');
+ const R=[['table','Facts and dimensions','Events and numbers · descriptions',C.cy],['layers','Build a dimension','Reference · choose columns · remove duplicates',C.gr],['key','Keys','Index column · merge the key into the fact',C.am]];
+ R.forEach(([n,l,d,col],i)=>{h+=`<div class="abs card" style="left:150px;top:${250+i*150}px;width:1100px;height:128px;padding:0 30px;display:flex;gap:26px;align-items:center;border-color:${col}88;${inn(bt(i+1),.5)}">${icBox(n,col,72)}<div><div style="font:800 30px 'Inter Display'">${l}</div><div style="font:600 22px Inter;color:${C.mut};margin-top:6px">${d}</div></div></div>`});
+ h+=`<div class="abs card" style="left:1300px;top:250px;width:470px;height:428px;padding:34px;border-color:${C.am};${pop(bt(4),.6)}"><div class="kick">Next · Masterclass 4</div><div style="font:900 42px/1.1 'Inter Display';margin-top:16px">Model the data</div><div style="margin-top:22px">${['Relationships','Cardinality','Filter direction'].map((w,i)=>`<span class="chip" style="font-size:20px;${pop(bt(4)+.8+i*.3,.4)}">${w}</span>`).join('')}</div></div>`;
+ h+=`<div class="abs" style="left:150px;top:740px;display:flex;gap:24px">${[['thumb','Like',C.cy],['share','Share',C.gr],['play','Subscribe',C.rd]].map(([n,l,col],i)=>`<div class="card" style="padding:20px 36px;display:flex;gap:14px;align-items:center;border-color:${col}aa;${pop(bt(5)+.6+i*1.1,.5)}">${ic(n,34,col)}<span style="font:800 32px 'Inter Display'">${l}</span></div>`).join('')}</div>`;
+ return h+ch14(10);
+};
