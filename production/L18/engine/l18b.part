@@ -1,0 +1,28 @@
+const FR18=[1220,376],FR18b=[1220,500];
+SC.l18sortby=(p,t)=>realZ('Real software','Sort by column',[
+ [0,I18('g2_month_visual'),[[94,283,380,308,'Apr · Aug · Dec: sorted as text',C.rd,'right']],[700,376]],
+ [bt(1),I18('h1_month_selected'),[[228,196,70,22,'DimDate[Month] selected',C.cy,'right']],[700,376]],
+ [bt(2),I18('h2_sortby_menu'),[[708,72,56,73,'Sort by column',C.am,'right']],[700,376]],
+ [mid(2,.5),I18('h2_sortby_menu'),[[710,212,80,30,'MonthNo',C.gr,'right']],[700,376]],
+ [bt(3),I18('h4_visual_sorted'),[[94,283,380,308,'Jan · Feb · Mar · Apr …',C.gr,'right']],[700,376]],
+],ch18(3),'Column tools');
+
+SC.l18hier=(p,t)=>realZ('Real software','Create a hierarchy',[
+ [0,I18('i1_year_menu'),[[1745,334,170,24,'Year',C.cy,'left'],[1634,396,180,24,'Create hierarchy',C.am,'left']],FR18],
+ [bt(1),I18('i3_add_to_hier'),[[1634,372,180,24,'Add to hierarchy',C.am,'below'],[1453,373,180,24,'Year Hierarchy',C.gr,'left']],FR18],
+ [bt(2),I18('i4_hier_done'),[[1745,358,170,24,'Year Hierarchy: Year › Month',C.gr,'left']],FR18],
+],ch18(4),'Data pane');
+
+SC.l18format=(p,t)=>realZ('Real software','Format, summarization, data category',[
+ [0,I18('j1_revenue_selected'),[[868,196,80,22,'Revenue',C.cy,'below'],[302,85,117,16,'Format: General',C.am,'below']],[700,376]],
+ [mid(0,.55),I18('j2_currency'),[[868,196,80,300,'$318 · $477',C.gr,'right'],[302,85,117,16,'Currency',C.gr,'below']],[700,376]],
+ [bt(1),I18('j3a_orderid_sum'),[[41,196,77,22,'OrderID',C.cy,'below'],[560,85,117,16,'Summarization: Count',C.am,'below']],[700,376]],
+ [mid(1,.5),I18('j3b_sum_list'),[[568,108,122,200,"Don't summarize",C.gr,'right']],[700,376]],
+ [bt(2),I18('j4_category_list'),[[560,113,125,16,'Data category',C.am,'right'],[560,132,125,410,'City · Country · Web URL …',C.gr,'right']],[700,376]],
+],ch18(5),'Column tools');
+
+SC.l18hide=(p,t)=>realZ('Real software','Hide fields and the Properties pane',[
+ [0,I18('k1_hide_menu'),[[1745,502,170,24,'OrderID',C.cy,'left'],[1634,710,180,24,'Hide',C.am,'left']],FR18b],
+ [bt(1),I18('k2_hidden'),[[1745,380,170,240,'OrderID gone from the field list',C.gr,'left']],FR18b],
+ [bt(2),I18('k3_model_props'),[[1369,244,252,48,'Name',C.cy,'left'],[1369,310,252,80,'Description: tooltip for users',C.am,'left'],[1369,512,252,48,'Display folder',C.gr,'left'],[1369,578,252,54,'Is hidden',C.cy,'left']],FR18b],
+],ch18(6),'Model view');

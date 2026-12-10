@@ -1,0 +1,328 @@
+1
+00:00:00,300 --> 00:00:03,832
+The months in this chart run April, August,
+December.
+
+2
+00:00:03,832 --> 00:00:06,232
+Alphabetical, not in calendar order.
+
+3
+00:00:06,732 --> 00:00:11,764
+Revenue shows no currency sign, and order
+IDs get summarized like numbers.
+
+4
+00:00:12,264 --> 00:00:14,688
+The data is right. The properties are wrong.
+
+5
+00:00:14,688 --> 00:00:16,725
+In this lesson, you'll fix all of it.
+
+6
+00:00:18,425 --> 00:00:21,361
+Lesson 18. Table and column properties.
+
+7
+00:00:21,861 --> 00:00:24,563
+You'll set sort by column, and build a
+hierarchy.
+
+8
+00:00:25,063 --> 00:00:28,247
+Set formats, summarization, and data
+categories.
+
+9
+00:00:28,747 --> 00:00:31,161
+And hide the fields report builders don't
+need.
+
+10
+00:00:32,861 --> 00:00:34,225
+Why do properties matter?
+
+11
+00:00:34,725 --> 00:00:37,761
+Every report built on this model inherits
+them.
+
+12
+00:00:37,761 --> 00:00:41,443
+Set a format once in the model, and every
+visual uses it.
+
+13
+00:00:41,943 --> 00:00:46,348
+So properties are part of the model design,
+not report decoration.
+
+14
+00:00:46,348 --> 00:00:49,818
+They make the model easy to use, and hard to
+misuse.
+
+15
+00:00:51,518 --> 00:00:53,108
+First, the month order.
+
+16
+00:00:53,108 --> 00:00:56,772
+In report view, a table of months sorts them
+as text.
+
+17
+00:00:56,772 --> 00:00:58,431
+April, August, December.
+
+18
+00:00:58,931 --> 00:01:02,342
+Go to table view, and select the Month
+column in DimDate.
+
+19
+00:01:02,842 --> 00:01:06,345
+On Column tools, choose Sort by column, and
+pick MonthNo.
+
+20
+00:01:06,845 --> 00:01:10,608
+Back in the report, the months now run
+January to December.
+
+21
+00:01:10,608 --> 00:01:14,180
+The sort column must have one value for each
+month name.
+
+22
+00:01:15,880 --> 00:01:17,038
+Next, a hierarchy.
+
+23
+00:01:17,038 --> 00:01:21,158
+In the Data pane, right-click Year, and
+choose Create hierarchy.
+
+24
+00:01:21,658 --> 00:01:25,863
+Then right-click Month, choose Add to
+hierarchy, and pick Year Hierarchy.
+
+25
+00:01:26,363 --> 00:01:30,396
+Now report users can drill from year down to
+month, in one field.
+
+26
+00:01:32,096 --> 00:01:33,494
+Now the Sales table.
+
+27
+00:01:33,494 --> 00:01:37,969
+Select Revenue, and on Column tools, set the
+Format to Currency.
+
+28
+00:01:38,469 --> 00:01:39,543
+Select OrderID.
+
+29
+00:01:39,543 --> 00:01:43,195
+Power BI summarizes it by default, here with
+Count.
+
+30
+00:01:43,195 --> 00:01:47,706
+An ID should never be summarized, so set it
+to Don't summarize.
+
+31
+00:01:48,206 --> 00:01:53,328
+Data category tells Power BI what a column
+means, like a city, a country,
+
+32
+00:01:53,328 --> 00:01:56,135
+or a web address. Maps and links use it.
+
+33
+00:01:57,835 --> 00:02:00,689
+Last, hide what report builders shouldn't
+use.
+
+34
+00:02:00,689 --> 00:02:02,985
+Right click OrderID, and choose Hide.
+
+35
+00:02:03,485 --> 00:02:06,442
+Hidden fields still work in relationships
+and DAX.
+
+36
+00:02:06,442 --> 00:02:08,631
+They just stay out of the field list.
+
+37
+00:02:09,131 --> 00:02:12,487
+In model view, the Properties pane holds the
+rest.
+
+38
+00:02:12,487 --> 00:02:15,777
+Name, description, display folder, and is
+hidden.
+
+39
+00:02:15,777 --> 00:02:20,207
+A good description shows up as a tooltip for
+every report builder.
+
+40
+00:02:21,907 --> 00:02:27,345
+On the exam, this is skill M1.1, configure
+table and column properties.
+
+41
+00:02:27,845 --> 00:02:30,961
+Months in alphabetical order, think sort by
+column.
+
+42
+00:02:31,461 --> 00:02:34,960
+An ID or year being summarized, think Don't
+summarize.
+
+43
+00:02:35,460 --> 00:02:38,406
+Map plots the wrong place, think data
+category.
+
+44
+00:02:38,406 --> 00:02:41,413
+Too many fields, think hide and display
+folders.
+
+45
+00:02:43,113 --> 00:02:44,399
+Four common mistakes.
+
+46
+00:02:44,899 --> 00:02:49,033
+One. Sorting by a column with more than one
+value per name.
+
+47
+00:02:49,033 --> 00:02:50,435
+Power BI refuses it.
+
+48
+00:02:50,935 --> 00:02:51,180
+Two.
+
+49
+00:02:51,180 --> 00:02:54,680
+Formatting in every visual, instead of once
+in the model.
+
+50
+00:02:55,180 --> 00:02:58,546
+Three. Leaving keys and IDs visible, and
+summarized.
+
+51
+00:02:59,046 --> 00:03:01,705
+Four. Hiding a column you still need in a
+slicer.
+
+52
+00:03:03,405 --> 00:03:05,743
+Knowledge check. Pause and answer these
+four.
+
+53
+00:03:06,243 --> 00:03:08,525
+One. Month names sort alphabetically.
+
+54
+00:03:08,525 --> 00:03:10,006
+Which property fixes it?
+
+55
+00:03:10,506 --> 00:03:13,629
+Two. OrderID keeps getting summarized in
+visuals.
+
+56
+00:03:13,629 --> 00:03:14,649
+What do you set?
+
+57
+00:03:15,149 --> 00:03:15,487
+Three.
+
+58
+00:03:15,487 --> 00:03:18,643
+Which property helps a map place a column of
+city names?
+
+59
+00:03:19,143 --> 00:03:22,416
+Four. Can a hidden column still be used in a
+relationship?
+
+60
+00:03:27,916 --> 00:03:29,399
+One, sort by column.
+
+61
+00:03:29,399 --> 00:03:32,589
+Two, summarization, set to Don't summarize.
+
+62
+00:03:32,589 --> 00:03:35,259
+Three, data category. And four, yes.
+
+63
+00:03:36,959 --> 00:03:37,927
+Let's recap.
+
+64
+00:03:38,427 --> 00:03:41,650
+Sort by column fixes text that has a natural
+order.
+
+65
+00:03:42,150 --> 00:03:44,270
+Hierarchies let users drill down.
+
+66
+00:03:44,270 --> 00:03:47,674
+Formats and summarization are set once, in
+the model.
+
+67
+00:03:48,174 --> 00:03:52,540
+Data categories give columns meaning, and
+hiding keeps the field list clean.
+
+68
+00:03:53,040 --> 00:03:57,716
+Next, your first measures, quick measures,
+and when to use a column, a measure,
+
+69
+00:03:57,716 --> 00:03:58,367
+or a table.
+
+70
+00:03:58,867 --> 00:04:03,685
+If this helped you, please like the video,
+share it with someone learning Power BI,
+
+71
+00:04:03,685 --> 00:04:05,659
+and subscribe for the next lesson.
+

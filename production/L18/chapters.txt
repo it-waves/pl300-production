@@ -1,0 +1,11 @@
+0:00 Wrong month order and no currency
+0:18 Lesson goals
+0:32 Why properties are model design
+0:51 Sort by column
+1:15 Create a hierarchy
+1:31 Format, summarization, data category
+1:57 Hide fields and Properties pane
+2:21 How this appears on PL-300
+2:42 4 common mistakes
+3:03 Knowledge check
+3:36 Recap and next lesson
