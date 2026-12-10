@@ -130,7 +130,6 @@ ClickAny @('Load') 6 | Out-Null; Start-Sleep 50
 Away; Shot 'a1_loaded'
 ClickAny @('Model view') 5 | Out-Null; Start-Sleep 10
 Away; Shot 'b1_model_auto'
-DumpNames 'names_model.txt'
 # --- new table DimDate via DAX
 ClickAny @('New table') 5 | Out-Null; Start-Sleep 6
 Keys (Lit 'DimDate = CALENDAR(DATE(2025,1,1), DATE(2025,12,31))'); Start-Sleep 2
@@ -142,11 +141,29 @@ Away; Shot 'c3_model_date'
 # --- new relationship dialog
 ClickAny @('Manage relationships') 5 | Out-Null; Start-Sleep 6
 Away; Shot 'd1_manage'
-ClickAny @('New relationship','New relationship...') 5 | Out-Null; Start-Sleep 6
-Away; Shot 'd2_new_rel'
-DumpNames 'names_newrel.txt'
-Keys '{ESC}'; Start-Sleep 3; Keys '{ESC}'; Start-Sleep 3
-Away; Shot 'e1_end'
+function NewRel($fromCol,$toCol,$tag) {
+  ClickAny @('New relationship','New relationship...') 5 | Out-Null; Start-Sleep 6
+  [U]::Click(800,270); Start-Sleep 2; Away; Shot "${tag}_from_list"
+  if (-not (ClickLI 'Sales')) { Keys 'Sales'; Start-Sleep 1; Keys '{ENTER}' }; Start-Sleep 5
+  ClickNamedAfter $fromCol 290 600 | Out-Null; Start-Sleep 2
+  [U]::Click(800,455); Start-Sleep 2
+  if (-not (ClickLI 'DimDate')) { Keys 'DimDate'; Start-Sleep 1; Keys '{ENTER}' }; Start-Sleep 5
+  ClickNamedAfter $toCol 480 600 | Out-Null; Start-Sleep 3
+  Away; Shot "${tag}_filled"
+}
+NewRel 'OrderDate' 'Date' 'd3'
+DumpNames 'names_rel_filled.txt'
+[U]::Click(796,642); Start-Sleep 2; Away; Shot 'd4_cardinality_list'; Keys '{ESC}'; Start-Sleep 2
+[U]::Click(1124,642); Start-Sleep 2; Away; Shot 'd5_crossfilter_list'; Keys '{ESC}'; Start-Sleep 2
+Away; Shot 'd6_before_save'
+ClickNamedAfter 'Save' 800 1100 | Out-Null; Start-Sleep 6
+Away; Shot 'd7_saved'
+NewRel 'ShipDate' 'Date' 'd8'
+ClickNamedAfter 'Save' 800 1100 | Out-Null; Start-Sleep 6
+Away; Shot 'd9_two_rels'
+ClickAny @('Close') 3 | Out-Null; Start-Sleep 4
+Away; Shot 'e1_model_inactive'
+DumpNames 'names_end.txt'
 
 $rec.WaitForExit(5000) | Out-Null
 Stop-Transcript
