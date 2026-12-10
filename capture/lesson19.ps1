@@ -192,6 +192,22 @@ function ColHdr($n) { $e=FindEnd "$n with filter button" $DI 0; if (-not $e) { $
 function Ribbon($tag) { $cc = New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::IsEnabledProperty, $true)
   foreach ($e in (Root).FindAll([System.Windows.Automation.TreeScope]::Descendants,$cc)) { $r=$e.Current.BoundingRectangle; if ($r.Width -gt 0 -and $r.Y -ge 66 -and $r.Y -lt 160 -and $e.Current.Name) { Write-Host ("RB[$tag] {0} '{1}' {2},{3},{4}" -f $e.Current.ControlType.ProgrammaticName,$e.Current.Name,[int]$r.X,[int]$r.Y,[int]$r.Width) } } }
 # ===== L19: measures, quick measures, column vs measure vs table
+function Drag($x1,$y1,$x2,$y2) { [U]::SetCursorPos($x1,$y1); Start-Sleep -Milliseconds 300; [U]::mouse_event(2,0,0,0,0); Start-Sleep -Milliseconds 300
+  foreach ($k in 1..20) { [U]::SetCursorPos([int]($x1+($x2-$x1)*$k/20),[int]($y1+($y2-$y1)*$k/20)); Start-Sleep -Milliseconds 40 }; Start-Sleep -Milliseconds 400; [U]::mouse_event(4,0,0,0,0) }
+function Ctr($e) { $r=$e.Current.BoundingRectangle; return @([int]($r.X+$r.Width/2),[int]($r.Y+$r.Height/2)) }
+function NewM($f,$fmt,$tag) {
+  ClickAny @('New measure') 5 | Out-Null; Start-Sleep 6
+  Keys (Lit $f); Start-Sleep 2; Away; Shot "${tag}_typed"
+  Keys '{ENTER}'; Start-Sleep 8
+  SelectCombo 'Home table' 'Sales' | Out-Null; Start-Sleep 3
+  if ($fmt) { SelectCombo 'Format' $fmt | Out-Null; Start-Sleep 3 }
+  Away; Shot "${tag}_done" }
+# sort months first
+ClickAny @('Table view') 5 | Out-Null; Start-Sleep 8
+Fld 'DimDate' | Out-Null; Start-Sleep 5
+ColHdr 'Month' | Out-Null; Start-Sleep 4
+ClickAny @('Sort by column') 5 | Out-Null; Start-Sleep 3
+ClickNamedAfter 'MonthNo' 150 300 | Out-Null; Start-Sleep 6
 ClickAny @('Report view') 5 | Out-Null; Start-Sleep 8
 LField 'DimDate' | Out-Null; Start-Sleep 3
 Chk 'Month' | Out-Null; Start-Sleep 8
@@ -201,63 +217,57 @@ foreach ($k in 1..10) { ClickByName 'Zoom In' 3 | Out-Null; Start-Sleep -Millise
 foreach ($k in 1..15) { [U]::mouse_event(0x1000,0,0,-240,0); Start-Sleep -Milliseconds 120 }
 Start-Sleep 2
 LField 'Sales' | Out-Null; Start-Sleep 3
-Fld 'Sales' | Out-Null; Start-Sleep 3
 Away; Shot 'a2_report_month'
-# --- 1. first measure
-ClickAny @('New measure') 5 | Out-Null; Start-Sleep 6
-Away; Shot 'm0_measure_bar'
-Keys (Lit 'Total Revenue = SUM(Sales[Revenue])'); Start-Sleep 2
-Away; Shot 'm1_total_revenue'
-Keys '{ENTER}'; Start-Sleep 8
-Away; Shot 'm2_total_revenue_done'
+# --- measures
+Fld 'Sales' | Out-Null; Start-Sleep 3
+NewM 'Total Revenue = SUM(Sales[Revenue])' 'Currency' 'm1'
 DumpNames 'n_measure.txt'
+NewM 'Order Count = COUNTROWS(Sales)' $null 'm2'
+NewM 'Avg Order Value = DIVIDE([Total Revenue], [Order Count])' 'Currency' 'm3'
+[U]::Click(250,330); Start-Sleep 3
 Chk 'Total Revenue' | Out-Null; Start-Sleep 8
-Away; Shot 'm3_in_visual'
-Fld 'Sales' | Out-Null; Start-Sleep 2
-ClickAny @('New measure') 5 | Out-Null; Start-Sleep 6
-Keys (Lit 'Order Count = COUNTROWS(Sales)'); Start-Sleep 2
-Away; Shot 'm4_order_count'
-Keys '{ENTER}'; Start-Sleep 8
-Chk 'Order Count' | Out-Null; Start-Sleep 8
-Fld 'Sales' | Out-Null; Start-Sleep 2
-ClickAny @('New measure') 5 | Out-Null; Start-Sleep 6
-Keys (Lit 'Avg Order Value = DIVIDE([Total Revenue], [Order Count])'); Start-Sleep 2
-Away; Shot 'm5_avg'
-Keys '{ENTER}'; Start-Sleep 8
+Away; Shot 'm4_in_visual'
+Chk 'Order Count' | Out-Null; Start-Sleep 6
 Chk 'Avg Order Value' | Out-Null; Start-Sleep 8
-Away; Shot 'm6_three_measures'
-# --- 2. quick measure
-Fld 'Sales' | Out-Null; Start-Sleep 2
+Away; Shot 'm5_three_measures'
+DumpNames 'n_three.txt'
+# --- quick measure
 ClickAny @('Quick measure') 5 | Out-Null; Start-Sleep 10
 Away; Shot 'q1_quick_pane'
-DumpNames 'n_quick.txt'
-ClickAny @('Calculations','Calculation') 3 | Out-Null; Start-Sleep 4
-Away; Shot 'q2_quick_calc'
-DumpNames 'n_quick2.txt'
-$cc = New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::ControlTypeProperty, [System.Windows.Automation.ControlType]::ComboBox)
-foreach ($e in (Root).FindAll([System.Windows.Automation.TreeScope]::Descendants,$cc)) { $r=$e.Current.BoundingRectangle; if ($r.Width -gt 0 -and $r.Y -gt 150) { Write-Host ("QCOMBO '{0}' {1},{2},{3}" -f $e.Current.Name,[int]$r.X,[int]$r.Y,[int]$r.Width) } }
-SelectCombo 'Select a calculation' 'Running total' | Out-Null; Start-Sleep 4
+[U]::Click(1383,308); Start-Sleep 3
+Away; Shot 'q2_calc_list'
+DumpNames 'n_qlist.txt'
+if (-not (ClickLI 'Running total')) { Keys 'Running total'; Start-Sleep 1; Keys '{ENTER}' }; Start-Sleep 5
 Away; Shot 'q3_running_total'
-DumpNames 'n_quick3.txt'
-Keys '{ESC}'; Start-Sleep 3
-# --- 3. calculated column vs measure
+DumpNames 'n_qfields.txt'
+$cn = New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::NameProperty, 'Add data fields here')
+$zones=@(); foreach ($e in (Root).FindAll([System.Windows.Automation.TreeScope]::Descendants,$cn)) { $r=$e.Current.BoundingRectangle; if ($r.X -gt 1200 -and $r.X -lt 1560 -and $r.Width -gt 0) { $zones+=,$e; Write-Host "ZONE $([int]$r.X),$([int]$r.Y)" } }
+$tr=FindEnd 'Total Revenue' $TI; if ($tr -and $zones.Count -ge 1) { $a=Ctr $tr; $b=Ctr $zones[0]; Drag ($a[0]+30) $a[1] $b[0] $b[1]; Start-Sleep 4 }
+$zones=@(); foreach ($e in (Root).FindAll([System.Windows.Automation.TreeScope]::Descendants,$cn)) { $r=$e.Current.BoundingRectangle; if ($r.X -gt 1200 -and $r.X -lt 1560 -and $r.Width -gt 0) { $zones+=,$e } }
+$mo=FindEnd 'Month' $TI; if ($mo -and $zones.Count -ge 1) { $a=Ctr $mo; $b=Ctr $zones[0]; Drag ($a[0]+30) $a[1] $b[0] $b[1]; Start-Sleep 4 }
+Away; Shot 'q4_fields'
+DumpNames 'n_qfields2.txt'
+if (ClickAny @('Add') 3) { Start-Sleep 8 }
+Away; Shot 'q5_added'
+DumpNames 'n_qadded.txt'
+# --- calculated column
 ClickAny @('Table view') 5 | Out-Null; Start-Sleep 8
 Fld 'Sales' | Out-Null; Start-Sleep 5
 ClickAny @('New column') 5 | Out-Null; Start-Sleep 6
 Keys (Lit 'Line Total = Sales[Units] * Sales[UnitPrice]'); Start-Sleep 2
 Away; Shot 'c1_column_formula'
 Keys '{ENTER}'; Start-Sleep 10
+SelectCombo 'Format' 'Currency' | Out-Null; Start-Sleep 3
 Away; Shot 'c2_column_done'
 DumpNames 'n_column.txt'
-# --- 4. calculated table
+# --- calculated table
+ClickAny @('Table tools') 5 | Out-Null; Start-Sleep 3
 ClickAny @('New table') 5 | Out-Null; Start-Sleep 6
 Keys (Lit 'Category List = DISTINCT(Sales[Category])'); Start-Sleep 2
 Away; Shot 't1_table_formula'
 Keys '{ENTER}'; Start-Sleep 10
 Away; Shot 't2_table_done'
-ClickAny @('Report view') 5 | Out-Null; Start-Sleep 8
-Away; Shot 'r1_report_end'
-DumpNames 'n_end.txt'
+DumpNames 'n_table.txt'
 
 $rec.WaitForExit(5000) | Out-Null
 Stop-Transcript
