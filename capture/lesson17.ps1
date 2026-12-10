@@ -141,8 +141,17 @@ Away; Shot 'c2_dimdate_table'
 DumpNames 'names_tableview.txt'
 ClickAny @('Mark as date table') 5 | Out-Null; Start-Sleep 6
 Away; Shot 'c3_mark_dialog'
-DumpNames 'names_mark.txt'
-Keys '{ESC}'; Start-Sleep 3
+[U]::Click(600,382); Start-Sleep 3
+Away; Shot 'c3b_mark_on'
+DumpNames 'names_mark_on.txt'
+$cc = New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::ControlTypeProperty, [System.Windows.Automation.ControlType]::ComboBox)
+$done=$false
+foreach ($e in (Root).FindAll([System.Windows.Automation.TreeScope]::Descendants,$cc)) { $r=$e.Current.BoundingRectangle; if (-not $done -and $r.Y -gt 380 -and $r.Y -lt 760 -and $r.X -gt 540 -and $r.X -lt 1380) { Write-Host "COMBO '$($e.Current.Name)' $([int]$r.X),$([int]$r.Y),$([int]$r.Width)"; [U]::Click([int]($r.X+$r.Width/2),[int]($r.Y+$r.Height/2)); $done=$true } }
+Start-Sleep 2; Away; Shot 'c3c_mark_list'
+if (-not (ClickLI 'Date')) { Keys 'Date'; Start-Sleep 1; Keys '{ENTER}' }; Start-Sleep 5
+Away; Shot 'c3d_mark_valid'
+[U]::Click(1237,821); Start-Sleep 6
+Away; Shot 'c3e_marked'
 ClickAny @('Model view') 5 | Out-Null; Start-Sleep 8
 Away; Shot 'c4_model'
 ClickAny @('Manage relationships') 5 | Out-Null; Start-Sleep 6
