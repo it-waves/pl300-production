@@ -1,0 +1,12 @@
+0:00 A slicer that does nothing
+0:15 Lesson goals
+0:27 Cardinality
+0:51 Cross-filter direction
+1:14 Autodetected relationships
+1:35 Create a relationship
+2:16 Active and inactive relationships
+2:42 Many-to-many
+3:04 How this appears on PL-300
+3:25 4 common mistakes
+3:43 Knowledge check
+4:14 Recap and next lesson

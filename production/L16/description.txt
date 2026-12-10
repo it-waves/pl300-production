@@ -1,0 +1,37 @@
+Relationships decide which filters reach which rows. Learn cardinality (one-to-many, one-to-one, many-to-many), cross-filter direction (single vs both), and active vs inactive relationships in Power BI Desktop: autodetected relationships in model view, a quick DAX date table, Manage relationships → New relationship for OrderDate, and an inactive ShipDate relationship shown as a dashed line. Lesson 16 of the complete PL-300 Power BI Data Analyst course (Masterclass 4: Model the data; exam skill M1.3).
+
+IN THIS LESSON
+• Cardinality: one-to-many / many-to-one, one-to-one, many-to-many
+• Cross-filter direction: Single (default) vs Both, and ambiguous paths
+• Autodetected relationships on matching column names
+• New table: DimDate = CALENDAR(DATE(2025,1,1), DATE(2025,12,31))
+• Manage relationships → New relationship: from table/column, to table/column, cardinality, cross-filter direction, active
+• One active path between two tables; inactive relationships are dashed and need USERELATIONSHIP in DAX
+• Many-to-many vs a bridge (Region) dimension
+• Exam clue words and 4 common mistakes
+
+BUILD IT YOURSELF
+1. Connect to TidewellDB (localhost\SQLEXPRESS), tick Products, RegionTargets and Sales → Load. (Sales has OrderDate and ShipDate.)
+2. Model view: check the autodetected Sales→Products (Product) and Sales→RegionTargets (Region) relationships.
+3. Home → New table → DimDate = CALENDAR(DATE(2025,1,1), DATE(2025,12,31)).
+4. Home → Manage relationships → New relationship → Sales[OrderDate] → DimDate[Date] → Many to one, Single → Save.
+5. New relationship → Sales[ShipDate] → DimDate[Date] → Save. It is created inactive (dashed line).
+
+KNOWLEDGE CHECK ANSWERS
+1. Products to sales → One-to-many
+2. Default and best direction → Single
+3. Inactive relationship looks like → A dashed line
+4. DAX to activate it → USERELATIONSHIP
+
+COURSE
+PL-300 Explained: The Only Course You'll Need. Start with the course intro, then watch the lessons in order.
+Previous: Lesson 15 · Star schema and granularity
+Next: Lesson 17 · Date tables and role-playing dimensions
+
+CHAPTERS
+{CHAPTERS}
+
+❤ If our lessons have helped you, consider buying us a coffee. Your support means more than you know and helps us keep education free. Thank you for being part of this journey!
+☕ https://ko-fi.com/devopssimplifiedhq
+
+#PL300 #PowerBI #DataModeling #Relationships #MicrosoftCertified

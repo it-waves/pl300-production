@@ -1,0 +1,90 @@
+// ===== LESSON 16 · RELATIONSHIPS =====
+const L16C=['Problem','Goals','Cardinality','Direction','Autodetect','Create','Inactive','Many-to-many','Exam','Mistakes','Quiz','Recap'];
+const ch16=i=>chrome(i,LBL,L16C);
+const I16=n=>`img/l16_${n}.png`;
+const DQ16=[960,520];
+const tbl16=(x,y,l,c,o,w)=>`<div class="abs card" style="left:${x}px;top:${y}px;width:${w||300}px;height:100px;padding:18px;border-color:${c};opacity:${o==null?1:o};display:flex;align-items:center;gap:14px">${icBox('table',c,46)}<span style="font:900 27px 'Inter Display';color:${c}">${l}</span></div>`;
+
+SC.l16cold=(p,t)=>{
+ let h=BG+head('Tidewell','One slicer works, one does nothing');
+ const S2=[['Category','Filters the visual',C.gr,'check'],['Ship date','Nothing happens',C.rd,'x']];
+ S2.forEach(([n,d,c,i2],i)=>{h+=`<div class="abs card" style="left:${300+i*700}px;top:270px;width:620px;height:260px;padding:34px;border-color:${c}88;${pop(.3+i*.9,.5)}"><div style="display:flex;gap:16px;align-items:center">${icBox('filter',c,60)}<span style="font:900 34px 'Inter Display'">${n} slicer</span></div><div style="display:flex;gap:14px;align-items:center;margin-top:30px">${icBox(i2,c,50)}<span style="font:800 30px 'Inter Display';color:${c}">${d}</span></div></div>`});
+ h+=`<div class="abs" style="left:0;right:0;top:620px;text-align:center;${inn(bt(1),.5)}"><span class="chip" style="font-size:28px;border-color:${C.am};color:${C.aml}">${ic('layers',24,C.aml)} The relationships decide</span></div>`;
+ return h+ch16(0);
+};
+
+SC.l16title=(p,t)=>{
+ let h=BG+`<div class="abs" style="inset:0;background:radial-gradient(900px 500px at 50% 35%,rgba(52,211,153,.12),transparent 70%)"></div>`;
+ h+=`<div class="abs" style="left:0;right:0;top:140px;text-align:center"><div class="kick" style="${inn(.1)}">Lesson 16 · Masterclass 4: Model the data</div><div class="disp" style="font:900 84px/1.05 'Inter Display';margin-top:22px;letter-spacing:-.02em;${inn(.3,.8,30)}">Relationships<br><span style="color:${C.grl}">that filter correctly</span></div></div>`;
+ const O=[['layers','Cardinality',C.cy],['filter','Cross-filter direction',C.gr],['refresh','Active · inactive · many-to-many',C.am]];
+ O.forEach(([n,l,col],i)=>{h+=`<div class="abs card" style="left:${170+i*540}px;top:500px;width:500px;height:230px;padding:32px;border-color:${col}88;${pop(bt(i+1),.6)}">${icBox(n,col,80)}<div style="font:800 30px/1.25 'Inter Display';margin-top:22px">${l}</div></div>`});
+ return h+ch16(1);
+};
+
+SC.l16card=(p,t)=>{
+ let h=BG+head('Relationships','Cardinality');
+ const R=[['One-to-many  1 → *','One product, many sales · the normal star',C.gr,1],['One-to-one  1 → 1','Both sides unique · rare, often merge them',C.cy,2],['Many-to-many  * → *','Neither side unique · use with care',C.am,3]];
+ R.forEach(([l,d,c,b],i)=>{h+=`<div class="abs card" style="left:150px;top:${260+i*190}px;width:1620px;height:160px;padding:0 36px;display:flex;align-items:center;gap:30px;border-color:${c}88;${inn(bt(b),.5)}">${icBox('layers',c,72)}<div><div style="font:900 34px 'Inter Display';color:${c}">${l}</div><div style="font:600 25px Inter;margin-top:8px">${d}</div></div></div>`});
+ return h+ch16(2);
+};
+
+SC.l16dir=(p,t)=>{
+ let h=BG+head('Relationships','Cross-filter direction');
+ const s1=ap(bt(1),.6), s2=ap(bt(2),.6);
+ h+=tbl16(300,330,'Products',C.gr,1)+tbl16(1320,330,'Sales',C.cy,1);
+ h+=`<svg class="abs" style="left:0;top:0" width="1920" height="1080"><defs><marker id="ar16" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="${C.gr}"/></marker><marker id="ar16b" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="${C.am}"/></marker></defs>
+ <line x1="620" y1="370" x2="1300" y2="370" stroke="${C.gr}" stroke-width="6" marker-end="url(#ar16)" opacity="${s1}"/>
+ <line x1="1300" y1="410" x2="620" y2="410" stroke="${C.am}" stroke-width="6" stroke-dasharray="14 10" marker-end="url(#ar16b)" opacity="${s2}"/></svg>`;
+ h+=`<div class="abs" style="left:640px;top:290px;width:640px;text-align:center;opacity:${s1}"><span class="chip" style="font-size:24px;border-color:${C.gr};color:${C.grl}">Single · default</span></div>`;
+ h+=`<div class="abs" style="left:640px;top:440px;width:640px;text-align:center;opacity:${s2}"><span class="chip" style="font-size:24px;border-color:${C.am};color:${C.aml}">Both · special cases only</span></div>`;
+ h+=`<div class="abs card" style="left:300px;top:600px;width:1320px;height:120px;padding:0 30px;display:flex;align-items:center;border-color:${C.rd}88;opacity:${s2}"><div style="display:flex;gap:16px;align-items:center">${icBox('alert',C.rd,56)}<span style="font:800 30px 'Inter Display'">Both directions: slower, and can create ambiguous paths</span></div></div>`;
+ return h+ch16(3);
+};
+
+SC.l16m2m=(p,t)=>{
+ let h=BG+head('Relationships','Many-to-many, or a bridge');
+ const a=ap(bt(1),.6), b=ap(bt(2)+1.5,.6);
+ h+=tbl16(200,300,'Sales',C.cy,1)+tbl16(1420,300,'RegionTargets',C.am,1,320);
+ h+=`<svg class="abs" style="left:0;top:0" width="1920" height="1080"><line x1="500" y1="350" x2="1420" y2="350" stroke="${C.rd}" stroke-width="5" stroke-dasharray="12 8" opacity="${a*(1-b)}"/></svg>`;
+ h+=`<div class="abs" style="left:700px;top:270px;width:520px;text-align:center;opacity:${a*(1-b)}"><span class="chip" style="font-size:24px;border-color:${C.rd};color:#fecaca">* ↔ * on Region</span></div>`;
+ h+=tbl16(810,600,'DimRegion',C.gr,b);
+ h+=`<svg class="abs" style="left:0;top:0" width="1920" height="1080"><line x1="900" y1="600" x2="420" y2="400" stroke="${C.gr}" stroke-width="5" opacity="${b}"/><line x1="1020" y1="600" x2="1560" y2="400" stroke="${C.gr}" stroke-width="5" opacity="${b}"/></svg>`;
+ h+=`<div class="abs" style="left:0;right:0;top:760px;text-align:center;opacity:${b}"><span class="chip" style="font-size:26px;border-color:${C.gr};color:${C.grl}">${ic('check',22,C.grl)} One Region dimension filters both facts · 1 → *</span></div>`;
+ return h+ch16(7);
+};
+
+SC.l16exam=(p,t)=>{
+ let h=BG+head('PL-300 · skill M1.3','How it appears on the exam');
+ const R=[['Filter flows from the one side to the many side','Single direction',C.gr,bt(1)],['Two date columns, one date table','1 active + 1 inactive',C.am,bt(2)],['Neither column is unique','Many-to-many or a bridge',C.cy,bt(3)]];
+ R.forEach(([q,a,c,s],i)=>{h+=`<div class="abs card" style="left:150px;top:${270+i*170}px;width:1620px;height:136px;padding:0 36px;display:flex;align-items:center;gap:30px;border-color:${c}88;${inn(s,.5)}">${icBox('search',c,60)}<span style="font:700 29px 'Inter Display';flex:1">${q}</span><svg width="60" height="30"><path d="M4 15H50M38 4l12 11-12 11" stroke="${c}" stroke-width="4" fill="none"/></svg><span class="chip" style="font-size:24px;border-color:${c};color:${c};${pop(s+1,.4)}">${a}</span></div>`});
+ return h+ch16(8);
+};
+
+SC.l16mistakes=(p,t)=>{
+ let h=BG+head('Watch out','4 common mistakes');
+ const M=[['Every relationship set to Both','Single unless you must'],['Inactive relationship expected to filter','USERELATIONSHIP in DAX'],['Many-to-many where a dimension fits','Add a bridge dimension'],['Trusting autodetect blindly','Check every relationship']];
+ M.forEach(([m,f],i)=>{const s=bt(i+1);const fx=ap(s+1.8,.5);h+=`<div class="abs card" style="left:150px;top:${260+i*165}px;width:1620px;height:140px;padding:0 34px;display:flex;align-items:center;gap:28px;${inn(s,.5)}">
+  <span style="font:900 44px 'Inter Display';color:${C.am};width:44px">${i+1}</span>
+  <div style="display:flex;align-items:center;gap:16px;width:680px">${icBox('x',C.rd,64)}<span style="font:700 27px/1.25 'Inter Display';color:${fx>.5?C.mut:C.ink};text-decoration:${fx>.5?'line-through':'none'};text-decoration-color:${C.rd}">${m}</span></div>
+  <svg width="60" height="30" style="opacity:${fx}"><path d="M4 15H50M38 4l12 11-12 11" stroke="${C.gr}" stroke-width="4" fill="none"/></svg>
+  <div style="display:flex;align-items:center;gap:16px;opacity:${fx};transform:translateX(${(1-fx)*20}px)">${icBox('check',C.gr,64)}<span style="font:800 25px/1.25 'Inter Display';color:${C.grl}">${f}</span></div></div>`});
+ return h+ch16(9);
+};
+
+SC.l16quiz=(p,t)=>{
+ let h=BG+head('Knowledge check','Four quick questions');
+ const Q=[['Products to sales cardinality?','ONE-TO-MANY'],['Default, best direction?','SINGLE'],['Inactive relationship looks like?','A DASHED LINE'],['DAX to activate it?','USERELATIONSHIP']];
+ const rv=bt(6);
+ Q.forEach(([q,a],i)=>{const on=S.t>=rv+i*1.4;h+=`<div class="abs card" style="left:150px;top:${260+i*135}px;width:1620px;height:112px;padding:0 36px;display:flex;align-items:center;justify-content:space-between;border-color:${on?C.am:'rgba(120,170,240,.25)'};${inn(bt(i+1),.5)}"><div style="display:flex;gap:22px;align-items:center"><span style="font:900 40px 'Inter Display';color:${C.am}">${i+1}</span><span style="font:700 28px 'Inter Display'">${q}</span></div>${on?verdict(a,C.am,rv+i*1.4):`<span style="font:800 30px Inter;color:${C.dim}">?</span>`}</div>`});
+ h+=countdown(5,960,880);
+ return h+ch16(10);
+};
+
+SC.l16summary=(p,t)=>{
+ let h=BG+head('Recap','What you learned');
+ const R=[['layers','Cardinality','One-to-many is the star',C.cy],['filter','Direction','Single by default · Both only when you must',C.gr],['refresh','Active and inactive','One active path · others dashed',C.am]];
+ R.forEach(([n,l,d,col],i)=>{h+=`<div class="abs card" style="left:150px;top:${250+i*150}px;width:1100px;height:128px;padding:0 30px;display:flex;gap:26px;align-items:center;border-color:${col}88;${inn(bt(i+1),.5)}">${icBox(n,col,72)}<div><div style="font:800 30px 'Inter Display'">${l}</div><div style="font:600 22px Inter;color:${C.mut};margin-top:6px">${d}</div></div></div>`});
+ h+=`<div class="abs card" style="left:1300px;top:250px;width:470px;height:428px;padding:34px;border-color:${C.am};${pop(bt(4),.6)}"><div class="kick">Next · Lesson 17</div><div style="font:900 42px/1.1 'Inter Display';margin-top:16px">Date tables</div><div style="margin-top:22px">${['Mark as date table','Order date','Ship date'].map((w,i)=>`<span class="chip" style="font-size:20px;${pop(bt(4)+.8+i*.3,.4)}">${w}</span>`).join('')}</div></div>`;
+ h+=`<div class="abs" style="left:150px;top:740px;display:flex;gap:24px">${[['thumb','Like',C.cy],['share','Share',C.gr],['play','Subscribe',C.rd]].map(([n,l,col],i)=>`<div class="card" style="padding:20px 36px;display:flex;gap:14px;align-items:center;border-color:${col}aa;${pop(bt(5)+.6+i*1.1,.5)}">${ic(n,34,col)}<span style="font:800 32px 'Inter Display'">${l}</span></div>`).join('')}</div>`;
+ return h+ch16(11);
+};

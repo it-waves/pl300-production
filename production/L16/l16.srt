@@ -1,0 +1,377 @@
+1
+00:00:00,300 --> 00:00:03,269
+A slicer on product category works
+perfectly.
+
+2
+00:00:03,269 --> 00:00:06,039
+A slicer on ship date does nothing at all.
+
+3
+00:00:06,539 --> 00:00:09,075
+The data is fine. The relationships aren't.
+
+4
+00:00:09,575 --> 00:00:14,160
+In this lesson, you'll learn how
+relationships decide which filters reach
+which
+
+5
+00:00:14,160 --> 00:00:14,450
+rows.
+
+6
+00:00:16,150 --> 00:00:18,449
+Lesson 16. Relationships.
+
+7
+00:00:18,949 --> 00:00:20,225
+You'll set cardinality.
+
+8
+00:00:20,725 --> 00:00:22,462
+Choose the cross-filter direction.
+
+9
+00:00:22,962 --> 00:00:26,533
+And use active, inactive, and many-to-many
+relationships.
+
+10
+00:00:28,233 --> 00:00:31,231
+Cardinality says how many rows can match on
+each side.
+
+11
+00:00:31,731 --> 00:00:34,915
+One to many, or many-to-one, is the normal
+star.
+
+12
+00:00:34,915 --> 00:00:36,507
+One product, many sales.
+
+13
+00:00:37,007 --> 00:00:39,565
+One to one means both sides are unique.
+
+14
+00:00:39,565 --> 00:00:42,846
+It's rare, and the two tables can often be
+merged.
+
+15
+00:00:43,346 --> 00:00:45,943
+Many to many means neither side is unique.
+
+16
+00:00:45,943 --> 00:00:49,901
+It works, but use it with care, because
+totals can surprise you.
+
+17
+00:00:51,601 --> 00:00:54,634
+Cross filter direction says which way
+filters flow.
+
+18
+00:00:55,134 --> 00:00:58,252
+Single means the one side filters the many
+side.
+
+19
+00:00:58,252 --> 00:00:59,681
+Product filters sales.
+
+20
+00:00:59,681 --> 00:01:02,280
+That's the default, and the best choice.
+
+21
+00:01:02,780 --> 00:01:06,853
+Both means filters also flow back, from
+sales to products.
+
+22
+00:01:06,853 --> 00:01:10,574
+It can help in special cases, but it slows
+the model,
+
+23
+00:01:10,574 --> 00:01:12,751
+and can create ambiguous paths.
+
+24
+00:01:14,451 --> 00:01:19,361
+Here's Tidewell in model view, after loading
+Sales, Products, and RegionTargets.
+
+25
+00:01:19,861 --> 00:01:24,712
+Power BI already created two relationships,
+because the column names match.
+
+26
+00:01:24,712 --> 00:01:26,006
+Product, and Region.
+
+27
+00:01:26,506 --> 00:01:29,335
+The one sits on Products and RegionTargets.
+
+28
+00:01:29,335 --> 00:01:30,849
+The many sits on Sales.
+
+29
+00:01:30,849 --> 00:01:33,876
+And the arrow shows a single filter
+direction.
+
+30
+00:01:35,576 --> 00:01:37,014
+Now we need dates.
+
+31
+00:01:37,014 --> 00:01:41,965
+On the Home tab, choose New table, and enter
+a quick calendar.
+
+32
+00:01:41,965 --> 00:01:46,437
+DimDate = CALENDAR, from January 1 to
+December 31, 2025.
+
+33
+00:01:46,437 --> 00:01:50,350
+We'll build a full date table in the next
+lesson.
+
+34
+00:01:50,850 --> 00:01:54,362
+Open Manage relationships, and choose New
+relationship.
+
+35
+00:01:54,362 --> 00:01:57,875
+For the from table, choose Sales, and select
+OrderDate.
+
+36
+00:01:58,375 --> 00:02:01,719
+For the to table, choose DimDate, and select
+Date.
+
+37
+00:02:01,719 --> 00:02:07,003
+Power BI fills in the cardinality, many-to-
+one, and the cross-filter direction,
+
+38
+00:02:07,003 --> 00:02:07,471
+single.
+
+39
+00:02:07,971 --> 00:02:11,413
+Open the cardinality list to see all four
+options.
+
+40
+00:02:11,413 --> 00:02:15,337
+Then the cross-filter list. Single, or both.
+Choose Save.
+
+41
+00:02:17,037 --> 00:02:20,081
+Now do the same for ShipDate, to the same
+Date column.
+
+42
+00:02:20,581 --> 00:02:23,788
+Power BI saves it, but it can't make it
+active.
+
+43
+00:02:23,788 --> 00:02:27,200
+Only one active path can exist between two
+tables.
+
+44
+00:02:27,700 --> 00:02:31,722
+In model view, the inactive relationship is
+a dashed line.
+
+45
+00:02:31,722 --> 00:02:34,288
+Filters use the solid one, OrderDate.
+
+46
+00:02:34,788 --> 00:02:38,986
+To use ShipDate in a measure, you'll turn it
+on with USERELATIONSHIP.
+
+47
+00:02:38,986 --> 00:02:41,237
+That's coming in the DAX masterclass.
+
+48
+00:02:42,937 --> 00:02:44,242
+Last, many-to-many.
+
+49
+00:02:44,742 --> 00:02:49,455
+Say targets are set per region and month,
+but sales are per order line.
+
+50
+00:02:49,455 --> 00:02:51,381
+Region repeats on both sides.
+
+51
+00:02:51,881 --> 00:02:55,315
+Power BI allows a many-to-many relationship
+here.
+
+52
+00:02:55,315 --> 00:03:00,923
+A cleaner choice is a small Region
+dimension, joined one-to-many to both
+tables.
+
+53
+00:03:00,923 --> 00:03:03,166
+Now both facts share one filter.
+
+54
+00:03:04,866 --> 00:03:07,665
+On the exam, this is skill M1.3.
+
+55
+00:03:08,165 --> 00:03:13,003
+A filter must flow from the one side to the
+many side, think single direction.
+
+56
+00:03:13,503 --> 00:03:16,153
+Two date columns point to one date table,
+
+57
+00:03:16,153 --> 00:03:19,191
+think one active and one inactive
+relationship.
+
+58
+00:03:19,691 --> 00:03:23,776
+Neither column is unique, think many-to-
+many, or a bridge dimension.
+
+59
+00:03:25,476 --> 00:03:26,761
+Four common mistakes.
+
+60
+00:03:27,261 --> 00:03:30,315
+One. Setting every relationship to both
+directions.
+
+61
+00:03:30,815 --> 00:03:31,087
+Two.
+
+62
+00:03:31,087 --> 00:03:35,780
+Expecting an inactive relationship to filter
+without USERELATIONSHIP.
+
+63
+00:03:36,280 --> 00:03:38,924
+Three. Many to many where a dimension would
+do.
+
+64
+00:03:39,424 --> 00:03:42,084
+Four. Trusting autodetect without checking
+it.
+
+65
+00:03:43,784 --> 00:03:46,122
+Knowledge check. Pause and answer these
+four.
+
+66
+00:03:46,622 --> 00:03:49,309
+One. Products to sales is what cardinality?
+
+67
+00:03:49,809 --> 00:03:50,039
+Two.
+
+68
+00:03:50,039 --> 00:03:53,789
+Which cross-filter direction is the default,
+and the best choice?
+
+69
+00:03:54,289 --> 00:03:57,700
+Three. How does an inactive relationship
+look in model view?
+
+70
+00:03:58,200 --> 00:04:01,820
+Four. Which DAX function activates an
+inactive relationship?
+
+71
+00:04:07,320 --> 00:04:11,106
+One, one-to-many. Two, single. Three, a
+dashed line.
+
+72
+00:04:11,106 --> 00:04:12,999
+And four, USERELATIONSHIP.
+
+73
+00:04:14,700 --> 00:04:15,668
+Let's recap.
+
+74
+00:04:16,168 --> 00:04:19,761
+Cardinality says how rows match. One to many
+is the star.
+
+75
+00:04:20,261 --> 00:04:22,345
+Single direction is the default.
+
+76
+00:04:22,345 --> 00:04:24,168
+Use both only when you must.
+
+77
+00:04:24,668 --> 00:04:27,032
+One active path between two tables.
+
+78
+00:04:27,032 --> 00:04:29,194
+Others are inactive, and dashed.
+
+79
+00:04:29,694 --> 00:04:32,719
+Next, date tables and role playing
+dimensions.
+
+80
+00:04:32,719 --> 00:04:36,008
+Order dates, ship dates, and marking a date
+table.
+
+81
+00:04:36,508 --> 00:04:41,326
+If this helped you, please like the video,
+share it with someone learning Power BI,
+
+82
+00:04:41,326 --> 00:04:43,300
+and subscribe for the next lesson.
+

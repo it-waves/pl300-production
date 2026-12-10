@@ -1,0 +1,27 @@
+
+SC.l16auto=(p,t)=>realZ('Real software','Autodetected relationships',[
+ [0,I16('b1_model_auto'),[[166,235,802,300,'Sales · Products · RegionTargets',C.cy,'below']],[700,376]],
+ [bt(1),I16('b1_model_auto'),[[398,325,52,20,'Region',C.am,'below'],[684,295,50,45,'Product',C.am,'below']],[700,376]],
+ [bt(2),I16('b1_model_auto'),[[450,235,234,300,'Many side',C.cy,'below'],[734,235,234,176,'One side',C.gr,'right']],[700,376]],
+],ch16(4),'Model view');
+
+SC.l16create=(p,t)=>realZ('Real software','Create a relationship',[
+ [0,I16('c1_dax_table'),[[125,165,370,24,'DimDate = CALENDAR(…)',C.am,'below']],[700,376]],
+ [mid(0,.65),I16('c3_model_date'),[[966,282,234,200,'DimDate · one Date column',C.gr,'right']],[960,376]],
+ [bt(1),I16('d1_manage'),[[556,217,158,32,'New relationship',C.gr,'right']],DQ16],
+ [mid(1,.45),I16('d3_from_list'),[[641,282,320,96,'Pick the from table',C.cy,'right']],DQ16],
+ [mid(1,.8),I16('d3_filled'),[[641,258,320,24,'Sales',C.cy,'right'],[835,298,96,95,'OrderDate',C.am,'right']],DQ16],
+ [bt(2),I16('d3_filled'),[[641,452,320,24,'DimDate',C.cy,'right'],[641,492,98,95,'Date',C.am,'right']],DQ16],
+ [mid(2,.6),I16('d3_filled'),[[641,648,311,24,'Many to one (*:1)',C.gr,'below'],[968,648,311,24,'Single',C.gr,'below']],DQ16],
+ [bt(3),I16('d4_cardinality_list'),[[641,672,320,104,'All four cardinalities',C.am,'right']],DQ16],
+ [mid(3,.45),I16('d5_crossfilter_list'),[[968,672,320,50,'Single · Both',C.am,'left']],DQ16],
+ [mid(3,.8),I16('d7_saved'),[[576,307,840,30,'Sales (OrderDate) → DimDate (Date) · Active',C.gr,'below']],DQ16],
+],ch16(5),'Manage relationships');
+
+SC.l16inactive=(p,t)=>realZ('Real software','Active and inactive',[
+ [0,I16('d8_filled'),[[641,258,320,24,'Sales',C.cy,'right'],[980,300,96,95,'ShipDate',C.am,'right'],[641,492,98,95,'Date',C.am,'right']],DQ16],
+ [bt(1),I16('d8_filled'),[[641,686,230,22,'Can’t be active',C.rd,'right']],DQ16],
+ [mid(1,.5),I16('d9_two_rels'),[[560,446,800,30,'Sales (ShipDate) → DimDate · Inactive',C.am,'below']],DQ16],
+ [bt(2),I16('e1_model_inactive'),[[684,350,180,90,'Dashed = inactive',C.am,'below'],[968,285,234,200,'DimDate',C.gr,'right']],[960,376]],
+ [bt(3),I16('e1_model_inactive'),[[1500,256,100,24,'ShipDate',C.am,'left'],[1368,430,80,24,'Active: No',C.rd,'left']],[1200,376]],
+],ch16(6),'One active path');
