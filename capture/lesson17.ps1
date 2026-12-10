@@ -146,6 +146,17 @@ Keys '{ESC}'; Start-Sleep 3
 ClickAny @('Model view') 5 | Out-Null; Start-Sleep 8
 Away; Shot 'c4_model'
 ClickAny @('Manage relationships') 5 | Out-Null; Start-Sleep 6
+function NewRel($fromCol,$toCol,$tag) {
+  ClickAny @('New relationship','New relationship...') 5 | Out-Null; Start-Sleep 6
+  [U]::Click(800,270); Start-Sleep 2; Away; Shot "${tag}_from_list"
+  if (-not (ClickLI 'Sales')) { Keys 'Sales'; Start-Sleep 1; Keys '{ENTER}' }; Start-Sleep 5
+  if ($fromCol -eq 'ShipDate') { [U]::SetCursorPos(950,350); Start-Sleep 1; foreach ($k in 1..10) { [U]::mouse_event(0x1000,0,0,240,0); Start-Sleep -Milliseconds 150 }; Start-Sleep 1 }
+  if ($fromCol -eq 'ShipDate') { [U]::Click(1010,308) } else { ClickNamedAfter $fromCol 290 600 | Out-Null }; Start-Sleep 2
+  [U]::Click(800,455); Start-Sleep 2
+  if (-not (ClickLI 'DimDate')) { Keys 'DimDate'; Start-Sleep 1; Keys '{ENTER}' }; Start-Sleep 5
+  ClickNamedAfter $toCol 480 600 | Out-Null; Start-Sleep 3
+  Away; Shot "${tag}_filled"
+}
 NewRel 'OrderDate' 'Date' 'd3'
 Away; Shot 'd6_before_save'
 [U]::Click(1164,863); Start-Sleep 6
