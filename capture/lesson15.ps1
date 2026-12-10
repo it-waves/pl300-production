@@ -203,9 +203,9 @@ Away; Shot 'm1_report'
 ClickAny @('Model view') 5 | Out-Null; Start-Sleep 10
 Away; Shot 'm2_model'
 ClickAny @('Table view') 5 | Out-Null; Start-Sleep 8
-ClickNamedAfter 'FactSales' 600 1700 | Out-Null; Start-Sleep 6
+ClickNamedAfter 'FactSales' 150 1700 | Out-Null; Start-Sleep 6
 Away; Shot 'm3_fact_table'
-ClickNamedAfter 'DimProduct' 600 1700 | Out-Null; Start-Sleep 6
+ClickNamedAfter 'DimProduct' 150 1700 | Out-Null; Start-Sleep 6
 Away; Shot 'm4_dim_table'
 ClickAny @('Model view') 5 | Out-Null; Start-Sleep 6
 ClickAny @('Manage relationships') 5 | Out-Null; Start-Sleep 6
