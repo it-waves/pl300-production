@@ -1,0 +1,11 @@
+0:00 Order date or ship date?
+0:17 Lesson goals
+0:30 Why a date table
+0:53 Build DimDate with DAX
+1:15 Mark as date table
+1:38 Role-playing dimensions
+2:01 USERELATIONSHIP measure
+2:30 How this appears on PL-300
+2:53 4 common mistakes
+3:11 Knowledge check
+3:47 Recap and next lesson

@@ -1,0 +1,30 @@
+
+SC.l17build=(p,t)=>realZ('Real software','Build DimDate with DAX',[
+ [0,I17('c1_dax_table'),[[125,165,1080,24,'New table: DimDate = ADDCOLUMNS(CALENDAR(…), …)',C.am,'below']],[700,376]],
+ [bt(1),I17('c1_dax_table'),[[230,165,300,24,'CALENDAR: one row per day',C.cy,'below'],[640,165,560,24,'Year · Month · MonthNo',C.gr,'below']],[700,376]],
+ [bt(2),I17('c2_dimdate_table'),[[40,198,345,540,'One row per day',C.gr,'right']],[700,376]],
+ [mid(2,.5),I17('c2_dimdate_table'),[[0,1012,190,18,'DimDate (365 rows)',C.gr,'right']],[700,656]],
+],ch17(3),'New table');
+
+SC.l17mark=(p,t)=>realZ('Real software','Mark as date table',[
+ [0,I17('c2_dimdate_table'),[[500,72,82,70,'Mark as date table',C.am,'right']],[700,376]],
+ [mid(0,.6),I17('c3_mark_dialog'),[[568,330,300,70,'Mark as a date table: Off',C.am,'right']],DQ17],
+ [bt(1),I17('c3b_mark_on'),[[568,330,300,70,'On',C.gr,'right'],[568,425,300,40,'Choose a column',C.cy,'right']],DQ17],
+ [mid(1,.35),I17('c3c_mark_list'),[[568,460,300,26,'Date',C.am,'right']],DQ17],
+ [bt(2),I17('c3d_mark_valid'),[[568,428,300,60,'Validated successfully',C.gr,'right'],[1206,805,63,32,'Save',C.gr,'left']],DQ17],
+ [mid(2,.65),I17('c3e_marked'),[[40,198,345,540,'DimDate is the date table',C.gr,'right']],[700,376]],
+],ch17(4),'Table tools');
+
+SC.l17role=(p,t)=>realZ('Real software','One table, two roles',[
+ [0,I17('d3_filled'),[[835,298,96,95,'OrderDate',C.cy,'right'],[641,492,98,95,'Date',C.gr,'right']],DQ17],
+ [bt(1),I17('d9_two_rels'),[[560,307,800,30,'OrderDate · Active',C.gr,'below'],[560,446,800,30,'ShipDate · Inactive',C.am,'below']],DQ17],
+ [bt(2),I17('e1_model_inactive'),[[700,330,150,105,'Dashed = ShipDate',C.am,'below'],[968,285,234,200,'DimDate',C.gr,'right']],[960,376]],
+],ch17(5),'Role-playing dimension');
+
+SC.l17measure=(p,t)=>realZ('Real software','USERELATIONSHIP measure',[
+ [0,I17('f1_measure'),[[125,165,700,24,'New measure',C.am,'below']],[700,376]],
+ [bt(1),I17('f2_measure_done'),[[300,165,520,24,'CALCULATE(SUM(Sales[Revenue]), …)',C.cy,'below']],[700,376]],
+ [mid(1,.5),I17('f2_measure_done'),[[560,165,280,24,'USERELATIONSHIP(ShipDate, Date)',C.am,'below']],[700,376]],
+ [bt(2),I17('f2_measure_done'),[[972,433,220,24,'Revenue by Ship Date',C.gr,'right'],[700,330,150,105,'Model unchanged',C.am,'below']],[960,376]],
+ [bt(3),I17('f2_measure_done'),[[968,285,234,200,'Or: one DimDate copy per role',C.cy,'right']],[960,376]],
+],ch17(6),'Measure');
