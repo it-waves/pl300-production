@@ -132,6 +132,7 @@ ClickAny @('Model view') 5 | Out-Null; Start-Sleep 10
 Away; Shot 'b1_model_auto'
 # --- L17: full date table
 ClickAny @('New table') 5 | Out-Null; Start-Sleep 6
+[U]::Click(700,178); Start-Sleep 1; Keys '^a'; Start-Sleep 1
 Keys (Lit 'DimDate = ADDCOLUMNS(CALENDAR(DATE(2025,1,1), DATE(2025,12,31)), "Year", YEAR([Date]), "Month", FORMAT([Date], "MMM"), "MonthNo", MONTH([Date]))'); Start-Sleep 2
 Away; Shot 'c1_dax_table'
 Keys '{ENTER}'; Start-Sleep 12
@@ -197,6 +198,7 @@ function Drag($x1,$y1,$x2,$y2) { [U]::SetCursorPos($x1,$y1); Start-Sleep -Millis
 function Ctr($e) { $r=$e.Current.BoundingRectangle; return @([int]($r.X+$r.Width/2),[int]($r.Y+$r.Height/2)) }
 function NewM($f,$fmt,$tag) {
   ClickAny @('New measure') 5 | Out-Null; Start-Sleep 6
+  [U]::Click(700,178); Start-Sleep 1; Keys '^a'; Start-Sleep 1
   Keys (Lit $f); Start-Sleep 2; Away; Shot "${tag}_typed"
   Keys '{ENTER}'; Start-Sleep 8
   SelectCombo 'Home table' 'Sales' | Out-Null; Start-Sleep 3
@@ -237,8 +239,8 @@ Away; Shot 'q1_quick_pane'
 [U]::Click(1383,308); Start-Sleep 3
 Away; Shot 'q2_calc_list'
 DumpNames 'n_qlist.txt'
-if (-not (ClickLI 'Running total')) { Keys 'Running total'; Start-Sleep 1; Keys '{ENTER}' }; Start-Sleep 5
-Away; Shot 'q3_running_total'
+if (-not (ClickLI 'Average per category')) { Keys '{DOWN}{ENTER}' }; Start-Sleep 5
+Away; Shot 'q3_avg_per_cat'
 DumpNames 'n_qfields.txt'
 $cn = New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::NameProperty, 'Add data fields here')
 $zones=@(); foreach ($e in (Root).FindAll([System.Windows.Automation.TreeScope]::Descendants,$cn)) { $r=$e.Current.BoundingRectangle; if ($r.X -gt 1200 -and $r.X -lt 1560 -and $r.Width -gt 0) { $zones+=,$e; Write-Host "ZONE $([int]$r.X),$([int]$r.Y)" } }
@@ -254,6 +256,7 @@ DumpNames 'n_qadded.txt'
 ClickAny @('Table view') 5 | Out-Null; Start-Sleep 8
 Fld 'Sales' | Out-Null; Start-Sleep 5
 ClickAny @('New column') 5 | Out-Null; Start-Sleep 6
+[U]::Click(700,178); Start-Sleep 1; Keys '^a'; Start-Sleep 1
 Keys (Lit 'Line Total = Sales[Units] * Sales[UnitPrice]'); Start-Sleep 2
 Away; Shot 'c1_column_formula'
 Keys '{ENTER}'; Start-Sleep 10
@@ -263,6 +266,7 @@ DumpNames 'n_column.txt'
 # --- calculated table
 ClickAny @('Table tools') 5 | Out-Null; Start-Sleep 3
 ClickAny @('New table') 5 | Out-Null; Start-Sleep 6
+[U]::Click(700,178); Start-Sleep 1; Keys '^a'; Start-Sleep 1
 Keys (Lit 'Category List = DISTINCT(Sales[Category])'); Start-Sleep 2
 Away; Shot 't1_table_formula'
 Keys '{ENTER}'; Start-Sleep 10
