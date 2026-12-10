@@ -216,7 +216,7 @@ ClickMenu 'Year Hierarchy' | Out-Null; Start-Sleep 5
 Away; Shot 'i4_hier_done'
 # --- 4. Sales: format, category, summarization
 ClickAny @('Table view') 5 | Out-Null; Start-Sleep 8
-[U]::Click(1770,274); Start-Sleep 5
+LField 'Sales' | Out-Null; Start-Sleep 5
 Away; Shot 'j0_sales'
 DumpNames 'n_sales.txt'
 Header 'Revenue'; Start-Sleep 3
