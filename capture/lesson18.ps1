@@ -172,6 +172,9 @@ NewRel 'OrderDate' 'Date' 'd3'
 [U]::Click(1329,852); Start-Sleep 4
 Away; Shot 'e1_model'
 # ===== L18: table and column properties
+function LField($n) { $c = New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::NameProperty, $n)
+  foreach ($e in (Root).FindAll([System.Windows.Automation.TreeScope]::Descendants,$c)) { $r=$e.Current.BoundingRectangle; if ($r.Width -gt 0 -and $r.X -gt 1450) { Write-Host "LF $n $([int]$r.X),$([int]$r.Y) $($e.Current.ControlType.ProgrammaticName)"; [U]::Click([int]($r.X+$r.Width/2),[int]($r.Y+$r.Height/2)); return $true } }
+  Write-Host "NO LF $n"; return $false }
 function FindEnd($n,$ct,$minX=1440) { $c = New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::ControlTypeProperty, $ct)
   $t0=Get-Date
   while (((Get-Date)-$t0).TotalSeconds -lt 6) {
@@ -232,11 +235,12 @@ DumpNames 'n_revenue_tools.txt'
 SelectCombo 'Format' 'Currency' | Out-Null; Start-Sleep 5
 Away; Shot 'j2_currency'
 ColHdr 'OrderID' | Out-Null; Start-Sleep 4
-Ribbon 'orderid'
-SelectCombo 'Summarization' "Don't summarize" | Out-Null; Start-Sleep 4
+Away; Shot 'j3a_orderid_sum'
+[U]::Click(618,93); Start-Sleep 3; Away; Shot 'j3b_sum_list'
+if (-not (ClickLI "Don't summarize")) { SelectCombo 'Summarization' "Don't summarize" | Out-Null }; Start-Sleep 4
 Away; Shot 'j3_dont_summarize'
 ColHdr 'Region' | Out-Null; Start-Sleep 4
-SelectCombo 'Data category' 'Uncategorized' | Out-Null; Start-Sleep 1
+[U]::Click(618,121); Start-Sleep 3
 Away; Shot 'j4_category_list'
 DumpNames 'n_category.txt'
 Keys '{ESC}'; Start-Sleep 2
