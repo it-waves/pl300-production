@@ -214,7 +214,7 @@ ClickAny @('Report view') 5 | Out-Null; Start-Sleep 8
 LField 'DimDate' | Out-Null; Start-Sleep 3
 Chk 'Month' | Out-Null; Start-Sleep 8
 [U]::Click(700,700); Start-Sleep 2
-foreach ($k in 1..10) { ClickByName 'Zoom In' 3 | Out-Null; Start-Sleep -Milliseconds 700 }
+foreach ($k in 1..8) { ClickByName 'Zoom In' 3 | Out-Null; Start-Sleep -Milliseconds 700 }
 [U]::SetCursorPos(600,500); foreach ($k in 1..15) { [U]::mouse_event(0x0800,0,0,240,0); Start-Sleep -Milliseconds 120 }
 foreach ($k in 1..15) { [U]::mouse_event(0x1000,0,0,-240,0); Start-Sleep -Milliseconds 120 }
 Start-Sleep 2
@@ -254,6 +254,8 @@ DumpNames 'n_error.txt'
 Keys (Lit 'Revenue SUMX = SUMX(Sales, Sales[Units] * Sales[UnitPrice])'); Start-Sleep 2
 Away; Shot 'x2_sumx_typed'
 Keys '{ENTER}'; Start-Sleep 8
+SelectCombo 'Home table' 'Sales' | Out-Null; Start-Sleep 3
+SelectCombo 'Format' 'Currency' | Out-Null; Start-Sleep 3
 DumpNames 'n_sumx.txt'
 Away; Shot 'x3_sumx_done'
 # 4. more iterators
@@ -263,6 +265,7 @@ NewM 'Avg Line Value = AVERAGEX(Sales, Sales[Units] * Sales[UnitPrice])' 'Curren
 Chk 'Total Revenue' | Out-Null; Start-Sleep 6
 Chk 'Revenue SUMX' | Out-Null; Start-Sleep 6
 Away; Shot 'v1_sum_vs_sumx'
+Chk 'Revenue SUMX' | Out-Null; Start-Sleep 5
 Chk 'Gross Margin' | Out-Null; Start-Sleep 6
 Away; Shot 'v2_margin'
 DumpNames 'n_visual.txt'
