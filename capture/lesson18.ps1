@@ -197,6 +197,13 @@ LField 'DimDate' | Out-Null; Start-Sleep 3
 Chk 'Month' | Out-Null; Start-Sleep 8
 LField 'Sales' | Out-Null; Start-Sleep 3
 Chk 'Revenue' | Out-Null; Start-Sleep 8
+Away; Shot 'g2a_small'
+[U]::Click(700,700); Start-Sleep 2
+foreach ($k in 1..10) { ClickByName 'Zoom In' 3 | Out-Null; Start-Sleep -Milliseconds 700 }
+Start-Sleep 3
+[U]::SetCursorPos(600,500); foreach ($k in 1..15) { [U]::mouse_event(0x0800,0,0,240,0); Start-Sleep -Milliseconds 120 }
+foreach ($k in 1..15) { [U]::mouse_event(0x1000,0,0,-240,0); Start-Sleep -Milliseconds 120 }
+Start-Sleep 3
 Away; Shot 'g2_month_visual'
 DumpNames 'n_visual.txt'
 # --- 2. Table view: sort Month by MonthNo
