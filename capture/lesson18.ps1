@@ -172,79 +172,87 @@ NewRel 'OrderDate' 'Date' 'd3'
 [U]::Click(1329,852); Start-Sleep 4
 Away; Shot 'e1_model'
 # ===== L18: table and column properties
-function RField($n) { $c = New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::NameProperty, $n)
-  foreach ($e in (Root).FindAll([System.Windows.Automation.TreeScope]::Descendants,$c)) { $r=$e.Current.BoundingRectangle; if ($r.Width -gt 0 -and $r.X -gt 1450) { Write-Host "RF $n $([int]$r.X),$([int]$r.Y)"; RClick ([int]($r.X+$r.Width/2)) ([int]($r.Y+$r.Height/2)); return $true } }
-  Write-Host "NO RF $n"; return $false }
-function LField($n) { $c = New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::NameProperty, $n)
-  foreach ($e in (Root).FindAll([System.Windows.Automation.TreeScope]::Descendants,$c)) { $r=$e.Current.BoundingRectangle; if ($r.Width -gt 0 -and $r.X -gt 1450) { Write-Host "LF $n $([int]$r.X),$([int]$r.Y) $($e.Current.ControlType.ProgrammaticName)"; [U]::Click([int]($r.X+$r.Width/2),[int]($r.Y+$r.Height/2)); return $true } }
-  Write-Host "NO LF $n"; return $false }
-# --- 1. Report view: Month in a table visual (alphabetical problem)
+function FindEnd($n,$ct,$minX=1440) { $c = New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::ControlTypeProperty, $ct)
+  $t0=Get-Date
+  while (((Get-Date)-$t0).TotalSeconds -lt 6) {
+   foreach ($e in (Root).FindAll([System.Windows.Automation.TreeScope]::Descendants,$c)) { $nm=$e.Current.Name.Trim(); $r=$e.Current.BoundingRectangle; if ($r.Width -gt 0 -and $r.X -ge $minX -and ($nm -eq $n -or $nm -like "* $n")) { Write-Host "FE '$($e.Current.Name)' $([int]$r.X),$([int]$r.Y),$([int]$r.Width)"; return $e } }
+   Start-Sleep -Milliseconds 500 }
+  Write-Host "NO FE $n"; return $null }
+$TI=[System.Windows.Automation.ControlType]::TreeItem
+$CBX=[System.Windows.Automation.ControlType]::CheckBox
+$DI=[System.Windows.Automation.ControlType]::DataItem
+function Fld($n) { $e=FindEnd $n $TI; if ($e) { $r=$e.Current.BoundingRectangle; [U]::Click([int]($r.X+60),[int]($r.Y+$r.Height/2)); return $true }; return $false }
+function RFld($n) { $e=FindEnd $n $TI; if ($e) { $r=$e.Current.BoundingRectangle; RClick ([int]($r.X+70)) ([int]($r.Y+$r.Height/2)); return $true }; return $false }
+function Chk($n) { $e=FindEnd $n $CBX; if ($e) { ClickEl $e; return $true }; return $false }
+function ColHdr($n) { $e=FindEnd "$n with filter button" $DI 0; if (-not $e) { $c=New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::NameProperty,"$n with filter button"); $e=(Root).FindFirst([System.Windows.Automation.TreeScope]::Descendants,$c) }
+  if ($e) { $r=$e.Current.BoundingRectangle; Write-Host "COL $n $([int]$r.X),$([int]$r.Y)"; [U]::Click([int]($r.X+18),[int]($r.Y+$r.Height/2)); return $true }; Write-Host "NO COL $n"; return $false }
+function Ribbon($tag) { $cc = New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::IsEnabledProperty, $true)
+  foreach ($e in (Root).FindAll([System.Windows.Automation.TreeScope]::Descendants,$cc)) { $r=$e.Current.BoundingRectangle; if ($r.Width -gt 0 -and $r.Y -ge 66 -and $r.Y -lt 160 -and $e.Current.Name) { Write-Host ("RB[$tag] {0} '{1}' {2},{3},{4}" -f $e.Current.ControlType.ProgrammaticName,$e.Current.Name,[int]$r.X,[int]$r.Y,[int]$r.Width) } } }
+# --- 1. Report view: Month + Revenue table visual
 ClickAny @('Report view') 5 | Out-Null; Start-Sleep 8
-DumpNames 'n_report.txt'
-Away; Shot 'g0_report'
 LField 'DimDate' | Out-Null; Start-Sleep 3
-Away; Shot 'g1_dimdate_open'
-DumpNames 'n_report_dimdate.txt'
-$cb = New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::ControlTypeProperty, [System.Windows.Automation.ControlType]::CheckBox)
-foreach ($e in (Root).FindAll([System.Windows.Automation.TreeScope]::Descendants,$cb)) { $r=$e.Current.BoundingRectangle; if ($r.Width -gt 0 -and $r.X -gt 1450) { Write-Host ("CB '{0}' {1},{2}" -f $e.Current.Name,[int]$r.X,[int]$r.Y) } }
-foreach ($e in (Root).FindAll([System.Windows.Automation.TreeScope]::Descendants,$cb)) { $r=$e.Current.BoundingRectangle; if ($r.Width -gt 0 -and $r.X -gt 1450 -and $e.Current.Name -like 'Month*' -and $e.Current.Name -notlike 'MonthNo*') { ClickEl $e; break } }
-Start-Sleep 6; Away; Shot 'g2_month_visual'
+Chk 'Month' | Out-Null; Start-Sleep 8
+LField 'Sales' | Out-Null; Start-Sleep 3
+Chk 'Revenue' | Out-Null; Start-Sleep 8
+Away; Shot 'g2_month_visual'
+DumpNames 'n_visual.txt'
 # --- 2. Table view: sort Month by MonthNo
 ClickAny @('Table view') 5 | Out-Null; Start-Sleep 8
-[U]::Click(1770,250); Start-Sleep 5
-Header 'Month'; Start-Sleep 3
+Fld 'DimDate' | Out-Null; Start-Sleep 5
+ColHdr 'Month' | Out-Null; Start-Sleep 4
 Away; Shot 'h1_month_selected'
+Ribbon 'month'
 DumpNames 'n_table_month.txt'
 ClickAny @('Sort by column') 5 | Out-Null; Start-Sleep 3
 Away; Shot 'h2_sortby_menu'
 DumpNames 'n_sortby_menu.txt'
-if (-not (ClickMenu 'MonthNo')) { ClickNamedAfter 'MonthNo' 150 300 | Out-Null }; Start-Sleep 6
+if (-not (ClickMenu 'MonthNo')) { if (-not (ClickLI 'MonthNo')) { ClickNamedAfter 'MonthNo' 150 300 | Out-Null } }; Start-Sleep 6
 Away; Shot 'h3_sorted'
 ClickAny @('Report view') 5 | Out-Null; Start-Sleep 8
 Away; Shot 'h4_visual_sorted'
 # --- 3. Hierarchy from Year + Month
-RField 'Year' | Out-Null; Start-Sleep 3
+RFld 'Year' | Out-Null; Start-Sleep 3
 Away; Shot 'i1_year_menu'
 DumpNames 'n_year_menu.txt'
 ClickMenu 'Create hierarchy' | Out-Null; Start-Sleep 5
 Away; Shot 'i2_hier_created'
-RField 'Month' | Out-Null; Start-Sleep 3
+RFld 'Month' | Out-Null; Start-Sleep 3
 ClickMenu 'Add to hierarchy' $true | Out-Null; Start-Sleep 3
 Away; Shot 'i3_add_to_hier'
 DumpNames 'n_addhier.txt'
 ClickMenu 'Year Hierarchy' | Out-Null; Start-Sleep 5
 Away; Shot 'i4_hier_done'
-# --- 4. Sales: format, category, summarization
+# --- 4. Sales: format, summarization, category
 ClickAny @('Table view') 5 | Out-Null; Start-Sleep 8
-LField 'Sales' | Out-Null; Start-Sleep 5
-Away; Shot 'j0_sales'
-DumpNames 'n_sales.txt'
-Header 'Revenue'; Start-Sleep 3
+Fld 'Sales' | Out-Null; Start-Sleep 5
+ColHdr 'Revenue' | Out-Null; Start-Sleep 4
 Away; Shot 'j1_revenue_selected'
+Ribbon 'revenue'
 DumpNames 'n_revenue_tools.txt'
-$cc = New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::ControlTypeProperty, [System.Windows.Automation.ControlType]::ComboBox)
-foreach ($e in (Root).FindAll([System.Windows.Automation.TreeScope]::Descendants,$cc)) { $r=$e.Current.BoundingRectangle; if ($r.Width -gt 0 -and $r.Y -lt 200) { Write-Host ("RIBBON COMBO '{0}' {1},{2},{3}" -f $e.Current.Name,[int]$r.X,[int]$r.Y,[int]$r.Width) } }
 SelectCombo 'Format' 'Currency' | Out-Null; Start-Sleep 5
 Away; Shot 'j2_currency'
-Header 'OrderID'; Start-Sleep 3
+ColHdr 'OrderID' | Out-Null; Start-Sleep 4
+Ribbon 'orderid'
 SelectCombo 'Summarization' "Don't summarize" | Out-Null; Start-Sleep 4
 Away; Shot 'j3_dont_summarize'
-SelectCombo 'Summarization' "Don't summarize" | Out-Null; Start-Sleep 1
-Header 'Region'; Start-Sleep 3
+ColHdr 'Region' | Out-Null; Start-Sleep 4
 SelectCombo 'Data category' 'Uncategorized' | Out-Null; Start-Sleep 1
 Away; Shot 'j4_category_list'
 DumpNames 'n_category.txt'
 Keys '{ESC}'; Start-Sleep 2
-# --- 5. Hide fields + model view properties
+# --- 5. Hide OrderID + Properties pane
 ClickAny @('Report view') 5 | Out-Null; Start-Sleep 8
-LField 'Sales' | Out-Null; Start-Sleep 3
-RField 'OrderID' | Out-Null; Start-Sleep 3
+Away; Shot 'k0_report_after'
+RFld 'OrderID' | Out-Null; Start-Sleep 3
 Away; Shot 'k1_hide_menu'
+DumpNames 'n_hide_menu.txt'
 ClickMenu 'Hide' | Out-Null; Start-Sleep 4
 Away; Shot 'k2_hidden'
 ClickAny @('Model view') 5 | Out-Null; Start-Sleep 8
-Away; Shot 'k3_model'
-DumpNames 'n_model.txt'
+LField 'Sales' | Out-Null; Start-Sleep 3
+Fld 'Revenue' | Out-Null; Start-Sleep 4
+Away; Shot 'k3_model_props'
+DumpNames 'n_model_props.txt'
 
 $rec.WaitForExit(5000) | Out-Null
 Stop-Transcript
