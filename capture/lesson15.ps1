@@ -200,19 +200,16 @@ DumpNames 'names_fact.txt'
 ClickAny @('Home') 3 | Out-Null; Start-Sleep 2
 ClickAny @('Close & Apply') 5 | Out-Null; Start-Sleep 45
 Away; Shot 'm1_report'
-DumpNames 'names_report.txt'
 ClickAny @('Model view') 5 | Out-Null; Start-Sleep 10
 Away; Shot 'm2_model'
-DumpNames 'names_model.txt'
 ClickAny @('Table view') 5 | Out-Null; Start-Sleep 8
-ClickAny @('FactSales') 4 | Out-Null; Start-Sleep 6
+ClickNamedAfter 'FactSales' 600 1700 | Out-Null; Start-Sleep 6
 Away; Shot 'm3_fact_table'
-ClickAny @('DimProduct') 4 | Out-Null; Start-Sleep 6
+ClickNamedAfter 'DimProduct' 600 1700 | Out-Null; Start-Sleep 6
 Away; Shot 'm4_dim_table'
 ClickAny @('Model view') 5 | Out-Null; Start-Sleep 6
 ClickAny @('Manage relationships') 5 | Out-Null; Start-Sleep 6
 Away; Shot 'm5_manage_rel'
-DumpNames 'names_rel.txt'
 Keys '{ESC}'; Start-Sleep 3
 
 $rec.WaitForExit(5000) | Out-Null
