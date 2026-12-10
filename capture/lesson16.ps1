@@ -152,16 +152,15 @@ function NewRel($fromCol,$toCol,$tag) {
   Away; Shot "${tag}_filled"
 }
 NewRel 'OrderDate' 'Date' 'd3'
-DumpNames 'names_rel_filled.txt'
-[U]::Click(796,642); Start-Sleep 2; Away; Shot 'd4_cardinality_list'; Keys '{ESC}'; Start-Sleep 2
-[U]::Click(1124,642); Start-Sleep 2; Away; Shot 'd5_crossfilter_list'; Keys '{ESC}'; Start-Sleep 2
+[U]::Click(796,642); Start-Sleep 2; Away; Shot 'd4_cardinality_list'; [U]::Click(796,642); Start-Sleep 2
+[U]::Click(1124,642); Start-Sleep 2; Away; Shot 'd5_crossfilter_list'; [U]::Click(1124,642); Start-Sleep 2
 Away; Shot 'd6_before_save'
-ClickNamedAfter 'Save' 800 1100 | Out-Null; Start-Sleep 6
+[U]::Click(1164,863); Start-Sleep 6
 Away; Shot 'd7_saved'
 NewRel 'ShipDate' 'Date' 'd8'
-ClickNamedAfter 'Save' 800 1100 | Out-Null; Start-Sleep 6
+[U]::Click(1164,863); Start-Sleep 6
 Away; Shot 'd9_two_rels'
-ClickNamedAfter 'Close' 700 1000 | Out-Null; Start-Sleep 4
+[U]::Click(1329,852); Start-Sleep 4
 Away; Shot 'e1_model_inactive'
 DumpNames 'names_end.txt'
 
