@@ -152,8 +152,8 @@ function NewRel($fromCol,$toCol,$tag) {
   Away; Shot "${tag}_filled"
 }
 NewRel 'OrderDate' 'Date' 'd3'
-[U]::Click(796,642); Start-Sleep 2; Away; Shot 'd4_cardinality_list'; [U]::Click(796,642); Start-Sleep 2
-[U]::Click(1124,642); Start-Sleep 2; Away; Shot 'd5_crossfilter_list'; [U]::Click(1124,642); Start-Sleep 2
+[U]::Click(796,660); Start-Sleep 2; Away; Shot 'd4_cardinality_list'; [U]::Click(796,660); Start-Sleep 2
+[U]::Click(1124,660); Start-Sleep 2; Away; Shot 'd5_crossfilter_list'; [U]::Click(1124,660); Start-Sleep 2
 Away; Shot 'd6_before_save'
 [U]::Click(1164,863); Start-Sleep 6
 Away; Shot 'd7_saved'
