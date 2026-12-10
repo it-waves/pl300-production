@@ -161,7 +161,7 @@ Away; Shot 'd7_saved'
 NewRel 'ShipDate' 'Date' 'd8'
 ClickNamedAfter 'Save' 800 1100 | Out-Null; Start-Sleep 6
 Away; Shot 'd9_two_rels'
-ClickAny @('Close') 3 | Out-Null; Start-Sleep 4
+ClickNamedAfter 'Close' 700 1000 | Out-Null; Start-Sleep 4
 Away; Shot 'e1_model_inactive'
 DumpNames 'names_end.txt'
 
