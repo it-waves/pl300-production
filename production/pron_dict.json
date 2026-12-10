@@ -217,5 +217,10 @@
  "USERELATIONSHIP": "use relationship",
  "CALENDAR": "calendar",
  "ADDCOLUMNS": "add columns",
- "CALCULATE": "calculate"
+ "CALCULATE": "calculate",
+ "COUNTROWS": "count rows",
+ "DISTINCT": "distinct",
+ "SUMX": "sum X",
+ "DIVIDE": "divide",
+ "SUM": "sum"
 }

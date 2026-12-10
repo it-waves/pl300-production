@@ -1,0 +1,36 @@
+const FR19=[1220,450];
+SC.l19first=(p,t)=>realZ('Real software','Your first measure',[
+ [0,I19('a2_report_month'),[[867,72,50,73,'New measure',C.am,'below'],[1745,382,170,24,'Sales',C.cy,'left']],[1220,376]],
+ [bt(1),I19('m1_typed'),[[45,164,320,28,'Total Revenue = SUM(Sales[Revenue])',C.am,'below']],[700,376]],
+ [bt(2),I19('m1_done'),[[1745,598,170,24,'Measure: calculator icon',C.gr,'left']],FR19],
+ [mid(2,.55),I19('m4_in_visual'),[[179,283,156,294,'One total per month',C.gr,'right']],[700,376]],
+],ch19(3),'Home tab');
+
+SC.l19more=(p,t)=>realZ('Real software','COUNTROWS and DIVIDE',[
+ [0,I19('m2_typed'),[[45,164,300,28,'Order Count = COUNTROWS(Sales)',C.cy,'below']],[700,376]],
+ [bt(1),I19('m3_typed'),[[45,164,500,28,'DIVIDE([Total Revenue], [Order Count])',C.am,'below']],[700,376]],
+ [bt(2),I19('m3_typed'),[[200,164,340,28,'Measures use measures · blank on zero',C.gr,'below']],[700,376]],
+ [bt(3),I19('m5_three_measures'),[[94,283,380,294,'Calculated per month, on the fly',C.gr,'right']],[700,376]],
+ [mid(3,.55),I19('m5_three_measures'),[[1559,499,180,144,'Three measures in one visual',C.am,'left']],FR19],
+],ch19(4),'Measure tools');
+
+SC.l19quick=(p,t)=>realZ('Real software','Quick measures',[
+ [0,I19('m5_three_measures'),[[916,72,50,73,'Quick measure',C.am,'below']],[700,376]],
+ [mid(0,.5),I19('q1_quick_pane'),[[1220,292,326,33,'Select a calculation',C.cy,'left']],FR19],
+ [bt(1),I19('q2_calc_list'),[[1220,330,330,40,'Average per category',C.am,'left']],FR19],
+ [mid(1,.5),I19('q3_avg_per_cat'),[[1220,397,326,61,'Base value: Total Revenue',C.cy,'left'],[1220,484,326,61,'Category: Month',C.gr,'left']],FR19],
+ [bt(2),I19('q3_avg_per_cat'),[[1220,292,326,33,'Power BI writes the DAX',C.am,'left']],FR19],
+],ch19(5),'Quick measure');
+
+SC.l19column=(p,t)=>realZ('Real software','Calculated column',[
+ [0,I19('c1_column_formula'),[[944,72,44,73,'New column',C.am,'below']],[700,376]],
+ [bt(1),I19('c1_column_formula'),[[45,164,420,28,'Line Total = Sales[Units] * Sales[UnitPrice]',C.am,'below']],[700,376]],
+ [bt(2),I19('c2_column_done'),[[1110,196,86,560,'Stored in every row',C.gr,'left']],[1220,450]],
+],ch19(6),'Column tools');
+
+SC.l19table=(p,t)=>realZ('Real software','Calculated table',[
+ [0,I19('t1_table_formula'),[[45,164,420,28,'Category List = DISTINCT(Sales[Category])',C.am,'below']],[700,376]],
+ [mid(0,.55),I19('t2_table_done'),[[41,196,84,127,'One row per category',C.gr,'right']],[700,376]],
+ [mid(0,.8),I19('t2_table_done'),[[0,1012,190,18,'Category List (5 rows)',C.gr,'right']],[700,656]],
+ [bt(1),I19('t2_table_done'),[[1685,238,230,24,'Calculated table, like DimDate',C.cy,'left']],FR19],
+],ch19(7),'Table tools');

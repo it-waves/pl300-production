@@ -1,0 +1,13 @@
+0:00 Three questions, one tool
+0:17 Lesson goals
+0:32 What a measure is
+0:50 Your first measure: SUM
+1:07 COUNTROWS and DIVIDE
+1:32 Quick measures
+1:52 Calculated column
+2:11 Calculated table
+2:27 Column, measure or table?
+2:49 How this appears on PL-300
+3:09 4 common mistakes
+3:30 Knowledge check
+4:02 Recap and next lesson
