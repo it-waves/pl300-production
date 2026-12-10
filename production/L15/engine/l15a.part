@@ -1,0 +1,87 @@
+// ===== LESSON 15 · STAR SCHEMA AND GRANULARITY =====
+const L15C=['Problem','Goals','Grain','Model view','Table view','Why a star','Snowflake','Exam','Mistakes','Quiz','Recap'];
+const ch15=i=>chrome(i,LBL,L15C);
+const I15=n=>`img/l15_${n}.png`;
+
+SC.l15cold=(p,t)=>{
+ let h=BG+head('Tidewell','Same data, two totals');
+ const A=[['Analyst A','Counts rows as…','Orders',C.cy],['Analyst B','Counts rows as…','Order lines',C.am]];
+ A.forEach(([n,d,v,c],i)=>{h+=`<div class="abs card" style="left:${300+i*700}px;top:260px;width:620px;height:300px;padding:34px;border-color:${c}88;${pop(.3+i*.8,.5)}">${icBox('users',c,64)}<div style="font:800 32px 'Inter Display';margin-top:16px">${n}</div><div style="font:600 24px Inter;color:${C.mut};margin-top:6px">${d}</div><div style="font:900 60px 'Inter Display';color:${c};margin-top:14px">${v}</div></div>`});
+ h+=`<div class="abs" style="left:0;right:0;top:640px;text-align:center;${inn(bt(1),.5)}"><span class="chip" style="font-size:28px;border-color:${C.am};color:${C.aml}">${ic('search',24,C.aml)} What does one row mean?</span></div>`;
+ h+=`<div class="abs" style="left:0;right:0;top:740px;text-align:center;${inn(bt(2),.5)}"><span class="chip" style="font-size:30px;border-color:${C.gr};color:${C.grl}">${ic('target',24,C.grl)} The grain</span></div>`;
+ return h+ch15(0);
+};
+
+SC.l15title=(p,t)=>{
+ let h=BG+`<div class="abs" style="inset:0;background:radial-gradient(900px 500px at 50% 35%,rgba(76,201,240,.13),transparent 70%)"></div>`;
+ h+=`<div class="abs" style="left:0;right:0;top:140px;text-align:center"><div class="kick" style="${inn(.1)}">Lesson 15 · Masterclass 4: Model the data</div><div class="disp" style="font:900 84px/1.05 'Inter Display';margin-top:22px;letter-spacing:-.02em;${inn(.3,.8,30)}">Star schema<br><span style="color:${C.cyl}">and granularity</span></div></div>`;
+ const O=[['target','Name the grain',C.am],['layers','Model view',C.cy],['chart','Why a star wins',C.gr]];
+ O.forEach(([n,l,col],i)=>{h+=`<div class="abs card" style="left:${170+i*540}px;top:500px;width:500px;height:230px;padding:32px;border-color:${col}88;${pop(bt(i+1),.6)}">${icBox(n,col,80)}<div style="font:800 30px/1.25 'Inter Display';margin-top:22px">${l}</div></div>`});
+ return h+ch15(1);
+};
+
+SC.l15grain=(p,t)=>{
+ let h=BG+head('Definition','The grain');
+ h+=`<div class="abs card" style="left:260px;top:230px;width:1400px;height:120px;padding:0 40px;display:flex;align-items:center;gap:26px;border-color:${C.am};${inn(.2,.5)}">${icBox('target',C.am,64)}<span style="font:800 36px 'Inter Display'">Grain = what <span style="color:${C.aml}">one row</span> of a fact table represents</span></div>`;
+ const rows=[['10001','1','Water Filter','1','49'],['10002','2','Trailhead 2P Tent','5','945'],['10003','3','Trail Runner','5','645']];
+ const on=ap(bt(1),.5);
+ h+=`<div class="abs card" style="left:260px;top:390px;width:1400px;padding:22px;opacity:${on}"><div style="font:800 24px Inter;color:${C.cyl};margin-bottom:12px">FactSales · one row = one product on one order</div><div style="display:grid;grid-template-columns:200px 200px 1fr 160px 180px;gap:6px">`+['OrderID','ProductKey','(product)','Units','Revenue'].map((x,i)=>`<div style="font:800 21px Inter;color:${i==2?C.dim:C.cyl};padding:8px 12px;background:rgba(76,201,240,.12);border-radius:8px">${x}</div>`).join('')+rows.map((r,ri)=>r.map((v,ci)=>`<div style="font:600 21px 'DejaVu Sans Mono';padding:8px 12px;border-radius:8px;background:${ri==1&&S.t>bt(1)+1?'rgba(251,191,36,.22)':'rgba(255,255,255,.04)'};color:${ci==2?C.dim:C.ink}">${v}</div>`).join('')).join('')+`</div></div>`;
+ h+=`<div class="abs card" style="left:260px;top:720px;width:680px;height:150px;padding:26px;border-color:${C.gr}88;${pop(bt(2),.5)}">${icBox('check',C.gr,52)}<div style="font:800 26px 'Inter Display';margin-top:10px">Units, Revenue → true per order line</div></div>`;
+ h+=`<div class="abs card" style="left:980px;top:720px;width:680px;height:150px;padding:26px;border-color:${C.rd}88;${pop(bt(3),.5)}">${icBox('x',C.rd,52)}<div style="font:800 26px 'Inter Display';margin-top:10px">Monthly target → different grain, own fact table</div></div>`;
+ return h+ch15(2);
+};
+
+SC.l15why=(p,t)=>{
+ let h=BG+head('Design','Why a star beats a flat table');
+ const R=[['box','Smaller','Text stored once · keys and numbers compress well',C.cy],['filter','Filters flow one way','Dimension → fact: a category slicer filters every sale',C.gr],['calc','Simple DAX and a readable model','Easier for you, and for Copilot',C.am]];
+ R.forEach(([n,l,d,c],i)=>{h+=`<div class="abs card" style="left:150px;top:${260+i*190}px;width:1620px;height:160px;padding:0 36px;display:flex;align-items:center;gap:30px;border-color:${c}88;${inn(bt(i+1),.5)}">${icBox(n,c,72)}<div><div style="font:900 34px 'Inter Display';color:${c}">${l}</div><div style="font:600 25px Inter;margin-top:8px">${d}</div></div></div>`});
+ return h+ch15(5);
+};
+
+SC.l15snow=(p,t)=>{
+ let h=BG+head('Beyond the star','Snowflake schema');
+ const box=(x,y,l,c,o)=>`<div class="abs card" style="left:${x}px;top:${y}px;width:300px;height:110px;padding:20px;border-color:${c};opacity:${o};display:flex;align-items:center;gap:14px">${icBox('table',c,48)}<span style="font:900 28px 'Inter Display';color:${c}">${l}</span></div>`;
+ const a=ap(bt(1),.6), f=ap(bt(2)+1,.6);
+ h+=box(260,420,'FactSales',C.cy,1)+box(810,420,'DimProduct',C.gr,1);
+ h+=box(1360,420,'DimCategory',C.am,a*(1-f));
+ h+=`<svg class="abs" style="left:0;top:0" width="1920" height="1080"><line x1="560" y1="475" x2="810" y2="475" stroke="${C.gr}" stroke-width="5"/><line x1="1110" y1="475" x2="1360" y2="475" stroke="${C.am}" stroke-width="5" stroke-dasharray="12 8" opacity="${a*(1-f)}"/></svg>`;
+ h+=`<div class="abs" style="left:1330px;top:560px;width:360px;text-align:center;opacity:${a*(1-f)}"><span class="chip" style="font-size:22px;border-color:${C.rd};color:#fecaca">extra hop</span></div>`;
+ h+=`<div class="abs" style="left:0;right:0;top:700px;text-align:center;opacity:${f}"><span class="chip" style="font-size:28px;border-color:${C.gr};color:${C.grl}">${ic('check',24,C.grl)} Flatten: Category lives in DimProduct</span></div>`;
+ return h+ch15(6);
+};
+
+SC.l15exam=(p,t)=>{
+ let h=BG+head('PL-300 · M1 foundation','How it appears on the exam');
+ const R=[['One row equals one order line','Grain',C.am,bt(1)],['Descriptions repeated on every row','Dimension',C.gr,bt(2)],['A dimension split into more tables','Snowflake → flatten',C.cy,bt(3)]];
+ R.forEach(([q,a,c,s],i)=>{h+=`<div class="abs card" style="left:150px;top:${270+i*170}px;width:1620px;height:136px;padding:0 36px;display:flex;align-items:center;gap:30px;border-color:${c}88;${inn(s,.5)}">${icBox('search',c,60)}<span style="font:700 29px 'Inter Display';flex:1">${q}</span><svg width="60" height="30"><path d="M4 15H50M38 4l12 11-12 11" stroke="${c}" stroke-width="4" fill="none"/></svg><span class="chip" style="font-size:24px;border-color:${c};color:${c};${pop(s+1,.4)}">${a}</span></div>`});
+ return h+ch15(7);
+};
+
+SC.l15mistakes=(p,t)=>{
+ let h=BG+head('Watch out','4 common mistakes');
+ const M=[['Never stating the grain','Write it in one sentence'],['Mixing grains in one table','One fact table per grain'],['Text columns in the fact table','Move them to a dimension'],['Snowflaked dimensions','Flatten into one table']];
+ M.forEach(([m,f],i)=>{const s=bt(i+1);const fx=ap(s+1.8,.5);h+=`<div class="abs card" style="left:150px;top:${260+i*165}px;width:1620px;height:140px;padding:0 34px;display:flex;align-items:center;gap:28px;${inn(s,.5)}">
+  <span style="font:900 44px 'Inter Display';color:${C.am};width:44px">${i+1}</span>
+  <div style="display:flex;align-items:center;gap:16px;width:680px">${icBox('x',C.rd,64)}<span style="font:700 27px/1.25 'Inter Display';color:${fx>.5?C.mut:C.ink};text-decoration:${fx>.5?'line-through':'none'};text-decoration-color:${C.rd}">${m}</span></div>
+  <svg width="60" height="30" style="opacity:${fx}"><path d="M4 15H50M38 4l12 11-12 11" stroke="${C.gr}" stroke-width="4" fill="none"/></svg>
+  <div style="display:flex;align-items:center;gap:16px;opacity:${fx};transform:translateX(${(1-fx)*20}px)">${icBox('check',C.gr,64)}<span style="font:800 25px/1.25 'Inter Display';color:${C.grl}">${f}</span></div></div>`});
+ return h+ch15(8);
+};
+
+SC.l15quiz=(p,t)=>{
+ let h=BG+head('Knowledge check','Four quick questions');
+ const Q=[['What one fact row represents?','THE GRAIN'],['Grain of FactSales?','ONE ORDER LINE'],['Monthly targets go where?','THEIR OWN FACT TABLE'],['Dimension split into linked tables?','SNOWFLAKE']];
+ const rv=bt(6);
+ Q.forEach(([q,a],i)=>{const on=S.t>=rv+i*1.4;h+=`<div class="abs card" style="left:150px;top:${260+i*135}px;width:1620px;height:112px;padding:0 36px;display:flex;align-items:center;justify-content:space-between;border-color:${on?C.am:'rgba(120,170,240,.25)'};${inn(bt(i+1),.5)}"><div style="display:flex;gap:22px;align-items:center"><span style="font:900 40px 'Inter Display';color:${C.am}">${i+1}</span><span style="font:700 28px 'Inter Display'">${q}</span></div>${on?verdict(a,C.am,rv+i*1.4):`<span style="font:800 30px Inter;color:${C.dim}">?</span>`}</div>`});
+ h+=countdown(5,960,880);
+ return h+ch15(9);
+};
+
+SC.l15summary=(p,t)=>{
+ let h=BG+head('Recap','What you learned');
+ const R=[['target','Grain','What one row means · declare it first',C.am],['layers','Model view','Many to one, from fact to dimension',C.cy],['chart','Star schema','Smaller, faster, easier than flat or snowflake',C.gr]];
+ R.forEach(([n,l,d,col],i)=>{h+=`<div class="abs card" style="left:150px;top:${250+i*150}px;width:1100px;height:128px;padding:0 30px;display:flex;gap:26px;align-items:center;border-color:${col}88;${inn(bt(i+1),.5)}">${icBox(n,col,72)}<div><div style="font:800 30px 'Inter Display'">${l}</div><div style="font:600 22px Inter;color:${C.mut};margin-top:6px">${d}</div></div></div>`});
+ h+=`<div class="abs card" style="left:1300px;top:250px;width:470px;height:428px;padding:34px;border-color:${C.am};${pop(bt(4),.6)}"><div class="kick">Next · Lesson 16</div><div style="font:900 42px/1.1 'Inter Display';margin-top:16px">Relationships</div><div style="margin-top:22px">${['Cardinality','Filter direction','Inactive'].map((w,i)=>`<span class="chip" style="font-size:20px;${pop(bt(4)+.8+i*.3,.4)}">${w}</span>`).join('')}</div></div>`;
+ h+=`<div class="abs" style="left:150px;top:740px;display:flex;gap:24px">${[['thumb','Like',C.cy],['share','Share',C.gr],['play','Subscribe',C.rd]].map(([n,l,col],i)=>`<div class="card" style="padding:20px 36px;display:flex;gap:14px;align-items:center;border-color:${col}aa;${pop(bt(5)+.6+i*1.1,.5)}">${ic(n,34,col)}<span style="font:800 32px 'Inter Display'">${l}</span></div>`).join('')}</div>`;
+ return h+ch15(10);
+};

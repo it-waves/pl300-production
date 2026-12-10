@@ -1,0 +1,356 @@
+1
+00:00:00,300 --> 00:00:04,273
+Two analysts open the same data, and report
+two different totals.
+
+2
+00:00:04,773 --> 00:00:07,972
+One counted orders. The other counted order
+lines.
+
+3
+00:00:07,972 --> 00:00:09,124
+Neither was wrong.
+
+4
+00:00:09,124 --> 00:00:12,003
+They just didn't agree on what one row
+means.
+
+5
+00:00:12,503 --> 00:00:13,818
+That's called the grain.
+
+6
+00:00:13,818 --> 00:00:16,941
+Get it right, and the rest of the model
+falls into place.
+
+7
+00:00:18,641 --> 00:00:19,600
+Lesson fifteen.
+
+8
+00:00:19,600 --> 00:00:22,796
+The start of Masterclass four, modelling the
+data.
+
+9
+00:00:23,296 --> 00:00:25,427
+You'll learn to name the grain of a fact
+table.
+
+10
+00:00:25,927 --> 00:00:27,927
+See your star schema in model view.
+
+11
+00:00:28,427 --> 00:00:30,988
+And understand why a star beats one flat
+table.
+
+12
+00:00:32,688 --> 00:00:35,768
+The grain is what one row in a fact table
+represents.
+
+13
+00:00:36,268 --> 00:00:39,800
+In Fact Sales, one row is one product on one
+order.
+
+14
+00:00:39,800 --> 00:00:40,769
+An order line.
+
+15
+00:00:41,269 --> 00:00:43,963
+Declare the grain first, in one sentence.
+
+16
+00:00:43,963 --> 00:00:46,920
+Then every column must be true at that
+grain.
+
+17
+00:00:46,920 --> 00:00:50,600
+Units and revenue belong to the order line,
+so they fit.
+
+18
+00:00:51,100 --> 00:00:54,987
+A monthly target doesn't fit, because it's
+true for a whole month.
+
+19
+00:00:54,987 --> 00:00:57,636
+Different grain means a different fact
+table.
+
+20
+00:00:59,336 --> 00:01:00,564
+Let's load the star.
+
+21
+00:01:00,564 --> 00:01:03,877
+In Power Query, on the Home tab, choose
+Close & Apply.
+
+22
+00:01:04,377 --> 00:01:06,764
+Open model view, from the left rail.
+
+23
+00:01:06,764 --> 00:01:11,803
+Fact Sales and Dim Product are there,
+already joined by a relationship line.
+
+24
+00:01:12,303 --> 00:01:16,729
+Power BI detected it, because both tables
+have a Product Key column.
+
+25
+00:01:16,729 --> 00:01:19,203
+Select the line to see its properties.
+
+26
+00:01:19,703 --> 00:01:23,693
+From Fact Sales, Product Key, to Dim
+Product, Product Key.
+
+27
+00:01:23,693 --> 00:01:25,550
+Cardinality is many to one.
+
+28
+00:01:25,550 --> 00:01:29,265
+It's active, and the cross filter direction
+is single.
+
+29
+00:01:30,965 --> 00:01:34,065
+Now switch to table view, and compare the
+two tables.
+
+30
+00:01:34,565 --> 00:01:36,543
+Dim Product has thirteen rows.
+
+31
+00:01:36,543 --> 00:01:38,850
+One per product, with its category.
+
+32
+00:01:39,350 --> 00:01:41,619
+Fact Sales has nearly 2,000 rows.
+
+33
+00:01:41,619 --> 00:01:44,988
+Each one carries the product key and the
+numbers,
+
+34
+00:01:44,988 --> 00:01:48,976
+plus a few columns we can turn into more
+dimensions later.
+
+35
+00:01:49,476 --> 00:01:54,651
+The descriptive text is stored once, in the
+dimension, instead of 2,000 times.
+
+36
+00:01:56,351 --> 00:01:58,447
+So why does a star beat one flat table?
+
+37
+00:01:58,947 --> 00:01:59,782
+It's smaller.
+
+38
+00:01:59,782 --> 00:02:04,537
+Text is stored once, and the engine
+compresses keys and numbers very well.
+
+39
+00:02:05,037 --> 00:02:08,981
+Filters flow one way, from each dimension
+into the fact.
+
+40
+00:02:08,981 --> 00:02:12,009
+So a slicer on category filters every sale.
+
+41
+00:02:12,509 --> 00:02:13,639
+DAX stays simple.
+
+42
+00:02:13,639 --> 00:02:17,294
+And the model is easy to read, for you and
+for Copilot.
+
+43
+00:02:18,994 --> 00:02:21,445
+One more shape you'll hear about. A
+snowflake.
+
+44
+00:02:21,945 --> 00:02:24,319
+That's when a dimension is split again.
+
+45
+00:02:24,319 --> 00:02:27,789
+For example, Product points to a separate
+Category table.
+
+46
+00:02:28,289 --> 00:02:32,260
+It works, but every extra hop makes filters
+and DAX harder.
+
+47
+00:02:32,260 --> 00:02:36,030
+In Power BI, flatten it back into one
+product dimension.
+
+48
+00:02:37,730 --> 00:02:41,563
+On the exam, this is the foundation for
+skill area M one,
+
+49
+00:02:41,563 --> 00:02:43,849
+design and implement a data model.
+
+50
+00:02:44,349 --> 00:02:47,103
+One row equals one order line, think grain.
+
+51
+00:02:47,603 --> 00:02:50,696
+Descriptions repeated on every row, think
+dimension.
+
+52
+00:02:51,196 --> 00:02:54,458
+A dimension split into more tables, think
+snowflake.
+
+53
+00:02:54,458 --> 00:02:55,148
+Flatten it.
+
+54
+00:02:56,848 --> 00:02:58,134
+Four common mistakes.
+
+55
+00:02:58,634 --> 00:03:00,367
+One. Never stating the grain.
+
+56
+00:03:00,867 --> 00:03:01,129
+Two.
+
+57
+00:03:01,129 --> 00:03:05,059
+Mixing grains, like monthly targets, in a
+daily sales table.
+
+58
+00:03:05,559 --> 00:03:08,170
+Three. Keeping text columns in the fact
+table.
+
+59
+00:03:08,670 --> 00:03:12,195
+Four. Snowflaking dimensions that should be
+one table.
+
+60
+00:03:13,895 --> 00:03:16,234
+Knowledge check. Pause and answer these
+four.
+
+61
+00:03:16,734 --> 00:03:16,952
+One.
+
+62
+00:03:16,952 --> 00:03:20,010
+What do we call what one row in a fact table
+represents?
+
+63
+00:03:20,510 --> 00:03:22,489
+Two. What's the grain of Fact Sales?
+
+64
+00:03:22,989 --> 00:03:26,330
+Three. Monthly targets don't match a daily
+sales grain.
+
+65
+00:03:26,330 --> 00:03:27,363
+Where do they go?
+
+66
+00:03:27,863 --> 00:03:28,153
+Four.
+
+67
+00:03:28,153 --> 00:03:31,638
+A dimension split into several linked tables
+is called what?
+
+68
+00:03:37,138 --> 00:03:39,656
+One, the grain. Two, one order line.
+
+69
+00:03:39,656 --> 00:03:43,223
+Three, their own fact table. And four, a
+snowflake.
+
+70
+00:03:44,923 --> 00:03:45,891
+Let's recap.
+
+71
+00:03:46,391 --> 00:03:49,380
+The grain is what one row means. Declare it
+first.
+
+72
+00:03:49,880 --> 00:03:51,587
+Model view shows the star.
+
+73
+00:03:51,587 --> 00:03:53,952
+Many to one, from fact to dimension.
+
+74
+00:03:54,452 --> 00:03:59,575
+Stars are smaller, faster, and easier to use
+than flat or snowflaked tables.
+
+75
+00:04:00,075 --> 00:04:02,085
+Next, relationships in depth.
+
+76
+00:04:02,085 --> 00:04:06,520
+Cardinality, cross filter direction, and
+inactive relationships.
+
+77
+00:04:07,020 --> 00:04:11,838
+If this helped you, please like the video,
+share it with someone learning Power BI,
+
+78
+00:04:11,838 --> 00:04:13,811
+and subscribe for the next lesson.
+

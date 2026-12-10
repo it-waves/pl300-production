@@ -1,0 +1,37 @@
+What is the grain of a fact table, and why does a star schema beat one flat table? Load FactSales and DimProduct into Power BI Desktop with Close & Apply, explore the auto-detected relationship in model view (many to one, active, single cross-filter direction), and compare row counts in table view. Lesson 15 of the complete PL-300 Power BI Data Analyst course (Masterclass 4: Model the data; foundation for skill area M1).
+
+IN THIS LESSON
+• Grain: what one row of a fact table represents, and why you declare it first
+• Mixed grains (daily sales vs monthly targets) need separate fact tables
+• Close & Apply, then model view: tables, the relationship line, * and 1
+• Relationship properties: from/to columns, cardinality, active, cross-filter direction
+• Table view: DimProduct (13 rows) vs FactSales (1,989 rows)
+• Why a star wins: size, one-way filters, simple DAX, readable models
+• Snowflake schemas, and why you flatten them in Power BI
+• Exam clue words and 4 common mistakes
+
+BUILD IT YOURSELF
+1. Finish Lesson 14 (Sales staging, DimProduct, FactSales).
+2. Power Query → Home → Close & Apply.
+3. Select Model view on the left rail. Select the line between FactSales and DimProduct and read its properties.
+4. Select Table view and open each table; read the row count in the status bar.
+5. Write your fact table's grain in one sentence.
+
+KNOWLEDGE CHECK ANSWERS
+1. What one fact row represents → The grain
+2. Grain of FactSales → One order line
+3. Monthly targets go → Their own fact table
+4. A dimension split into linked tables → A snowflake
+
+COURSE
+PL-300 Explained: The Only Course You'll Need. Start with the course intro, then watch the lessons in order.
+Previous: Lesson 14 · Fact and dimension tables, star schema and keys
+Next: Lesson 16 · Relationships: cardinality, cross-filter direction, active and inactive
+
+CHAPTERS
+{CHAPTERS}
+
+❤ If our lessons have helped you, consider buying us a coffee. Your support means more than you know and helps us keep education free. Thank you for being part of this journey!
+☕ https://ko-fi.com/devopssimplifiedhq
+
+#PL300 #PowerBI #DataModeling #StarSchema #MicrosoftCertified

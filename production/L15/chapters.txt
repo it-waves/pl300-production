@@ -1,0 +1,11 @@
+0:00 Two totals, one dataset
+0:18 Lesson goals
+0:32 What is the grain?
+0:59 Load the star and open model view
+1:30 Compare fact and dimension in table view
+1:56 Why a star beats a flat table
+2:18 Snowflake schemas
+2:37 How this appears on PL-300
+2:56 4 common mistakes
+3:13 Knowledge check
+3:44 Recap and next lesson

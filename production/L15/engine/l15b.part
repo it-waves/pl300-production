@@ -1,0 +1,18 @@
+
+SC.l15load=(p,t)=>realZ('Real software','Load the star',[
+ [0,I15('pq_final'),[[4,30,54,70,'Close & Apply',C.am,'right'],[8,179,168,72,'Sales staging · DimProduct · FactSales',C.cy,'right']],[700,376]],
+ [bt(1),I15('m2_model'),[[4,245,34,32,'Model view',C.am,'right']],[700,376]],
+ [mid(1,.4),I15('m2_model'),[[166,235,234,212,'FactSales',C.cy,'below'],[450,245,234,92,'DimProduct',C.gr,'right']],[700,376]],
+ [bt(2),I15('m2_model'),[[176,357,200,22,'ProductKey',C.am,'below'],[476,341,180,22,'ProductKey',C.am,'right'],[398,310,52,20,'',C.gr,'right']],[700,376]],
+ [bt(3),I15('m2_model'),[[1367,268,264,24,'From: FactSales · ProductKey',C.cy,'left'],[1367,320,264,24,'Many to one (*:1)',C.am,'left']],[1200,376]],
+ [mid(3,.45),I15('m2_model'),[[1367,372,264,24,'To: DimProduct · ProductKey',C.gr,'left'],[1367,428,80,24,'Active',C.gr,'left'],[1367,488,264,24,'Single direction',C.am,'left']],[1200,376]],
+],ch15(3),'Model view');
+
+SC.l15tables=(p,t)=>realZ('Real software','Fact vs dimension in table view',[
+ [0,I15('m4_dim_table'),[[4,195,34,30,'Table view',C.am,'right']],[700,376]],
+ [bt(1),I15('m4_dim_table'),[[40,196,290,294,'One row per product',C.gr,'right']],[700,376]],
+ [mid(1,.5),I15('m4_dim_table'),[[0,1012,190,18,'13 rows',C.gr,'right']],[700,656]],
+ [bt(2),I15('m3_fact_table'),[[40,196,820,540,'ProductKey + numbers',C.cy,'right']],[700,376]],
+ [mid(2,.5),I15('m3_fact_table'),[[0,1012,190,18,'1,989 rows',C.cy,'right']],[700,656]],
+ [bt(3),I15('m4_dim_table'),[[40,196,290,294,'Text stored once',C.gr,'right']],[700,376]],
+],ch15(4),'Row counts');
