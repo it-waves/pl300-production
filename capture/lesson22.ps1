@@ -228,15 +228,15 @@ Away; Shot 'a2_report_month'
 # ===== L22: CALCULATE and context transition
 Fld 'Sales' | Out-Null; Start-Sleep 3
 NewM 'Total Revenue = SUM(Sales[Revenue])' 'Currency' 'm1'
-NewM 'North Revenue = CALCULATE([Total Revenue], Sales[Region] = "North")' 'Currency' 'c1'
-NewM 'All Regions Revenue = CALCULATE([Total Revenue], REMOVEFILTERS(Sales[Region]))' 'Currency' 'c2'
+NewM 'North Rev = CALCULATE([Total Revenue], Sales[Region] = "North")' 'Currency' 'c1'
+NewM 'All Regions = CALCULATE([Total Revenue], REMOVEFILTERS(Sales[Region]))' 'Currency' 'c2'
 NewM '% of Total = DIVIDE([Total Revenue], CALCULATE([Total Revenue], ALL(Sales)))' 'Percentage' 'c3'
 [U]::Click(250,330); Start-Sleep 3
 Chk 'Total Revenue' | Out-Null; Start-Sleep 6
-Chk 'North Revenue' | Out-Null; Start-Sleep 6
+Chk 'North Rev' | Out-Null; Start-Sleep 6
 Away; Shot 'v1_north'
 DumpNames 'n_v1.txt'
-Chk 'North Revenue' | Out-Null; Start-Sleep 5
+Chk 'North Rev' | Out-Null; Start-Sleep 5
 Chk '% of Total' | Out-Null; Start-Sleep 6
 Away; Shot 'v2_pct'
 DumpNames 'n_v2.txt'
@@ -252,7 +252,7 @@ Start-Sleep 6
 Start-Sleep 2
 [U]::Click(250,250); Start-Sleep 3
 Chk '% of Total' | Out-Null; Start-Sleep 5
-Chk 'All Regions Revenue' | Out-Null; Start-Sleep 6
+Chk 'All Regions' | Out-Null; Start-Sleep 6
 Away; Shot 'v3_removefilters'
 DumpNames 'n_v3.txt'
 # context transition in calculated columns on Products
