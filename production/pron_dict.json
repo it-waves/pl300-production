@@ -227,5 +227,8 @@
  "MINX": "min X",
  "MAXX": "max X",
  "COUNTX": "count X",
- "RELATED": "related"
+ "RELATED": "related",
+ "REMOVEFILTERS": "remove filters",
+ "ALL": "all",
+ "KEEPFILTERS": "keep filters"
 }

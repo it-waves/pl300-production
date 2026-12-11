@@ -1,0 +1,12 @@
+0:00 Changing filter context
+0:18 Lesson goals
+0:33 How CALCULATE works
+0:53 Add a filter
+1:09 Remove a filter: REMOVEFILTERS
+1:26 Percent of total with ALL
+1:45 Context transition
+2:13 3 rules to remember
+2:31 How this appears on PL-300
+2:53 4 common mistakes
+3:17 Knowledge check
+3:53 Recap and next lesson

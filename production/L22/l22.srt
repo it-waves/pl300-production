@@ -1,0 +1,338 @@
+1
+00:00:00,300 --> 00:00:02,811
+Filter context decides what a measure sees.
+
+2
+00:00:02,811 --> 00:00:04,797
+But what if you need to change it?
+
+3
+00:00:05,297 --> 00:00:08,618
+North's revenue in every row, no matter the
+slicer.
+
+4
+00:00:08,618 --> 00:00:11,483
+Or each month as a share of the grand total.
+
+5
+00:00:11,983 --> 00:00:14,929
+There's one function for all of it.
+CALCULATE.
+
+6
+00:00:14,929 --> 00:00:17,170
+The most important function in DAX.
+
+7
+00:00:18,870 --> 00:00:22,364
+Lesson 22. CALCULATE and context transition.
+
+8
+00:00:22,864 --> 00:00:26,293
+You'll add, replace, and remove filters with
+CALCULATE.
+
+9
+00:00:26,793 --> 00:00:28,534
+Build a percent of total measure.
+
+10
+00:00:29,034 --> 00:00:32,528
+And see context transition, the hidden power
+of CALCULATE.
+
+11
+00:00:34,228 --> 00:00:37,834
+CALCULATE takes an expression, followed by
+filter arguments.
+
+12
+00:00:38,334 --> 00:00:42,731
+It copies the current filter context,
+applies your filter arguments,
+
+13
+00:00:42,731 --> 00:00:44,930
+and then evaluates the expression.
+
+14
+00:00:45,430 --> 00:00:50,231
+A filter on a column replaces any existing
+filter on that same column.
+
+15
+00:00:50,231 --> 00:00:52,289
+Filters on other columns stay.
+
+16
+00:00:53,989 --> 00:00:58,551
+North Rev = CALCULATE([Total Revenue],
+Region = "North").
+
+17
+00:00:59,051 --> 00:01:04,620
+In the table, each month keeps its month
+filter, and CALCULATE adds Region = North.
+
+18
+00:01:05,120 --> 00:01:07,795
+So every row shows North's revenue for that
+month.
+
+19
+00:01:09,495 --> 00:01:10,648
+Now the opposite.
+
+20
+00:01:10,648 --> 00:01:14,242
+The All Regions measure uses REMOVEFILTERS
+on Region.
+
+21
+00:01:14,742 --> 00:01:18,327
+Pick North in the slicer. Total Revenue
+drops to North only.
+
+22
+00:01:18,827 --> 00:01:21,072
+But All Regions ignores the slicer,
+
+23
+00:01:21,072 --> 00:01:25,049
+because CALCULATE removed the Region filter
+before evaluating.
+
+24
+00:01:26,749 --> 00:01:28,614
+This powers percent of total.
+
+25
+00:01:28,614 --> 00:01:32,858
+Divide Total Revenue by CALCULATE Total
+Revenue with ALL of Sales.
+
+26
+00:01:33,358 --> 00:01:38,539
+ALL removes every filter on Sales, including
+the month that flows in from DimDate.
+
+27
+00:01:39,039 --> 00:01:42,134
+So the bottom of the fraction is always the
+grand total,
+
+28
+00:01:42,134 --> 00:01:43,848
+and each month shows its share.
+
+29
+00:01:45,548 --> 00:01:48,248
+Now the hidden power. Context transition.
+
+30
+00:01:48,748 --> 00:01:54,228
+In the Products table, a column with plain
+SUM of Sales Revenue shows the same
+
+31
+00:01:54,228 --> 00:01:55,984
+grand total in every row.
+
+32
+00:01:55,984 --> 00:01:58,513
+Row context doesn't filter anything.
+
+33
+00:01:59,013 --> 00:02:03,084
+Wrap it in CALCULATE, and each row shows its
+own product's revenue.
+
+34
+00:02:03,584 --> 00:02:06,654
+CALCULATE turns the current row into a
+filter.
+
+35
+00:02:06,654 --> 00:02:08,389
+That's context transition.
+
+36
+00:02:08,389 --> 00:02:12,060
+And every measure has an invisible CALCULATE
+around it.
+
+37
+00:02:13,760 --> 00:02:15,166
+Three rules to remember.
+
+38
+00:02:15,666 --> 00:02:15,913
+One.
+
+39
+00:02:15,913 --> 00:02:20,301
+Filter arguments replace filters on the same
+column, and keep the rest.
+
+40
+00:02:20,801 --> 00:02:23,808
+Two. ALL and REMOVEFILTERS remove filters.
+
+41
+00:02:23,808 --> 00:02:26,028
+Use them for totals and ratios.
+
+42
+00:02:26,528 --> 00:02:30,514
+Three. CALCULATE converts row context into
+filter context.
+
+43
+00:02:32,214 --> 00:02:37,604
+On the exam, this is skill M2.2, use
+CALCULATE to manipulate filters.
+
+44
+00:02:38,104 --> 00:02:41,831
+A measure must ignore a slicer, think
+REMOVEFILTERS or ALL.
+
+45
+00:02:42,331 --> 00:02:45,908
+Percent of a grand total, think DIVIDE with
+CALCULATE and ALL.
+
+46
+00:02:46,408 --> 00:02:50,674
+A column in a dimension table shows the same
+total in every row,
+
+47
+00:02:50,674 --> 00:02:52,341
+think context transition.
+
+48
+00:02:54,041 --> 00:02:55,326
+Four common mistakes.
+
+49
+00:02:55,826 --> 00:02:56,092
+One.
+
+50
+00:02:56,092 --> 00:03:00,488
+Expecting a filter argument to add to a
+filter on the same column.
+
+51
+00:03:00,488 --> 00:03:01,487
+It replaces it.
+
+52
+00:03:01,987 --> 00:03:02,208
+Two.
+
+53
+00:03:02,208 --> 00:03:05,518
+Using ALL on the whole table when you only
+meant one column.
+
+54
+00:03:06,018 --> 00:03:06,396
+Three.
+
+55
+00:03:06,396 --> 00:03:10,239
+Summing a fact table in a dimension column
+without CALCULATE.
+
+56
+00:03:10,739 --> 00:03:11,057
+Four.
+
+57
+00:03:11,057 --> 00:03:16,218
+Forgetting that calling a measure inside an
+iterator triggers context transition.
+
+58
+00:03:17,918 --> 00:03:20,257
+Knowledge check. Pause and answer these
+four.
+
+59
+00:03:20,757 --> 00:03:21,011
+One.
+
+60
+00:03:21,011 --> 00:03:24,566
+What does CALCULATE do before evaluating its
+expression?
+
+61
+00:03:25,066 --> 00:03:28,356
+Two. Which function makes a measure ignore a
+Region slicer?
+
+62
+00:03:28,856 --> 00:03:32,080
+Three. What's the denominator of a percent
+of total measure?
+
+63
+00:03:32,580 --> 00:03:34,663
+Four. What is context transition?
+
+64
+00:03:40,163 --> 00:03:44,667
+One, it applies its filter arguments to the
+filter context.
+
+65
+00:03:44,667 --> 00:03:48,179
+Two, REMOVEFILTERS. Three, CALCULATE with
+ALL.
+
+66
+00:03:48,179 --> 00:03:51,996
+And four, turning row context into filter
+context.
+
+67
+00:03:53,696 --> 00:03:54,665
+Let's recap.
+
+68
+00:03:55,165 --> 00:03:59,283
+CALCULATE changes filter context, then
+evaluates an expression.
+
+69
+00:03:59,783 --> 00:04:03,173
+Filter arguments replace filters on the same
+column.
+
+70
+00:04:03,173 --> 00:04:05,390
+ALL and REMOVEFILTERS remove them.
+
+71
+00:04:05,890 --> 00:04:09,261
+Context transition turns the current row
+into a filter.
+
+72
+00:04:09,761 --> 00:04:13,738
+Next, variables, IF, and SWITCH. Cleaner,
+faster DAX.
+
+73
+00:04:14,238 --> 00:04:19,056
+If this helped you, please like the video,
+share it with someone learning Power BI,
+
+74
+00:04:19,056 --> 00:04:21,030
+and subscribe for the next lesson.
+

@@ -1,0 +1,34 @@
+Master CALCULATE, the most important function in DAX: add, replace and remove filters, build a percent-of-total measure with ALL, make a measure ignore a slicer with REMOVEFILTERS, and see context transition turn a row into a filter. Lesson 22 of the complete PL-300 Power BI Data Analyst course (Masterclass 5: DAX demystified; exam skill M2.2).
+
+IN THIS LESSON
+• How CALCULATE works: copy the filter context, apply the filter arguments, evaluate
+• North Rev = CALCULATE([Total Revenue], Sales[Region] = "North")
+• All Regions = CALCULATE([Total Revenue], REMOVEFILTERS(Sales[Region])), ignores a Region slicer
+• % of Total = DIVIDE([Total Revenue], CALCULATE([Total Revenue], ALL(Sales)))
+• Context transition: Revenue No CALC = SUM(Sales[Revenue]) shows the same total in every Products row; Product Revenue = CALCULATE(SUM(Sales[Revenue])) shows each product's own revenue
+• 3 rules of CALCULATE, exam clue words and 4 common mistakes
+
+BUILD IT YOURSELF
+1. Use the Lesson 21 model with Total Revenue = SUM(Sales[Revenue]).
+2. Create North Rev, All Regions and % of Total (format % of Total as Percentage).
+3. Table visual: Month, Total Revenue and each new measure. Add a Region slicer and pick North.
+4. Table view → Products → New column: Revenue No CALC, then Product Revenue. Compare the rows.
+
+KNOWLEDGE CHECK ANSWERS
+1. Before evaluating → CALCULATE applies its filter arguments to the filter context
+2. Ignore a Region slicer → REMOVEFILTERS (or ALL)
+3. Denominator of percent of total → CALCULATE with ALL
+4. Context transition → Turning row context into filter context
+
+COURSE
+PL-300 Explained: The Only Course You'll Need. Start with the course intro, then watch the lessons in order.
+Previous: Lesson 21 · Filter context
+Next: Lesson 23 · Variables, IF and SWITCH
+
+CHAPTERS
+{CHAPTERS}
+
+❤ If our lessons have helped you, consider buying us a coffee. Your support means more than you know and helps us keep education free. Thank you for being part of this journey!
+☕ https://ko-fi.com/devopssimplifiedhq
+
+#PL300 #PowerBI #DAX #CALCULATE #MicrosoftCertified

@@ -1,0 +1,25 @@
+SC.l22north=(p,t)=>realZ('Real software','Add a filter',[
+ [0,I22('c1_typed'),[[45,164,460,28,'North Rev = CALCULATE([Total Revenue], Sales[Region] = "North")',C.am,'below']],[700,376]],
+ [bt(1),I22('v1_north'),[[88,321,333,38,'Jan: Month filter kept + Region = North',C.cy,'right']],[700,376]],
+ [bt(2),I22('v1_north'),[[298,269,110,270,'North\'s revenue, month by month',C.gr,'right']],[700,376]],
+],ch22(3),'Measure tools');
+
+SC.l22remove=(p,t)=>realZ('Real software','Remove a filter: REMOVEFILTERS',[
+ [0,I22('c2_typed'),[[45,164,500,28,'All Regions = CALCULATE([Total Revenue], REMOVEFILTERS(Sales[Region]))',C.am,'below']],[700,376]],
+ [bt(1),I22('v3_removefilters'),[[65,707,392,54,'Slicer: North',C.am,'right'],[180,269,120,270,'Total Revenue: North only',C.cy,'right']],[700,500]],
+ [bt(2),I22('v3_removefilters'),[[298,269,120,270,'All Regions ignores the slicer',C.gr,'right']],[700,376]],
+],ch22(4),'Measure tools');
+
+SC.l22pct=(p,t)=>realZ('Real software','Percent of total with ALL',[
+ [0,I22('c3_typed'),[[45,164,560,28,'% of Total = DIVIDE([Total Revenue], CALCULATE([Total Revenue], ALL(Sales)))',C.am,'below']],[700,376]],
+ [bt(1),I22('c3_typed'),[[360,164,240,28,'ALL(Sales): no filters at all',C.cy,'below']],[700,376]],
+ [bt(2),I22('v2_pct'),[[298,269,110,270,'Each month\'s share',C.gr,'right'],[88,499,333,40,'100.00%',C.am,'right']],[700,376]],
+],ch22(5),'Measure tools');
+
+SC.l22transition=(p,t)=>realZ('Real software','Context transition',[
+ [0,I22('t1_nocalc_typed'),[[45,164,330,28,'Revenue No CALC = SUM(Sales[Revenue])',C.am,'below']],[700,376]],
+ [bt(1),I22('t2_nocalc_rows'),[[395,196,132,295,'Same $1,336,480 in every row',C.rd,'right']],[700,376]],
+ [bt(2),I22('t3_calc_typed'),[[45,164,420,28,'Product Revenue = CALCULATE(SUM(Sales[Revenue]))',C.am,'below']],[700,376]],
+ [mid(2,.5),I22('t4_calc_rows'),[[526,196,128,295,'Each product\'s own revenue',C.gr,'right']],[700,376]],
+ [bt(3),I22('t4_calc_rows'),[[41,196,614,295,'Current row → filter: context transition',C.gr,'right']],[700,376]],
+],ch22(6),'Column tools');

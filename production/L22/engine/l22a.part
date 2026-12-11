@@ -1,0 +1,74 @@
+// ===== LESSON 22 · CALCULATE AND CONTEXT TRANSITION =====
+const L22C=['Problem','Goals','How','Add','Remove','% total','Transition','Rules','Exam','Mistakes','Quiz','Recap'];
+const ch22=i=>chrome(i,LBL,L22C);
+const I22=n=>`img/l22_${n}.png`;
+
+SC.l22cold=(p,t)=>{
+ let h=BG+head('Tidewell','Change the filter context');
+ const R=[['filter','North in every row, whatever the slicer',C.cy],['chart','Each month as a share of the total',C.gr]];
+ R.forEach(([n,l,c],i)=>{h+=`<div class="abs card" style="left:${150+i*830}px;top:270px;width:790px;height:200px;padding:0 34px;display:flex;align-items:center;gap:26px;border-color:${c}88;${pop(bt(1)+i*.6,.5)}">${icBox(n,c,72)}<span style="font:800 32px/1.25 'Inter Display'">${l}</span></div>`});
+ const o=ap(bt(2),.6);
+ h+=`<div class="abs" style="left:0;right:0;top:560px;text-align:center;opacity:${o};transform:scale(${.85+.15*o})"><span style="font:900 120px 'JetBrains Mono',monospace;color:${C.aml};text-shadow:0 0 60px rgba(251,191,36,.45)">CALCULATE</span><div style="font:800 32px 'Inter Display';color:${C.mut};margin-top:10px">The most important function in DAX</div></div>`;
+ return h+ch22(0);
+};
+
+SC.l22title=(p,t)=>{
+ let h=BG+`<div class="abs" style="inset:0;background:radial-gradient(900px 500px at 50% 35%,rgba(251,191,36,.12),transparent 70%)"></div>`;
+ h+=`<div class="abs" style="left:0;right:0;top:140px;text-align:center"><div class="kick" style="${inn(.1)}">Lesson 22 · Masterclass 5: DAX demystified</div><div class="disp" style="font:900 88px/1.05 'Inter Display';margin-top:22px;letter-spacing:-.02em;${inn(.3,.8,30)}">CALCULATE<br><span style="color:${C.cy}">and context transition</span></div></div>`;
+ const O=[['filter','Add · replace · remove filters',C.cy],['chart','Percent of total',C.gr],['refresh','Context transition',C.am]];
+ O.forEach(([n,l,col],i)=>{h+=`<div class="abs card" style="left:${170+i*540}px;top:520px;width:500px;height:220px;padding:32px;border-color:${col}88;${pop(bt(i+1),.6)}">${icBox(n,col,80)}<div style="font:800 32px/1.25 'Inter Display';margin-top:22px">${l}</div></div>`});
+ return h+ch22(1);
+};
+
+SC.l22how=(p,t)=>{
+ let h=BG+head('Concept','How CALCULATE works');
+ h+=`<div class="abs" style="left:0;right:0;top:230px;text-align:center;${inn(.3,.5)}"><span style="font:900 44px 'JetBrains Mono',monospace">CALCULATE( <span style="color:${C.gr}">expression</span> , <span style="color:${C.cy}">filter1</span> , <span style="color:${C.cy}">filter2</span> … )</span></div>`;
+ const S3=[['layers','1 · Copy','the current filter context',C.mut,'Month = Jan · Region = South'],['filter','2 · Apply','the filter arguments',C.cy,'Region = North replaces South'],['calc','3 · Evaluate','the expression',C.gr,'Month = Jan · Region = North']];
+ S3.forEach(([n,l,d,c,ex],i)=>{const s=bt(1)+i*.9;h+=`<div class="abs card" style="left:${150+i*560}px;top:360px;width:500px;height:300px;padding:30px;border-color:${(i?c:C.am)}88;${pop(s,.5)}">${icBox(n,i?c:C.am,64)}<div style="font:900 32px 'Inter Display';margin-top:16px">${l}</div><div style="font:700 25px Inter;color:${C.mut};margin-top:6px">${d}</div><div class="chip" style="margin-top:22px;font-size:21px;border-color:${i?c:C.am};color:${i?c:C.aml};${pop(s+.4,.4)}">${ex}</div></div>`;
+ if(i<2) h+=`<svg class="abs" style="left:${655+i*560}px;top:495px;opacity:${ap(s+.6,.4)}" width="50" height="30"><path d="M4 15H40M28 4l12 11-12 11" stroke="${C.ink}" stroke-width="4" fill="none"/></svg>`});
+ h+=`<div class="abs" style="left:0;right:0;top:730px;text-align:center;${inn(bt(2),.5)}"><span class="chip" style="font-size:28px;border-color:${C.am};color:${C.aml}">Same column → replaced · other columns → kept</span></div>`;
+ return h+ch22(2);
+};
+
+SC.l22rules=(p,t)=>{
+ let h=BG+head('Remember','3 rules of CALCULATE');
+ const R=[['filter','Filter arguments replace filters on the same column','Other filters are kept',C.cy],['x','ALL · REMOVEFILTERS remove filters','Totals, ratios, ignore a slicer',C.am],['refresh','CALCULATE converts row context to filter context','Context transition',C.gr]];
+ R.forEach(([n,l,d,c],i)=>{h+=`<div class="abs card" style="left:150px;top:${260+i*185}px;width:1620px;height:160px;padding:0 40px;display:flex;align-items:center;gap:32px;border-color:${c}88;${inn(bt(i+1),.5)}"><span style="font:900 60px 'Inter Display';color:${c};width:60px">${i+1}</span>${icBox(n,c,76)}<div><div style="font:900 32px 'Inter Display'">${l}</div><div style="font:600 27px Inter;color:${C.mut};margin-top:8px">${d}</div></div></div>`});
+ return h+ch22(7);
+};
+
+SC.l22exam=(p,t)=>{
+ let h=BG+head('PL-300 · skill M2.2','How it appears on the exam');
+ const R=[['A measure must ignore a slicer','REMOVEFILTERS / ALL',C.am,bt(1)],['Percent of a grand total','DIVIDE + CALCULATE + ALL',C.cy,bt(2)],['Dimension column shows the same total everywhere','Context transition',C.gr,bt(3)]];
+ R.forEach(([q,a,c,s],i)=>{h+=`<div class="abs card" style="left:150px;top:${270+i*170}px;width:1620px;height:136px;padding:0 36px;display:flex;align-items:center;gap:30px;border-color:${c}88;${inn(s,.5)}">${icBox('search',c,60)}<span style="font:700 28px 'Inter Display';flex:1">${q}</span><svg width="60" height="30"><path d="M4 15H50M38 4l12 11-12 11" stroke="${c}" stroke-width="4" fill="none"/></svg><span class="chip" style="font-size:24px;border-color:${c};color:${c};${pop(s+1,.4)}">${a}</span></div>`});
+ return h+ch22(8);
+};
+
+SC.l22mistakes=(p,t)=>{
+ let h=BG+head('Watch out','4 common mistakes');
+ const M=[['Expecting a same-column filter to add','It replaces'],['ALL on the whole table by accident','ALL on one column'],['SUM of a fact in a dimension column','Wrap in CALCULATE'],['Measures inside iterators surprise you','Remember context transition']];
+ M.forEach(([m,f],i)=>{const s=bt(i+1);const fx=ap(s+1.8,.5);h+=`<div class="abs card" style="left:150px;top:${260+i*165}px;width:1620px;height:140px;padding:0 34px;display:flex;align-items:center;gap:28px;${inn(s,.5)}">
+  <span style="font:900 44px 'Inter Display';color:${C.am};width:44px">${i+1}</span>
+  <div style="display:flex;align-items:center;gap:16px;width:700px">${icBox('x',C.rd,64)}<span style="font:700 27px/1.25 'Inter Display';color:${fx>.5?C.mut:C.ink};text-decoration:${fx>.5?'line-through':'none'};text-decoration-color:${C.rd}">${m}</span></div>
+  <svg width="60" height="30" style="opacity:${fx}"><path d="M4 15H50M38 4l12 11-12 11" stroke="${C.gr}" stroke-width="4" fill="none"/></svg>
+  <div style="display:flex;align-items:center;gap:16px;opacity:${fx};transform:translateX(${(1-fx)*20}px)">${icBox('check',C.gr,64)}<span style="font:800 25px/1.25 'Inter Display';color:${C.grl}">${f}</span></div></div>`});
+ return h+ch22(9);
+};
+
+SC.l22quiz=(p,t)=>{
+ let h=BG+head('Knowledge check','Four quick questions');
+ const Q=[['What does CALCULATE do before evaluating?','APPLIES ITS FILTERS'],['Ignore a Region slicer?','REMOVEFILTERS'],['Denominator of percent of total?','CALCULATE + ALL'],['What is context transition?','ROW → FILTER CONTEXT']];
+ const rv=bt(6);
+ Q.forEach(([q,a],i)=>{const on=S.t>=rv+i*1.4;h+=`<div class="abs card" style="left:150px;top:${260+i*135}px;width:1620px;height:112px;padding:0 36px;display:flex;align-items:center;justify-content:space-between;border-color:${on?C.am:'rgba(120,170,240,.25)'};${inn(bt(i+1),.5)}"><div style="display:flex;gap:22px;align-items:center"><span style="font:900 40px 'Inter Display';color:${C.am}">${i+1}</span><span style="font:700 28px 'Inter Display'">${q}</span></div>${on?verdict(a,C.am,rv+i*1.4):`<span style="font:800 30px Inter;color:${C.dim}">?</span>`}</div>`});
+ h+=countdown(5,960,880);
+ return h+ch22(10);
+};
+
+SC.l22summary=(p,t)=>{
+ let h=BG+head('Recap','What you learned');
+ const R=[['filter','CALCULATE','Changes filter context, then evaluates',C.am],['x','Replace · remove','Same column replaced · ALL / REMOVEFILTERS',C.cy],['refresh','Context transition','The current row becomes a filter',C.gr]];
+ R.forEach(([n,l,d,col],i)=>{h+=`<div class="abs card" style="left:150px;top:${250+i*150}px;width:1100px;height:128px;padding:0 30px;display:flex;gap:26px;align-items:center;border-color:${col}88;${inn(bt(i+1),.5)}">${icBox(n,col,72)}<div><div style="font:800 30px 'Inter Display'">${l}</div><div style="font:600 24px Inter;color:${C.mut};margin-top:6px">${d}</div></div></div>`});
+ h+=`<div class="abs card" style="left:1300px;top:250px;width:470px;height:428px;padding:34px;border-color:${C.am};${pop(bt(4),.6)}"><div class="kick">Next · Lesson 23</div><div style="font:900 42px/1.1 'Inter Display';margin-top:16px">Variables, IF and SWITCH</div><div style="margin-top:22px">${['VAR','IF','SWITCH'].map((w,i)=>`<span class="chip" style="font-size:22px;${pop(bt(4)+.8+i*.3,.4)}">${w}</span>`).join('')}</div></div>`;
+ h+=`<div class="abs" style="left:150px;top:740px;display:flex;gap:24px">${[['thumb','Like',C.cy],['share','Share',C.gr],['play','Subscribe',C.rd]].map(([n,l,col],i)=>`<div class="card" style="padding:20px 36px;display:flex;gap:14px;align-items:center;border-color:${col}aa;${pop(bt(5)+.6+i*1.1,.5)}">${ic(n,34,col)}<span style="font:800 32px 'Inter Display'">${l}</span></div>`).join('')}</div>`;
+ return h+ch22(11);
+};
