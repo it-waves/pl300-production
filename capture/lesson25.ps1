@@ -202,7 +202,13 @@ function Ribbon($tag) { $cc = New-Object System.Windows.Automation.PropertyCondi
 function Drag($x1,$y1,$x2,$y2) { [U]::SetCursorPos($x1,$y1); Start-Sleep -Milliseconds 300; [U]::mouse_event(2,0,0,0,0); Start-Sleep -Milliseconds 300
   foreach ($k in 1..20) { [U]::SetCursorPos([int]($x1+($x2-$x1)*$k/20),[int]($y1+($y2-$y1)*$k/20)); Start-Sleep -Milliseconds 40 }; Start-Sleep -Milliseconds 400; [U]::mouse_event(4,0,0,0,0) }
 function Ctr($e) { $r=$e.Current.BoundingRectangle; return @([int]($r.X+$r.Width/2),[int]($r.Y+$r.Height/2)) }
-function SetDec($n) { Away; Start-Sleep 2; [U]::Click(257,121); Start-Sleep 3; Away; Shot 'dec_dbg' }
+function AtPoint($x,$y) { $res=@(); $c=[System.Windows.Automation.Condition]::TrueCondition
+  foreach ($e in (Root).FindAll([System.Windows.Automation.TreeScope]::Descendants,$c)) { $r=$e.Current.BoundingRectangle; if ($r.Width -gt 0 -and $r.Width -lt 300 -and $r.X -le $x -and ($r.X+$r.Width) -ge $x -and $r.Y -le $y -and ($r.Y+$r.Height) -ge $y) { $res+=$e } }; return $res }
+function SetDec($n) { Away; Start-Sleep 2
+  foreach ($e in (AtPoint 257 121)) { $r=$e.Current.BoundingRectangle; Write-Host ("CUR {0} '{1}' {2},{3},{4}" -f $e.Current.ControlType.ProgrammaticName,$e.Current.Name,[int]$r.X,[int]$r.Y,[int]$r.Width); try { $e.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke(); Write-Host 'CUR INVOKED'; break } catch {} }
+  Start-Sleep 3
+  foreach ($e in (AtPoint 385 121)) { $r=$e.Current.BoundingRectangle; Write-Host ("DEC {0} '{1}' {2},{3},{4}" -f $e.Current.ControlType.ProgrammaticName,$e.Current.Name,[int]$r.X,[int]$r.Y,[int]$r.Width); try { $e.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue("$n"); Write-Host 'DEC SET'; break } catch {} }
+  Start-Sleep 3; Away; Shot 'dec_dbg' }
 function NewM($f,$fmt,$tag) {
   ClickAny @('New measure') 5 | Out-Null; Start-Sleep 6
   [U]::Click(700,178); Start-Sleep 1; Keys '^a'; Start-Sleep 1
