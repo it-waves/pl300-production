@@ -119,6 +119,7 @@ function SelectCombo($prefix,$item) {
   Write-Host "NO COMBO $prefix"; return $false }
 function RHeader($name) { $c=FindByName $name 4; if ($c) { $r=$c.Current.BoundingRectangle; RClick ([int]($r.X+$r.Width/2)) ([int]($r.Y+$r.Height/2)); return $true }; Write-Host "NO RH $name"; return $false }
 # ===== L16: relationships
+ClickAny @('No thanks') 4 | Out-Null; Start-Sleep 3
 ClickByName 'SQL Server' 8; Start-Sleep 6
 ClickAny @('No thanks') 3; Start-Sleep 6
 $srv = FindByName 'Server' 3; if ($srv) { try { $srv.SetFocus() } catch {} }
