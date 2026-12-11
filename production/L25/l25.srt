@@ -1,0 +1,446 @@
+1
+00:00:00,300 --> 00:00:04,034
+Every Monday, the warehouse counts what's on
+the shelf.
+
+2
+00:00:04,034 --> 00:00:07,090
+In January, that's about 900 items each
+time.
+
+3
+00:00:07,590 --> 00:00:13,798
+Ask Power BI for January stock with a simple
+SUM, and it says 3,664.
+
+4
+00:00:13,798 --> 00:00:16,354
+Four counts, added together.
+
+5
+00:00:16,854 --> 00:00:19,098
+You can't add stock levels over time.
+
+6
+00:00:19,098 --> 00:00:21,039
+In this lesson, you'll fix that,
+
+7
+00:00:21,039 --> 00:00:24,436
+and then measure what a typical order really
+looks like.
+
+8
+00:00:26,136 --> 00:00:30,022
+Lesson 25. Semi-additive and statistical
+measures.
+
+9
+00:00:30,522 --> 00:00:32,316
+You'll see why SUM fails for stock.
+
+10
+00:00:32,816 --> 00:00:34,599
+Build a correct closing balance.
+
+11
+00:00:35,099 --> 00:00:39,633
+And use average, median and standard
+deviation, to describe your orders.
+
+12
+00:00:41,333 --> 00:00:42,926
+Measures come in three kinds.
+
+13
+00:00:43,426 --> 00:00:48,847
+Additive measures, like revenue or units,
+can be summed across every dimension.
+
+14
+00:00:48,847 --> 00:00:51,180
+Days, products, regions, all fine.
+
+15
+00:00:51,680 --> 00:00:56,761
+Semi-additive measures, like stock on hand
+or a bank balance, sum across products,
+
+16
+00:00:56,761 --> 00:00:58,000
+but not across time.
+
+17
+00:00:58,500 --> 00:01:01,911
+And non-additive measures, like a percentage
+or an average,
+
+18
+00:01:01,911 --> 00:01:03,645
+can't simply be summed at all.
+
+19
+00:01:05,345 --> 00:01:08,562
+Here's the Inventory table. It's a snapshot
+table.
+
+20
+00:01:08,562 --> 00:01:12,165
+One row per product, per Monday, with the
+count on hand.
+
+21
+00:01:12,665 --> 00:01:16,130
+SnapshotDate is related to the Date column
+in DimDate,
+
+22
+00:01:16,130 --> 00:01:19,274
+so the date table can filter it, just like
+Sales.
+
+23
+00:01:20,974 --> 00:01:22,447
+First, the naive measure.
+
+24
+00:01:22,447 --> 00:01:24,508
+Stock SUM = SUM(Inventory[OnHand]).
+
+25
+00:01:25,008 --> 00:01:29,448
+The calendar now covers 2025. January shows
+3,664.
+
+26
+00:01:29,448 --> 00:01:34,687
+That's four Mondays of stock, stacked on top
+of each other.
+
+27
+00:01:35,187 --> 00:01:39,385
+And the total, 47,074, adds 52 weeks
+together.
+
+28
+00:01:39,385 --> 00:01:42,397
+No warehouse ever held that much.
+
+29
+00:01:44,097 --> 00:01:47,116
+So let's take only the last day of each
+month.
+
+30
+00:01:47,116 --> 00:01:51,053
+Last Day = CALCULATE of the sum, with
+LASTDATE of the dates.
+
+31
+00:01:51,553 --> 00:01:53,260
+Most months are now blank.
+
+32
+00:01:53,260 --> 00:01:57,921
+The last day of January is a Friday, and
+nobody counted stock that day.
+
+33
+00:01:58,421 --> 00:02:03,144
+Only March and June show a number, because
+they happen to end on a Monday.
+
+34
+00:02:03,144 --> 00:02:07,994
+LASTDATE returns the last date in the
+calendar, not the last date with data.
+
+35
+00:02:09,694 --> 00:02:11,391
+The fix is LASTNONBLANK.
+
+36
+00:02:11,391 --> 00:02:15,847
+Closing = CALCULATE of the sum, with
+LASTNONBLANK of the dates,
+
+37
+00:02:15,847 --> 00:02:17,827
+where the stock isn't blank.
+
+38
+00:02:18,327 --> 00:02:23,462
+LASTNONBLANK walks back to the last day that
+actually has a count.
+
+39
+00:02:23,462 --> 00:02:27,508
+For January, that's Monday the 27th, with
+907 items.
+
+40
+00:02:28,008 --> 00:02:30,650
+And the total row is now right too.
+
+41
+00:02:30,650 --> 00:02:35,709
+It shows the year's closing stock, 864, the
+last count in December.
+
+42
+00:02:37,409 --> 00:02:40,038
+There's a family of closing balance helpers.
+
+43
+00:02:40,538 --> 00:02:45,265
+CLOSINGBALANCEMONTH, QUARTER and YEAR return
+the value on the last day of the
+
+44
+00:02:45,265 --> 00:02:45,694
+period.
+
+45
+00:02:45,694 --> 00:02:49,255
+OPENINGBALANCE does the same for the day
+before it starts.
+
+46
+00:02:49,755 --> 00:02:54,697
+They use the last calendar day, so they suit
+data counted every day.
+
+47
+00:02:54,697 --> 00:03:00,075
+For weekly or irregular snapshots, use
+LASTNONBLANK, or LASTNONBLANKVALUE.
+
+48
+00:03:00,575 --> 00:03:03,146
+And if you need average stock over a period,
+
+49
+00:03:03,146 --> 00:03:05,775
+use AVERAGEX over the dates that have
+counts.
+
+50
+00:03:07,475 --> 00:03:10,680
+Now, statistics. How big is a typical order?
+
+51
+00:03:10,680 --> 00:03:13,302
+Avg Order = AVERAGE(Sales[Revenue]).
+
+52
+00:03:13,802 --> 00:03:17,287
+In January, the average order is about $402.
+
+53
+00:03:17,287 --> 00:03:21,010
+But averages are pulled up by a few big
+orders.
+
+54
+00:03:21,510 --> 00:03:23,927
+Median = MEDIAN(Sales[Revenue]).
+
+55
+00:03:23,927 --> 00:03:27,628
+It's the middle order, when you line them
+all up.
+
+56
+00:03:27,628 --> 00:03:31,329
+January's median is $318, well below the
+average.
+
+57
+00:03:31,329 --> 00:03:36,013
+Most orders are small, and a few big tent
+sales lift the mean.
+
+58
+00:03:36,513 --> 00:03:41,199
+Std Dev = STDEV.P of Revenue. It measures
+spread.
+
+59
+00:03:41,199 --> 00:03:47,319
+In January it's about $360, almost as big as
+the average itself,
+
+60
+00:03:47,319 --> 00:03:49,327
+so orders vary a lot.
+
+61
+00:03:51,027 --> 00:03:53,930
+Other basic statistical functions on the
+exam.
+
+62
+00:03:54,430 --> 00:03:57,157
+MIN and MAX for the smallest and largest.
+
+63
+00:03:57,157 --> 00:04:00,350
+COUNT, COUNTROWS and DISTINCTCOUNT for how
+many.
+
+64
+00:04:00,850 --> 00:04:05,871
+STDEV.S for a sample, STDEV.P for the whole
+population.
+
+65
+00:04:05,871 --> 00:04:10,984
+And PERCENTILE.INC, for values like the 90th
+percentile.
+
+66
+00:04:11,484 --> 00:04:15,636
+Each one also has an X version, like
+AVERAGEX or MEDIANX,
+
+67
+00:04:15,636 --> 00:04:18,987
+that evaluates an expression row-by-row
+first.
+
+68
+00:04:20,687 --> 00:04:27,207
+On the exam, these are skills M2.5, create
+semi-additive measures, and M2.4,
+
+69
+00:04:27,207 --> 00:04:29,952
+use basic statistical functions.
+
+70
+00:04:30,452 --> 00:04:34,870
+Stock, balance, or headcount at a point in
+time, think semi-additive.
+
+71
+00:04:34,870 --> 00:04:36,342
+Never SUM across dates.
+
+72
+00:04:36,842 --> 00:04:41,066
+Snapshots not taken on the last calendar
+day, think LASTNONBLANK.
+
+73
+00:04:41,566 --> 00:04:45,564
+Skewed values, and a typical one, think
+MEDIAN instead of AVERAGE.
+
+74
+00:04:47,264 --> 00:04:48,550
+Four common mistakes.
+
+75
+00:04:49,050 --> 00:04:51,104
+One. Summing a balance across time.
+
+76
+00:04:51,604 --> 00:04:55,481
+Two. Using LASTDATE on weekly snapshots, and
+getting blanks.
+
+77
+00:04:55,981 --> 00:04:59,128
+Three. Reporting the average when the data
+is skewed.
+
+78
+00:04:59,128 --> 00:05:01,088
+The median tells the truer story.
+
+79
+00:05:01,588 --> 00:05:05,443
+Four. Mixing up STDEV.S and STDEV.P.
+
+80
+00:05:07,143 --> 00:05:09,481
+Knowledge check. Pause and answer these
+four.
+
+81
+00:05:09,981 --> 00:05:12,513
+One. Stock on hand sums across products.
+
+82
+00:05:12,513 --> 00:05:14,095
+Can it sum across months?
+
+83
+00:05:14,595 --> 00:05:17,391
+Two. Why did LASTDATE show blanks for most
+months?
+
+84
+00:05:17,891 --> 00:05:21,062
+Three. Which function returns the last date
+that has data?
+
+85
+00:05:21,562 --> 00:05:25,421
+Four. Orders are mostly small, with a few
+very large ones.
+
+86
+00:05:25,421 --> 00:05:29,013
+Which shows a typical order better, average
+or median?
+
+87
+00:05:34,513 --> 00:05:36,521
+One, no. It's semi-additive.
+
+88
+00:05:36,521 --> 00:05:39,606
+Two, the last calendar day had no snapshot.
+
+89
+00:05:39,606 --> 00:05:42,618
+Three, LASTNONBLANK. And four, the median.
+
+90
+00:05:44,318 --> 00:05:45,287
+Let's recap.
+
+91
+00:05:45,787 --> 00:05:50,460
+Semi-additive measures, like stock, add up
+across products, but not across time.
+
+92
+00:05:50,960 --> 00:05:55,323
+LASTNONBLANK returns the closing balance
+from the last day with data.
+
+93
+00:05:55,823 --> 00:06:01,418
+AVERAGE, MEDIAN and STDEV.P describe the
+middle and the spread of your values.
+
+94
+00:06:01,918 --> 00:06:03,480
+Next, calculation groups.
+
+95
+00:06:03,480 --> 00:06:08,165
+Apply time intelligence to any measure,
+without writing it again and again.
+
+96
+00:06:08,665 --> 00:06:13,484
+If this helped you, please like the video,
+share it with someone learning Power BI,
+
+97
+00:06:13,484 --> 00:06:15,457
+and subscribe for the next lesson.
+

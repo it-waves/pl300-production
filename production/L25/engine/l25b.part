@@ -1,0 +1,27 @@
+const codeOver25=(lines,s0,s1,left=760,top=300,w=880,fs=30)=>{if(S.t<s0||S.t>=s1)return '';const o=ap(s0+.5,.4)*(1-ap(s1-.3,.3));return `<div class="abs card" style="left:${left}px;top:${top}px;width:${w}px;padding:26px 34px;border-color:${C.am};background:rgba(8,14,28,.95);opacity:${o};transform:translateY(${(1-o)*16}px);font:800 ${fs}px/1.6 'JetBrains Mono',monospace;white-space:pre">${lines.map(([t,c])=>`<div style="color:${c||C.ink}">${t}</div>`).join('')}</div>`};
+const T25=[700,560];
+SC.l25snap=(p,t)=>realZ('Real software','The Inventory snapshot table',[
+ [0,I25('i1_inventory_table'),[[45,198,330,22,'SnapshotDate · Product · OnHand',C.cy,'right'],[45,220,330,273,'Monday, January 6: one row per product',C.am,'right']],[700,560]],
+ [bt(1),I25('d5_rels'),[[580,353,760,36,'Inventory[SnapshotDate] → DimDate[Date]',C.gr,'below']],[940,500]],
+],ch25(3),'Table view')+(S.t<bt(1)?`<div class="abs card" style="left:880px;top:330px;width:760px;padding:26px 32px;border-color:${C.cy};background:rgba(8,14,28,.95);${inn(1.2,.5)}"><div style="display:grid;grid-template-columns:200px 1fr 110px;gap:10px 18px;font:800 27px 'JetBrains Mono',monospace"><span style="color:${C.cy}">SnapshotDate</span><span style="color:${C.cy}">Product</span><span style="color:${C.cy};text-align:right">OnHand</span>${[['Mon Jan 6','Alpine Hiking Boot','56'],['Mon Jan 6','Basecamp 6P Tent','78'],['Mon Jan 6','Canyon 55L Pack','69'],['…','…','…'],['Mon Jan 13','Alpine Hiking Boot','69']].map(r=>r.map((v,j)=>`<span style="${j==2?'text-align:right;color:'+C.aml:''}">${v}</span>`).join('')).join('')}</div><div style="font:700 25px Inter;color:${C.mut};margin-top:18px">13 products × 52 Mondays = 676 rows</div></div>`:'');
+SC.l25sum=(p,t)=>realZ('Real software','SUM across time fails',[
+ [0,I25('k1_typed'),[[45,164,420,28,'New measure: Stock SUM',C.am,'below']],[700,376]],
+ [bt(1),I25('v1_sum'),[[76,302,183,39,'Jan: 4 Mondays added = 3,664',C.rd,'right']],T25],
+ [bt(2),I25('v1_sum'),[[76,758,183,40,'47,074: 52 weeks stacked',C.rd,'right']],T25],
+],ch25(4),'Focus mode')+codeOver25([['Stock SUM ='],['    SUM( Inventory[OnHand] )',C.cy]],.6,bt(1),760,320);
+SC.l25lastday=(p,t)=>realZ('Real software','LASTDATE and the blank months',[
+ [0,I25('k2_typed'),[[45,164,700,28,'New measure: Last Day',C.am,'below']],[700,376]],
+ [bt(1),I25('v2_lastday'),[[262,302,80,152,'Jan 31 is a Friday: no count',C.rd,'right']],T25],
+ [bt(2),I25('v2_lastday'),[[262,380,80,38,'Mar 31: a Monday',C.gr,'right'],[262,492,80,38,'Jun 30: a Monday',C.gr,'right']],T25],
+],ch25(5),'Focus mode')+codeOver25([['Last Day = CALCULATE('],['    SUM( Inventory[OnHand] ),',C.cy],['    LASTDATE( DimDate[Date] ) )',C.rd]],.6,bt(1),760,320);
+SC.l25closing=(p,t)=>realZ('Real software','Closing balance with LASTNONBLANK',[
+ [0,I25('k3_typed'),[[125,166,520,100,'New measure: Closing',C.am,'right']],[700,376]],
+ [bt(1),I25('v3_closing'),[[346,302,80,39,'Jan: Monday the 27th = 907',C.gr,'right']],T25],
+ [bt(2),I25('v3_closing'),[[346,758,80,40,'Total: closing stock = 864',C.gr,'right'],[150,758,110,40,'not 47,074',C.rd,'below']],T25],
+],ch25(6),'Focus mode')+codeOver25([['Closing ='],['CALCULATE('],['    SUM( Inventory[OnHand] ),',C.cy],['    LASTNONBLANK(',C.gr],['        DimDate[Date],',C.gr],['        CALCULATE( SUM( Inventory[OnHand] ) ) ) )',C.aml]],.6,bt(1),720,300,940,28);
+SC.l25stats=(p,t)=>realZ('Real software','AVERAGE, MEDIAN and STDEV.P',[
+ [0,I25('s1_typed'),[[45,164,420,28,'Avg Order = AVERAGE(Sales[Revenue])',C.am,'below']],[700,376]],
+ [bt(1),I25('x1_avg'),[[149,302,104,39,'Jan average: $401.82',C.cy,'right']],T25],
+ [bt(2),I25('x2_median'),[[252,302,89,39,'Median $318: below the average',C.gr,'right']],T25],
+ [bt(3),I25('x3_stdev'),[[340,302,89,39,'Std dev $360: a wide spread',C.am,'right']],T25],
+],ch25(8),'Focus mode')+codeOver25([['Avg Order = AVERAGE( Sales[Revenue] )',C.cy],['Median    = MEDIAN( Sales[Revenue] )',C.gr],['Std Dev   = STDEV.P( Sales[Revenue] )',C.aml]],bt(1)+.2,S.dur,940,640,820,26);

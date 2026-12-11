@@ -1,3 +1,3 @@
 # PL-300 upload queue
-# DONE 2026-12-11: L23 VydO7qwtWPQ, L24 demM94MVXX8 (Public, playlist, thumbnail, SRT published, end screen)
-# (empty - next: produce L25 semi-additive & statistical measures)
+# DONE 2026-12-11: L23 VydO7qwtWPQ, L24 demM94MVXX8
+L25 | Semi-Additive Measures & Statistics in DAX: Closing Balance, MEDIAN, STDEV | PL-300 Lesson 25 | build/l25/PL300_25_SemiAdditiveStats.mp4 | build/l25/desc_l25.txt | upload/PL300_25_Thumbnail.jpg | upload/PL300_25.srt

@@ -1,0 +1,14 @@
+0:00 Why SUM lies about stock
+0:25 Lesson goals
+0:41 Additive, semi-additive, non-additive
+1:05 The inventory snapshot table
+1:20 SUM across time fails
+1:43 LASTDATE and the blank months
+2:09 Closing balance with LASTNONBLANK
+2:37 Closing and opening balance functions
+3:07 AVERAGE, MEDIAN and STDEV.P
+3:50 More statistical functions
+4:20 How this appears on PL-300
+4:46 4 common mistakes
+5:06 Knowledge check
+5:44 Recap and next lesson

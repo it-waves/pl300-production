@@ -1,0 +1,85 @@
+// ===== LESSON 25 · SEMI-ADDITIVE AND STATISTICAL MEASURES =====
+const L25C=['Problem','Goals','Kinds','Snapshots','SUM','LASTDATE','Closing','Balances','Stats','More stats','Exam','Mistakes','Quiz','Recap'];
+const ch25=i=>chrome(i,LBL,L25C);
+const I25=n=>`img/l25_${n}.png`;
+const D25={janWeeks:[890,954,913,907],janSum:3664};
+
+SC.l25cold=(p,t)=>{
+ let h=BG+head('Tidewell warehouse','How much stock did we have in January?');
+ const W=D25.janWeeks||[1,1,1,1],L=['Mon 6','Mon 13','Mon 20','Mon 27'];
+ W.forEach((v,i)=>{const s=bt(0)+.6+i*.55;h+=`<div class="abs card" style="left:${150+i*300}px;top:280px;width:270px;height:200px;padding:26px;border-color:${C.cy}88;${pop(s,.45)}">${icBox('box',C.cy,56)}<div style="font:800 24px Inter;color:${C.mut};margin-top:14px">Jan · ${L[i]}</div><div style="font:900 44px 'Inter Display';margin-top:6px">${v.toLocaleString('en-US')}</div></div>`});
+ const o=ap(bt(1),.5);
+ h+=`<div class="abs card" style="left:1400px;top:280px;width:370px;height:200px;padding:26px;border-color:${C.rd};opacity:${o};transform:scale(${.9+.1*o})"><div style="font:800 24px Inter;color:${C.rdl||C.rd}">SUM for January</div><div style="font:900 64px 'Inter Display';color:${C.rd};margin-top:10px">${(D25.janSum||0).toLocaleString('en-US')}</div><div style="font:700 22px Inter;color:${C.mut}">4 counts stacked</div></div>`;
+ h+=`<div class="abs" style="left:150px;top:520px;width:1620px;height:6px;border-radius:3px;background:linear-gradient(90deg,${C.cy}66,${C.rd});opacity:${o}"></div>`;
+ const o2=ap(bt(2),.5);
+ h+=`<div class="abs card" style="left:150px;top:580px;width:1620px;height:220px;padding:34px;display:flex;gap:30px;align-items:center;border-color:${C.gr}88;opacity:${o2};transform:translateY(${(1-o2)*20}px)">${icBox('check',C.gr,80)}<div><div style="font:900 40px 'Inter Display'">Stock adds up across products, never across time</div><div style="font:700 28px Inter;color:${C.mut};margin-top:10px">Then: what does a <span style="color:${C.aml}">typical order</span> really look like?</div></div></div>`;
+ return h+ch25(0);
+};
+
+SC.l25title=(p,t)=>{
+ let h=BG+`<div class="abs" style="inset:0;background:radial-gradient(900px 500px at 50% 35%,rgba(76,201,240,.12),transparent 70%)"></div>`;
+ h+=`<div class="abs" style="left:0;right:0;top:150px;text-align:center"><div class="kick" style="${inn(.1)}">Lesson 25 · Masterclass 5: DAX demystified</div><div class="disp" style="font:900 88px/1.08 'Inter Display';margin-top:22px;letter-spacing:-.02em;${inn(.3,.8,30)}">Semi-additive &amp; <span style="color:${C.cy}">statistical</span> measures</div></div>`;
+ const O=[['x','Why SUM fails for stock',C.rd],['box','A correct closing balance',C.gr],['chart','Average · median · std dev',C.am]];
+ O.forEach(([n,l,col],i)=>{h+=`<div class="abs card" style="left:${170+i*540}px;top:520px;width:500px;height:220px;padding:32px;border-color:${col}88;${pop(bt(i+1),.6)}">${icBox(n,col,80)}<div style="font:800 34px/1.25 'Inter Display';margin-top:22px">${l}</div></div>`});
+ return h+ch25(1);
+};
+
+SC.l25kinds=(p,t)=>{
+ let h=BG+head('Concept','Three kinds of measures');
+ const K=[['Additive','Revenue · Units',C.gr,['✓','✓','✓'],1],['Semi-additive','Stock on hand · Bank balance',C.am,['✓','✓','✗'],2],['Non-additive','Margin % · Average',C.rd,['✗','✗','✗'],3]];
+ const A=['Products','Regions','Time'];
+ K.forEach(([k,e,c,m,b],i)=>{const s=bt(b);h+=`<div class="abs card" style="left:${150+i*550}px;top:260px;width:520px;height:560px;padding:34px;border-color:${c}88;${pop(s,.5)}"><div style="font:900 40px 'Inter Display';color:${c}">${k}</div><div style="font:700 26px Inter;color:${C.mut};margin-top:10px;height:70px">${e}</div><div style="font:800 22px Inter;color:${C.dim};margin:18px 0 10px">Sum across…</div>${A.map((a,j)=>{const ok=m[j]=='✓';const sj=s+.6+j*.35;return `<div style="display:flex;justify-content:space-between;align-items:center;padding:16px 22px;margin-top:12px;border-radius:14px;background:${ok?'rgba(34,197,94,.12)':'rgba(239,68,68,.14)'};border:2px solid ${ok?C.gr:C.rd}66;${inn(sj,.4)}"><span style="font:800 30px 'Inter Display'">${a}</span><span style="font:900 38px Inter;color:${ok?C.grl:C.rd}">${m[j]}</span></div>`}).join('')}</div>`});
+ return h+ch25(2);
+};
+
+SC.l25family=(p,t)=>{
+ let h=BG+head('Reference','Opening and closing balances');
+ const F=[['CLOSINGBALANCEMONTH · QUARTER · YEAR','Value on the last calendar day of the period',C.cy,1],['OPENINGBALANCEMONTH · …','Value on the day before the period starts',C.gr,1],['LASTNONBLANK · LASTNONBLANKVALUE','Last date that actually has data',C.am,2],['AVERAGEX( dates with counts, … )','Average stock over a period',C.cy,3]];
+ F.forEach(([f,d,c,b],i)=>{h+=`<div class="abs card" style="left:150px;top:${250+i*150}px;width:1620px;height:128px;padding:0 36px;display:flex;flex-direction:column;justify-content:center;border-color:${c}88;${inn(bt(b)+(i==1?.6:0),.5)}"><div style="font:900 32px 'JetBrains Mono',monospace;color:${c}">${f}</div><div style="font:700 26px Inter;margin-top:8px">${d}</div></div>`});
+ const o=ap(bt(2)+.4,.5);
+ h+=`<div class="abs chip" style="left:150px;top:870px;font-size:24px;border-color:${C.am};color:${C.aml};opacity:${o}">Daily data → CLOSINGBALANCE… &nbsp;·&nbsp; Weekly or irregular snapshots → LASTNONBLANK</div>`;
+ return h+ch25(7);
+};
+
+SC.l25statfam=(p,t)=>{
+ let h=BG+head('Reference · skill M2.4','Basic statistical functions');
+ const F=[['MIN · MAX','Smallest and largest',C.cy,1],['COUNT · COUNTROWS · DISTINCTCOUNT','How many',C.gr,1],['STDEV.S · STDEV.P','Spread: sample vs whole population',C.am,2],['PERCENTILE.INC','e.g. the 90th percentile',C.cy,2],['AVERAGEX · MEDIANX · …','X versions: evaluate row by row first',C.gr,3]];
+ F.forEach(([f,d,c,b],i)=>{const col=i<4?i%2:0;const row=i<4?Math.floor(i/2):2;const w=i<4?780:1620;h+=`<div class="abs card" style="left:${col?990:150}px;top:${250+row*190}px;width:${w}px;height:160px;padding:28px 34px;border-color:${c}88;${pop(bt(b)+(col?.5:0),.5)}"><div style="font:900 32px 'JetBrains Mono',monospace;color:${c}">${f}</div><div style="font:700 27px Inter;margin-top:14px">${d}</div></div>`});
+ return h+ch25(9);
+};
+
+SC.l25exam=(p,t)=>{
+ let h=BG+head('PL-300 · skills M2.5 and M2.4','How it appears on the exam');
+ const R=[['Stock, balance or headcount at a point in time','Semi-additive · never SUM over dates',C.cy,bt(1)],['Snapshots not on the last calendar day','LASTNONBLANK',C.am,bt(2)],['Skewed values, show a typical one','MEDIAN, not AVERAGE',C.gr,bt(3)]];
+ R.forEach(([q,a,c,s],i)=>{h+=`<div class="abs card" style="left:150px;top:${270+i*170}px;width:1620px;height:136px;padding:0 36px;display:flex;align-items:center;gap:30px;border-color:${c}88;${inn(s,.5)}">${icBox('search',c,60)}<span style="font:700 29px 'Inter Display';flex:1">${q}</span><svg width="60" height="30"><path d="M4 15H50M38 4l12 11-12 11" stroke="${c}" stroke-width="4" fill="none"/></svg><span class="chip" style="font-size:24px;border-color:${c};color:${c};${pop(s+1,.4)}">${a}</span></div>`});
+ return h+ch25(10);
+};
+
+SC.l25mistakes=(p,t)=>{
+ let h=BG+head('Watch out','4 common mistakes');
+ const M=[['Summing a balance across time','LASTNONBLANK closing'],['LASTDATE on weekly snapshots','Last date with data'],['Average on skewed data','Report the median'],['Mixing STDEV.S and STDEV.P','Sample vs population']];
+ M.forEach(([m,f],i)=>{const s=bt(i+1);const fx=ap(s+1.8,.5);h+=`<div class="abs card" style="left:150px;top:${260+i*165}px;width:1620px;height:140px;padding:0 34px;display:flex;align-items:center;gap:28px;${inn(s,.5)}">
+  <span style="font:900 44px 'Inter Display';color:${C.am};width:44px">${i+1}</span>
+  <div style="display:flex;align-items:center;gap:16px;width:700px">${icBox('x',C.rd,64)}<span style="font:700 27px/1.25 'Inter Display';color:${fx>.5?C.mut:C.ink};text-decoration:${fx>.5?'line-through':'none'};text-decoration-color:${C.rd}">${m}</span></div>
+  <svg width="60" height="30" style="opacity:${fx}"><path d="M4 15H50M38 4l12 11-12 11" stroke="${C.gr}" stroke-width="4" fill="none"/></svg>
+  <div style="display:flex;align-items:center;gap:16px;opacity:${fx};transform:translateX(${(1-fx)*20}px)">${icBox('check',C.gr,64)}<span style="font:800 25px/1.25 'Inter Display';color:${C.grl}">${f}</span></div></div>`});
+ return h+ch25(11);
+};
+
+SC.l25quiz=(p,t)=>{
+ let h=BG+head('Knowledge check','Four quick questions');
+ const Q=[['Stock sums across products. Across months?','NO · SEMI-ADDITIVE'],['Why did LASTDATE show blanks?','NO SNAPSHOT THAT DAY'],['Last date that has data?','LASTNONBLANK'],['Mostly small orders, a few huge. Typical?','MEDIAN']];
+ const rv=bt(6);
+ Q.forEach(([q,a],i)=>{const on=S.t>=rv+i*1.4;h+=`<div class="abs card" style="left:150px;top:${260+i*135}px;width:1620px;height:112px;padding:0 36px;display:flex;align-items:center;justify-content:space-between;border-color:${on?C.am:'rgba(120,170,240,.25)'};${inn(bt(i+1),.5)}"><div style="display:flex;gap:22px;align-items:center"><span style="font:900 40px 'Inter Display';color:${C.am}">${i+1}</span><span style="font:700 28px 'Inter Display'">${q}</span></div>${on?verdict(a,C.am,rv+i*1.4):`<span style="font:800 30px Inter;color:${C.dim}">?</span>`}</div>`});
+ h+=countdown(5,960,880);
+ return h+ch25(12);
+};
+
+SC.l25summary=(p,t)=>{
+ let h=BG+head('Recap','What you learned');
+ const R=[['box','Semi-additive','Across products, never across time',C.am],['check','LASTNONBLANK','Closing balance from the last day with data',C.gr],['chart','AVERAGE · MEDIAN · STDEV.P','The middle and the spread',C.cy]];
+ R.forEach(([n,l,d,col],i)=>{h+=`<div class="abs card" style="left:150px;top:${250+i*150}px;width:1100px;height:128px;padding:0 30px;display:flex;gap:26px;align-items:center;border-color:${col}88;${inn(bt(i+1),.5)}">${icBox(n,col,72)}<div><div style="font:800 30px 'Inter Display'">${l}</div><div style="font:600 24px Inter;color:${C.mut};margin-top:6px">${d}</div></div></div>`});
+ h+=`<div class="abs card" style="left:1300px;top:250px;width:470px;height:428px;padding:34px;border-color:${C.am};${pop(bt(4),.6)}"><div class="kick">Next · Lesson 26</div><div style="font:900 44px/1.1 'Inter Display';margin-top:16px">Calculation groups</div><div style="margin-top:22px">${['Reuse logic','Any measure','Less DAX'].map((w,i)=>`<span class="chip" style="font-size:22px;${pop(bt(4)+.8+i*.3,.4)}">${w}</span>`).join('')}</div></div>`;
+ h+=`<div class="abs" style="left:150px;top:740px;display:flex;gap:24px">${[['thumb','Like',C.cy],['share','Share',C.gr],['play','Subscribe',C.rd]].map(([n,l,col],i)=>`<div class="card" style="padding:20px 36px;display:flex;gap:14px;align-items:center;border-color:${col}aa;${pop(bt(5)+.6+i*1.1,.5)}">${ic(n,34,col)}<span style="font:800 32px 'Inter Display'">${l}</span></div>`).join('')}</div>`;
+ return h+ch25(13);
+};

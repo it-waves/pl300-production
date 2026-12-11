@@ -1,0 +1,42 @@
+Build semi-additive and statistical measures in Power BI DAX: see why SUM fails for stock on hand, why LASTDATE leaves blanks on weekly snapshots, and how LASTNONBLANK returns a correct closing balance. Then describe your orders with AVERAGE, MEDIAN and STDEV.P. Lesson 25 of the complete PL-300 Power BI Data Analyst course (Masterclass 5: DAX demystified; exam skills M2.5 and M2.4).
+
+IN THIS LESSON
+• Additive, semi-additive and non-additive measures
+• An Inventory snapshot table: one row per product, per Monday
+• Stock SUM = SUM(Inventory[OnHand]) → adds 4 or 5 weeks together
+• Last Day = CALCULATE(SUM(Inventory[OnHand]), LASTDATE(DimDate[Date])) → blank unless the month ends on a snapshot day
+• Closing =
+  CALCULATE(
+      SUM(Inventory[OnHand]),
+      LASTNONBLANK(DimDate[Date], CALCULATE(SUM(Inventory[OnHand])))
+  )
+• CLOSINGBALANCEMONTH, OPENINGBALANCEMONTH and LASTNONBLANKVALUE
+• Avg Order = AVERAGE(Sales[Revenue]) · Median = MEDIAN(Sales[Revenue]) · Std Dev = STDEV.P(Sales[Revenue])
+• MIN, MAX, COUNTROWS, DISTINCTCOUNT, STDEV.S vs STDEV.P, PERCENTILE.INC and the X versions
+• Exam clue words and 4 common mistakes
+
+BUILD IT YOURSELF
+1. Add an Inventory table (SnapshotDate, Product, OnHand) with one count per product every Monday.
+2. Use a 2025 date table: DimDate = ADDCOLUMNS(CALENDAR(DATE(2025,1,1), DATE(2025,12,31)), "Year", YEAR([Date]), "Month", FORMAT([Date], "MMM"), "MonthNo", MONTH([Date])). Mark it as the date table.
+3. Relate DimDate[Date] to Sales[OrderDate] and to Inventory[SnapshotDate].
+4. Create Stock SUM, Last Day and Closing, then Avg Order, Median and Std Dev (Currency, 2 decimals).
+5. Table visual with Month and the measures. Compare the rows and the Total.
+
+KNOWLEDGE CHECK ANSWERS
+1. Stock sums across products. Across months? → No, it is semi-additive
+2. Why did LASTDATE show blanks? → The last calendar day of the month had no snapshot
+3. Last date that has data → LASTNONBLANK
+4. Mostly small orders, a few very large. Typical order? → The median
+
+COURSE
+PL-300 Explained: The Only Course You'll Need. Start with the course intro, then watch the lessons in order.
+Previous: Lesson 24 · Time intelligence
+Next: Lesson 26 · Calculation groups
+
+CHAPTERS
+{CHAPTERS}
+
+❤ If our lessons have helped you, consider buying us a coffee. Your support means more than you know and helps us keep education free. Thank you for being part of this journey!
+☕ https://ko-fi.com/devopssimplifiedhq
+
+#PL300 #PowerBI #DAX #SemiAdditive #MicrosoftCertified
