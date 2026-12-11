@@ -247,8 +247,11 @@ foreach ($e in (Root).FindAll([System.Windows.Automation.TreeScope]::Descendants
 Start-Sleep 8
 Away; Shot 'f4_north'
 DumpNames 'n_north.txt'
-# filter pane: hover table to show visual filters
-[U]::Click(250,330); Start-Sleep 4
+[U]::SetCursorPos(600,500); foreach ($k in 1..20) { [U]::mouse_event(0x0800,0,0,240,0); Start-Sleep -Milliseconds 120 }
+Start-Sleep 3
+Away; Shot 'f4b_top_north'
+DumpNames 'n_top_north.txt'
+[U]::Click(150,330); Start-Sleep 4
 Away; Shot 'f5_table_selected'
 DumpNames 'n_filters.txt'
 
