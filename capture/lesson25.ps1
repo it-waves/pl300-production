@@ -64,7 +64,6 @@ GO
 "@
 $wide | Out-File 'C:\Tidewell\wide.sql' -Encoding ascii
 & $sqlcmd -S 'localhost\SQLEXPRESS' -E -i 'C:\Tidewell\wide.sql' 2>&1 | Write-Host
-& $sqlcmd -S 'localhost\SQLEXPRESS' -E -d TidewellDB -Q "INSERT dbo.Sales (OrderID,OrderDate,Region,Category,Product,Customer,Units,UnitPrice,Revenue) SELECT OrderID+200000, DATEADD(year,-1,OrderDate), Region, Category, Product, Customer, Units, UnitPrice, Revenue FROM dbo.Sales WHERE OrderID % 7 <> 0 AND YEAR(OrderDate)=2025; SELECT YEAR(OrderDate) Y, COUNT(*) N, SUM(Revenue) R FROM dbo.Sales GROUP BY YEAR(OrderDate);" 2>&1 | Write-Host
 & $sqlcmd -S 'localhost\SQLEXPRESS' -E -d TidewellDB -Q "ALTER TABLE dbo.Sales ADD ShipDate date; " 2>&1 | Write-Host
 & $sqlcmd -S 'localhost\SQLEXPRESS' -E -d TidewellDB -Q "UPDATE dbo.Sales SET ShipDate = DATEADD(day, 1 + OrderID % 6, OrderDate);" 2>&1 | Write-Host
 & $sqlcmd -S 'localhost\SQLEXPRESS' -E -d TidewellDB -Q "CREATE TABLE dbo.Inventory (SnapshotDate date, Product nvarchar(50), OnHand int); WITH w AS (SELECT CAST('2025-01-06' AS date) d UNION ALL SELECT DATEADD(day,7,d) FROM w WHERE d < '2025-12-29') INSERT dbo.Inventory SELECT d, p.Product, 30 + ABS(CHECKSUM(p.Product)) % 40 + (DATEPART(week,d) * 13 + LEN(p.Product) * 7) % 35 FROM w CROSS JOIN dbo.Products p OPTION (MAXRECURSION 100); SELECT COUNT(*) N, MIN(SnapshotDate) A, MAX(SnapshotDate) B, SUM(OnHand) S FROM dbo.Inventory; SELECT SnapshotDate, SUM(OnHand) T FROM dbo.Inventory GROUP BY SnapshotDate ORDER BY SnapshotDate;" 2>&1 | Write-Host
@@ -136,7 +135,7 @@ Away; Shot 'b1_model_auto'
 # --- L17: full date table
 ClickAny @('New table') 5 | Out-Null; Start-Sleep 6
 [U]::Click(700,178); Start-Sleep 1; Keys '^a'; Start-Sleep 1
-Keys (Lit 'DimDate = ADDCOLUMNS(CALENDAR(DATE(2024,1,1), DATE(2025,12,31)), "Year", YEAR([Date]), "Month", FORMAT([Date], "MMM"), "MonthNo", MONTH([Date]))'); Start-Sleep 2
+Keys (Lit 'DimDate = ADDCOLUMNS(CALENDAR(DATE(2025,1,1), DATE(2025,12,31)), "Year", YEAR([Date]), "Month", FORMAT([Date], "MMM"), "MonthNo", MONTH([Date]))'); Start-Sleep 2
 Away; Shot 'c1_dax_table'
 Keys '{ENTER}'; Start-Sleep 12
 ClickAny @('Table view') 5 | Out-Null; Start-Sleep 8
@@ -203,6 +202,7 @@ function Ribbon($tag) { $cc = New-Object System.Windows.Automation.PropertyCondi
 function Drag($x1,$y1,$x2,$y2) { [U]::SetCursorPos($x1,$y1); Start-Sleep -Milliseconds 300; [U]::mouse_event(2,0,0,0,0); Start-Sleep -Milliseconds 300
   foreach ($k in 1..20) { [U]::SetCursorPos([int]($x1+($x2-$x1)*$k/20),[int]($y1+($y2-$y1)*$k/20)); Start-Sleep -Milliseconds 40 }; Start-Sleep -Milliseconds 400; [U]::mouse_event(4,0,0,0,0) }
 function Ctr($e) { $r=$e.Current.BoundingRectangle; return @([int]($r.X+$r.Width/2),[int]($r.Y+$r.Height/2)) }
+function SetDec($n) { Away; Start-Sleep 2; $d=FindByName 'Decimal places' 2; if ($d) { ClickEl $d } else { Write-Host 'DEC BY XY'; [U]::Click(395,122) }; Start-Sleep 1; Keys '^a'; Start-Sleep 1; Keys "$n"; Start-Sleep 1; Keys '{ENTER}'; Start-Sleep 3 }
 function NewM($f,$fmt,$tag) {
   ClickAny @('New measure') 5 | Out-Null; Start-Sleep 6
   [U]::Click(700,178); Start-Sleep 1; Keys '^a'; Start-Sleep 1
@@ -210,6 +210,7 @@ function NewM($f,$fmt,$tag) {
   Keys '{ENTER}'; Start-Sleep 8
   SelectCombo 'Home table' 'Sales' | Out-Null; Start-Sleep 3
   if ($fmt) { SelectCombo 'Format' $fmt | Out-Null; Start-Sleep 3 }
+  if ($fmt -eq 'Currency') { SetDec 2 }
   Away; Shot "${tag}_done" }
 # sort months first
 ClickAny @('Table view') 5 | Out-Null; Start-Sleep 8
@@ -232,6 +233,9 @@ if ($hd -and $vb) { $r=$hd.Current.BoundingRectangle; $q=$vb.Current.BoundingRec
 Away; Shot 'a1b_widened'
 LField 'Sales' | Out-Null; Start-Sleep 3
 Away; Shot 'a2_report_month'
+[U]::Click(250,240); Start-Sleep 3
+Drag 454 559 1290 935; Start-Sleep 4
+Away; Shot 'a3_resized'
 # ===== L25: semi-additive + statistical
 
 function NewML($lines,$fmt,$tag) {
@@ -242,6 +246,7 @@ function NewML($lines,$fmt,$tag) {
   Keys '{ENTER}'; Start-Sleep 8
   SelectCombo 'Home table' 'Sales' | Out-Null; Start-Sleep 3
   if ($fmt) { SelectCombo 'Format' $fmt | Out-Null; Start-Sleep 3 }
+  if ($fmt -eq 'Currency') { SetDec 2 }
   Away; Shot "${tag}_done" }
 
 # look at the snapshot table
@@ -257,18 +262,7 @@ NewML @('Closing =','CALCULATE(','    SUM(Inventory[OnHand]),','    LASTNONBLANK
 NewM 'Avg Order = AVERAGE(Sales[Revenue])' 'Currency' 's1'
 NewM 'Median = MEDIAN(Sales[Revenue])' 'Currency' 's2'
 NewM 'Std Dev = STDEV.P(Sales[Revenue])' 'Currency' 's3'
-SelectCombo 'Format' 'Currency' | Out-Null; Start-Sleep 3
 Away; Shot 's3_done2'
-# year slicer = 2025
-[U]::Click(1000,800); Start-Sleep 3
-ClickLI 'Slicer' | Out-Null; Start-Sleep 5
-Chk 'Year' | Out-Null; Start-Sleep 8
-$sl=$null; $cs=New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::ControlTypeProperty,[System.Windows.Automation.ControlType]::Slider)
-foreach ($e in (Root).FindAll([System.Windows.Automation.TreeScope]::Descendants,$cs)) { if (-not $sl -and $e.Current.Name -eq 'Year') { $sl=$e } }
-if ($sl) { $r=$sl.Current.BoundingRectangle; $bx=[int]($r.X+40); $by=[int]($r.Y-28); Write-Host "YEARBOX $bx,$by"; [U]::Click($bx,$by); Start-Sleep 1; Keys '^a'; Start-Sleep 1; Keys '2025'; Start-Sleep 1; Keys '{ENTER}' } else { Write-Host 'NO YEAR SLIDER' }
-Start-Sleep 6
-[U]::SetCursorPos(600,500); foreach ($k in 1..20) { [U]::mouse_event(0x0800,0,0,240,0); Start-Sleep -Milliseconds 120 }
-Start-Sleep 2
 Away; Shot 'y1_2025'
 [U]::Click(250,240); Start-Sleep 3
 Chk 'Stock SUM' | Out-Null; Start-Sleep 6
