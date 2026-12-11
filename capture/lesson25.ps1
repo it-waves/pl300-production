@@ -202,7 +202,7 @@ function Ribbon($tag) { $cc = New-Object System.Windows.Automation.PropertyCondi
 function Drag($x1,$y1,$x2,$y2) { [U]::SetCursorPos($x1,$y1); Start-Sleep -Milliseconds 300; [U]::mouse_event(2,0,0,0,0); Start-Sleep -Milliseconds 300
   foreach ($k in 1..20) { [U]::SetCursorPos([int]($x1+($x2-$x1)*$k/20),[int]($y1+($y2-$y1)*$k/20)); Start-Sleep -Milliseconds 40 }; Start-Sleep -Milliseconds 400; [U]::mouse_event(4,0,0,0,0) }
 function Ctr($e) { $r=$e.Current.BoundingRectangle; return @([int]($r.X+$r.Width/2),[int]($r.Y+$r.Height/2)) }
-function SetDec($n) { Away; Start-Sleep 2; [U]::Click(388,121); Start-Sleep 1; Keys '{END}'; Start-Sleep -Milliseconds 300; Keys '{BACKSPACE 6}'; Start-Sleep -Milliseconds 300; Keys "$n"; Start-Sleep 1; Keys '{TAB}'; Start-Sleep 3; Away; Shot 'dec_dbg' }
+function SetDec($n) { Away; Start-Sleep 2; [U]::Click(257,121); Start-Sleep 3; Away; Shot 'dec_dbg' }
 function NewM($f,$fmt,$tag) {
   ClickAny @('New measure') 5 | Out-Null; Start-Sleep 6
   [U]::Click(700,178); Start-Sleep 1; Keys '^a'; Start-Sleep 1
