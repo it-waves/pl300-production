@@ -1,0 +1,49 @@
+Write clean, fast DAX with variables (VAR / RETURN), IF and SWITCH(TRUE()). Build Margin %, a Target Met flag and a High / Medium / Low band in Power BI, combine tests with && and ||, and learn why condition order matters. Lesson 23 of the complete PL-300 Power BI Data Analyst course (Masterclass 5: DAX demystified; exam skill M2.2).
+
+IN THIS LESSON
+• Variables: store a value once, reuse it by name; easier to read, debug and faster
+• Margin % =
+  VAR Rev = [Total Revenue]
+  VAR Cost = SUMX(Sales, Sales[Units] * RELATED(Products[UnitCost]))
+  RETURN DIVIDE(Rev - Cost, Rev)
+• Debugging tip: temporarily RETURN a single variable
+• Target Met = IF([Total Revenue] >= 100000, "Yes", "No")
+• Band = SWITCH(TRUE(), [Total Revenue] >= 150000, "High", [Total Revenue] >= 90000, "Medium", "Low")
+• AND (&&) and OR (||) in conditions
+• Why the strictest condition goes first in SWITCH
+• Exam clue words and 4 common mistakes
+
+BUILD IT YOURSELF
+1. Use the Lesson 22 model with Total Revenue = SUM(Sales[Revenue]).
+2. New measure → type each formula (Shift+Enter for a new line). Format Margin % as Percentage.
+3. Table visual: Month, Total Revenue, then Margin %, Target Met and Band in turn.
+
+KNOWLEDGE CHECK ANSWERS
+1. Keyword that gives the final result → RETURN
+2. A benefit of variables → Calculated once, so faster and easier to read
+3. SWITCH first argument for conditions → TRUE()
+4. Result when nothing is true → The default (last value)
+
+COURSE
+PL-300 Explained: The Only Course You'll Need. Start with the course intro, then watch the lessons in order.
+Previous: Lesson 22 · CALCULATE and context transition
+Next: Lesson 24 · Time intelligence: YTD, prior year and year over year
+
+CHAPTERS
+0:00 Margin, target and band
+0:22 Lesson goals
+0:34 Variables: VAR and RETURN
+0:59 Margin % with variables
+1:19 IF
+1:37 SWITCH(TRUE())
+2:00 AND and OR: && and ||
+2:21 Why condition order matters
+2:33 How this appears on PL-300
+2:50 4 common mistakes
+3:08 Knowledge check
+3:42 Recap and next lesson
+
+❤ If our lessons have helped you, consider buying us a coffee. Your support means more than you know and helps us keep education free. Thank you for being part of this journey!
+☕ https://ko-fi.com/devopssimplifiedhq
+
+#PL300 #PowerBI #DAX #SWITCH #MicrosoftCertified
