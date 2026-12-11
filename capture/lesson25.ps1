@@ -207,7 +207,7 @@ function AtPoint($x,$y) { $res=@(); $c=[System.Windows.Automation.Condition]::Tr
 function SetDec($n) { Away; Start-Sleep 2
   foreach ($e in (AtPoint 257 121)) { $r=$e.Current.BoundingRectangle; Write-Host ("CUR {0} '{1}' {2},{3},{4}" -f $e.Current.ControlType.ProgrammaticName,$e.Current.Name,[int]$r.X,[int]$r.Y,[int]$r.Width); try { $e.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke(); Write-Host 'CUR INVOKED'; break } catch {} }
   Start-Sleep 3
-  foreach ($e in (AtPoint 385 121)) { $r=$e.Current.BoundingRectangle; Write-Host ("DEC {0} '{1}' {2},{3},{4}" -f $e.Current.ControlType.ProgrammaticName,$e.Current.Name,[int]$r.X,[int]$r.Y,[int]$r.Width); try { $e.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue("$n"); Write-Host 'DEC SET'; break } catch {} }
+  foreach ($e in (AtPoint 385 121)) { $r=$e.Current.BoundingRectangle; Write-Host ("DEC {0} '{1}' {2},{3},{4}" -f $e.Current.ControlType.ProgrammaticName,$e.Current.Name,[int]$r.X,[int]$r.Y,[int]$r.Width); try { $e.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue("$n"); Write-Host 'DEC SET'; try { $e.SetFocus() } catch {}; Start-Sleep 1; Keys '{ENTER}'; Start-Sleep 1; Keys '{TAB}'; break } catch {} }
   Start-Sleep 3; Away; Shot 'dec_dbg' }
 function NewM($f,$fmt,$tag) {
   ClickAny @('New measure') 5 | Out-Null; Start-Sleep 6
@@ -267,6 +267,10 @@ NewM 'Avg Order = AVERAGE(Sales[Revenue])' 'Currency' 's1'
 NewM 'Median = MEDIAN(Sales[Revenue])' 'Currency' 's2'
 NewM 'Std Dev = STDEV.P(Sales[Revenue])' 'Currency' 's3'
 Away; Shot 's3_done2'
+ClickAny @('Table view') 5 | Out-Null; Start-Sleep 8
+foreach ($m in @('Avg Order','Median','Std Dev','Avg Order')) { Fld $m | Out-Null; Start-Sleep 5; SetDec 2 }
+Away; Shot 's4_redec'
+ClickAny @('Report view') 5 | Out-Null; Start-Sleep 8
 [U]::Click(1000,950); Start-Sleep 2
 [U]::SetCursorPos(600,500); foreach ($k in 1..20) { [U]::mouse_event(0x0800,0,0,240,0); Start-Sleep -Milliseconds 120 }
 Start-Sleep 2
