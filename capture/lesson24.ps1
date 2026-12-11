@@ -227,10 +227,21 @@ Away; Shot 'a1b_widened'
 LField 'Sales' | Out-Null; Start-Sleep 3
 Away; Shot 'a2_report_month'
 # ===== L24: time intelligence
+function NewML($lines,$fmt,$tag) {
+  ClickAny @('New measure') 5 | Out-Null; Start-Sleep 6
+  [U]::Click(700,178); Start-Sleep 1; Keys '^a'; Start-Sleep 1
+  $first=$true; foreach ($ln in $lines) { if (-not $first) { Keys '+{ENTER}'; Start-Sleep -Milliseconds 400 }; Keys (Lit $ln); Start-Sleep -Milliseconds 600; $first=$false }
+  Start-Sleep 2; Away; Shot "${tag}_typed"
+  Keys '{ENTER}'; Start-Sleep 8
+  SelectCombo 'Home table' 'Sales' | Out-Null; Start-Sleep 3
+  if ($fmt) { SelectCombo 'Format' $fmt | Out-Null; Start-Sleep 3 }
+  Away; Shot "${tag}_done" }
 Fld 'Sales' | Out-Null; Start-Sleep 3
 NewM 'Total Revenue = SUM(Sales[Revenue])' 'Currency' 'm1'
 NewM 'YTD = TOTALYTD([Total Revenue], DimDate[Date])' 'Currency' 't1'
 NewM 'PY = CALCULATE([Total Revenue], SAMEPERIODLASTYEAR(DimDate[Date]))' 'Currency' 't2'
+SelectCombo 'Format' 'Currency' | Out-Null; Start-Sleep 3
+Away; Shot 't2_done2'
 NewML @('YoY % =','VAR PrevYear = [PY]','RETURN','    DIVIDE([Total Revenue] - PrevYear, PrevYear)') 'Percentage' 't3'
 # year slicer = 2025
 [U]::Click(1000,800); Start-Sleep 3
@@ -238,9 +249,10 @@ ClickLI 'Slicer' | Out-Null; Start-Sleep 5
 Chk 'Year' | Out-Null; Start-Sleep 8
 Away; Shot 'y0_slicer'
 DumpNames 'n_slicer.txt'
-$c=New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::NameProperty,'2025')
-$done=$false
-foreach ($e in (Root).FindAll([System.Windows.Automation.TreeScope]::Descendants,$c)) { $r=$e.Current.BoundingRectangle; Write-Host ("Y2025 {0} {1},{2}" -f $e.Current.ControlType.ProgrammaticName,[int]$r.X,[int]$r.Y); if (-not $done -and $r.Width -gt 0 -and $r.X -lt 1300) { ClickEl $e; $done=$true } }
+$sl=$null; $cs=New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::ControlTypeProperty,[System.Windows.Automation.ControlType]::Slider)
+foreach ($e in (Root).FindAll([System.Windows.Automation.TreeScope]::Descendants,$cs)) { if (-not $sl -and $e.Current.Name -eq 'Year') { $sl=$e } }
+if ($sl) { $r=$sl.Current.BoundingRectangle; $bx=[int]($r.X+40); $by=[int]($r.Y-28); Write-Host "YEARBOX $bx,$by"; [U]::Click($bx,$by); Start-Sleep 1; Keys '^a'; Start-Sleep 1; Keys '2025'; Start-Sleep 1; Keys '{ENTER}' } else { Write-Host 'NO YEAR SLIDER' }
+DumpNames 'n_slicer2.txt'
 Start-Sleep 6
 [U]::SetCursorPos(600,500); foreach ($k in 1..20) { [U]::mouse_event(0x0800,0,0,240,0); Start-Sleep -Milliseconds 120 }
 Start-Sleep 2
