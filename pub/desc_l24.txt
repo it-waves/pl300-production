@@ -1,0 +1,47 @@
+Build time intelligence in Power BI DAX: year to date with TOTALYTD, prior year with SAMEPERIODLASTYEAR, and year-over-year growth % with DIVIDE, on a marked date table covering 2024 and 2025. Lesson 24 of the complete PL-300 Power BI Data Analyst course (Masterclass 5: DAX demystified; exam skill M2.3).
+
+IN THIS LESSON
+• What time intelligence needs: a marked date table with no gaps, related to your facts
+• YTD = TOTALYTD([Total Revenue], DimDate[Date])
+• PY = CALCULATE([Total Revenue], SAMEPERIODLASTYEAR(DimDate[Date]))
+• YoY % =
+  VAR PrevYear = [PY]
+  RETURN DIVIDE([Total Revenue] - PrevYear, PrevYear)
+• A Year slicer set to 2025, so each month compares with the same month in 2024
+• The family: TOTALQTD, TOTALMTD, DATESYTD, DATEADD, PARALLELPERIOD
+• Exam clue words and 4 common mistakes
+
+BUILD IT YOURSELF
+1. Make sure Sales has two years of data, and DimDate = ADDCOLUMNS(CALENDAR(DATE(2024,1,1), DATE(2025,12,31)), "Year", YEAR([Date]), "Month", FORMAT([Date], "MMM"), "MonthNo", MONTH([Date])).
+2. Mark DimDate as the date table and relate DimDate[Date] to Sales[OrderDate].
+3. Create Total Revenue, YTD, PY and YoY %. Format PY as Currency and YoY % as Percentage.
+4. Table visual with Month and the measures; add a Year slicer and set it to 2025.
+
+KNOWLEDGE CHECK ANSWERS
+1. Year-to-date total in one step → TOTALYTD
+2. Shift the current dates back one year → SAMEPERIODLASTYEAR
+3. The date table must be → Marked as the date table, with no gaps
+4. Why DIVIDE for YoY growth → It returns blank instead of an error when the prior year is zero
+
+COURSE
+PL-300 Explained: The Only Course You'll Need. Start with the course intro, then watch the lessons in order.
+Previous: Lesson 23 · Variables, IF and SWITCH
+Next: Lesson 25 · Semi-additive and statistical measures
+
+CHAPTERS
+0:00 This year vs last year
+0:18 Lesson goals
+0:29 What time intelligence needs
+0:53 Year to date: TOTALYTD
+1:15 Prior year: SAMEPERIODLASTYEAR
+1:35 Year-over-year growth %
+1:54 The time intelligence family
+2:17 How this appears on PL-300
+2:39 4 common mistakes
+2:58 Knowledge check
+3:35 Recap and next lesson
+
+❤ If our lessons have helped you, consider buying us a coffee. Your support means more than you know and helps us keep education free. Thank you for being part of this journey!
+☕ https://ko-fi.com/devopssimplifiedhq
+
+#PL300 #PowerBI #DAX #TimeIntelligence #MicrosoftCertified
