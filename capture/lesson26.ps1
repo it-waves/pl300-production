@@ -255,33 +255,18 @@ function NewML($lines,$fmt,$tag) {
 function SlItem($n) { $c=New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::ControlTypeProperty,$CBX)
   foreach ($e in (Root).FindAll([System.Windows.Automation.TreeScope]::Descendants,$c)) { $r=$e.Current.BoundingRectangle; if ($r.Width -gt 0 -and $r.X -lt 1350 -and $e.Current.Name.Trim() -eq $n) { Write-Host "SL $n $([int]$r.X),$([int]$r.Y)"; ClickEl $e; return $true } }
   Write-Host "NO SL $n"; return $false }
-function NewItem($f,$tag) {
-  if (-not (ClickAny @('New calculation item') 4)) { if (RFld 'Calculation items') { Start-Sleep 2; ClickMenu 'New calculation item' | Out-Null } }
+function NewItem($f,$n,$tag) {
+  if (RFld "Calculation items ($n)") { Start-Sleep 2; Away; Shot "${tag}_menu"; ClickMenu 'New calculation item' | Out-Null } else { Write-Host 'NO ITEMS NODE' }
   Start-Sleep 6; [U]::Click(700,178); Start-Sleep 1; Keys '^a'; Start-Sleep 1
   Keys (Lit $f); Start-Sleep 2; Away; Shot "${tag}_typed"
   Keys '{ENTER}'; Start-Sleep 8; Away; Shot "${tag}_done" }
+function PropName($new) { $c=New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::ControlTypeProperty,[System.Windows.Automation.ControlType]::Edit)
+  foreach ($e in (Root).FindAll([System.Windows.Automation.TreeScope]::Descendants,$c)) { $r=$e.Current.BoundingRectangle; if ($r.Width -gt 0 -and $r.X -gt 1340 -and $r.X -lt 1640 -and $r.Y -gt 240 -and $r.Y -lt 320) { Write-Host ("PN '{0}' {1},{2}" -f $e.Current.Name,[int]$r.X,[int]$r.Y); ClickEl $e; Start-Sleep 1; Keys '^a'; Start-Sleep 1; Keys (Lit $new); Start-Sleep 1; Keys '{ENTER}'; Start-Sleep 4; return $true } }
+  Write-Host "NO PN $new"; return $false }
 Fld 'Sales' | Out-Null; Start-Sleep 3
 NewM 'Total Revenue = SUM(Sales[Revenue])' 'Currency' 'm1'
 NewM 'Total Units = SUM(Sales[Units])' $null 'm2'
-ClickAny @('Model view') 5 | Out-Null; Start-Sleep 10
-Ribbon 'model'
-DumpNames 'n_model.txt'
-ClickAny @('Calculation group') 5 | Out-Null; Start-Sleep 6
-Away; Shot 'g1_prompt'
-DumpNames 'n_g1.txt'
-ClickAny @('Yes') 4 | Out-Null; Start-Sleep 10
-Away; Shot 'g2_created'
-DumpNames 'n_g2.txt'
-[U]::Click(700,178); Start-Sleep 1; Keys '^a'; Start-Sleep 1
-Keys (Lit 'Current = SELECTEDMEASURE()'); Start-Sleep 2; Away; Shot 'g3_typed'
-Keys '{ENTER}'; Start-Sleep 8; Away; Shot 'g3_done'
-DumpNames 'n_g3.txt'
-NewItem 'YTD = CALCULATE(SELECTEDMEASURE(), DATESYTD(DimDate[Date]))' 'g4'
-NewItem 'PY = CALCULATE(SELECTEDMEASURE(), SAMEPERIODLASTYEAR(DimDate[Date]))' 'g5'
-DumpNames 'n_g5.txt'
-Away; Shot 'g6_items'
-ClickAny @('Report view') 5 | Out-Null; Start-Sleep 8
-# year slicer = 2025
+# year slicer = 2025 (proven L24 flow)
 [U]::Click(1000,800); Start-Sleep 3
 ClickLI 'Slicer' | Out-Null; Start-Sleep 5
 Chk 'Year' | Out-Null; Start-Sleep 8
@@ -289,17 +274,38 @@ $sl=$null; $cs=New-Object System.Windows.Automation.PropertyCondition([System.Wi
 foreach ($e in (Root).FindAll([System.Windows.Automation.TreeScope]::Descendants,$cs)) { if (-not $sl -and $e.Current.Name -eq 'Year') { $sl=$e } }
 if ($sl) { $r=$sl.Current.BoundingRectangle; $bx=[int]($r.X+40); $by=[int]($r.Y-28); Write-Host "YEARBOX $bx,$by"; [U]::Click($bx,$by); Start-Sleep 1; Keys '^a'; Start-Sleep 1; Keys '2025'; Start-Sleep 1; Keys '{ENTER}' } else { Write-Host 'NO YEAR SLIDER' }
 Start-Sleep 6
-# calculation group slicer
-[U]::Click(1100,400); Start-Sleep 3
-ClickLI 'Slicer' | Out-Null; Start-Sleep 5
-Chk 'Name' | Out-Null; Start-Sleep 8
-Away; Shot 'r0_slicers'
-DumpNames 'n_r0.txt'
-# table: Month + two measures
+[U]::SetCursorPos(600,500); foreach ($k in 1..20) { [U]::mouse_event(0x0800,0,0,240,0); Start-Sleep -Milliseconds 120 }
+Start-Sleep 2
 [U]::Click(250,240); Start-Sleep 3
 Chk 'Total Revenue' | Out-Null; Start-Sleep 6
 Chk 'Total Units' | Out-Null; Start-Sleep 6
 Away; Shot 'r1_plain'
+DumpNames 'n_r1.txt'
+# ===== calculation group
+ClickAny @('Model view') 5 | Out-Null; Start-Sleep 10
+ClickAny @('Calculation group') 5 | Out-Null; Start-Sleep 6
+Away; Shot 'g1_prompt'
+ClickAny @('Yes') 4 | Out-Null; Start-Sleep 10
+Away; Shot 'g2_created'
+[U]::Click(700,178); Start-Sleep 1; Keys '^a'; Start-Sleep 1
+Keys (Lit 'Current = SELECTEDMEASURE()'); Start-Sleep 2; Away; Shot 'g3_typed'
+Keys '{ENTER}'; Start-Sleep 8; Away; Shot 'g3_done'
+NewItem 'YTD = CALCULATE(SELECTEDMEASURE(), DATESYTD(DimDate[Date]))' 1 'g4'
+NewItem 'PY = CALCULATE(SELECTEDMEASURE(), SAMEPERIODLASTYEAR(DimDate[Date]))' 2 'g5'
+DumpNames 'n_g5.txt'
+Fld 'Calculation group column' | Out-Null; Start-Sleep 4
+PropName 'Time View' | Out-Null
+Fld 'Calculation group' | Out-Null; Start-Sleep 4
+PropName 'Time Calc' | Out-Null
+Start-Sleep 3; Away; Shot 'g6_items'
+DumpNames 'n_g6.txt'
+ClickAny @('Report view') 5 | Out-Null; Start-Sleep 8
+[U]::Click(1200,900); Start-Sleep 2
+ClickLI 'Slicer' | Out-Null; Start-Sleep 5
+LField 'Time Calc' | Out-Null; Start-Sleep 3
+if (-not (Chk 'Time View')) { Chk 'Calculation group column' | Out-Null }; Start-Sleep 8
+Away; Shot 'r0_slicers'
+DumpNames 'n_r0.txt'
 function Focus($tag) { [U]::Click(250,240); Start-Sleep 3; if (-not (ClickAny @('Focus mode') 4)) { Write-Host 'NO FOCUS' }; Start-Sleep 5; Away; Shot $tag; DumpNames "n_$tag.txt"; ClickAny @('Back to report') 4 | Out-Null; Start-Sleep 5 }
 Focus 'f0_plain'
 SlItem 'YTD' | Out-Null; Start-Sleep 6
