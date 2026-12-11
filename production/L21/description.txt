@@ -1,0 +1,38 @@
+Understand filter context in Power BI DAX: why one measure shows $62,282 in a table cell, $1.34 million in a card and the grand total in the total row, where filters come from, how they flow through relationships, and a 3-step method to predict any number. Lesson 21 of the complete PL-300 Power BI Data Analyst course (Masterclass 5: DAX demystified; exam skill area M2).
+
+IN THIS LESSON
+• Filter context: the filters active when a measure is calculated; filters first, then the measure
+• Row context vs filter context
+• Table visual: each Month row adds a filter; the total row has no month filter
+• Filters flow through relationships from the one side (DimDate) to the many side (Sales)
+• A card has no row or column filters
+• A Region slicer adds Region = North to every visual on the page; filters combine
+• Where filters come from: visual rows/columns, slicers, cross-filtering, Filters pane (visual, page, all pages)
+• Predict any number: list the filters, let them flow, run the measure
+• Exam clue words and 4 common mistakes
+
+BUILD IT YOURSELF
+1. Use the Lesson 20 model (DimDate → Sales, Products → Sales).
+2. Create Total Revenue = SUM(Sales[Revenue]) and Order Count = COUNTROWS(Sales).
+3. Table visual: Month, Total Revenue, Order Count. Then a card with Total Revenue.
+4. Add a slicer on Sales[Region] and select North. Compare every number.
+5. Select the table and read the Filters pane.
+
+KNOWLEDGE CHECK ANSWERS
+1. A table cell for March → Month = March
+2. Why the total row shows the grand total → It has no month filter
+3. Filters flow → From the one side to the many side
+4. Filters pane levels → Visual, page, all pages
+
+COURSE
+PL-300 Explained: The Only Course You'll Need. Start with the course intro, then watch the lessons in order.
+Previous: Lesson 20 · Row context and iterators (SUMX)
+Next: Lesson 22 · CALCULATE and context transition
+
+CHAPTERS
+{CHAPTERS}
+
+❤ If our lessons have helped you, consider buying us a coffee. Your support means more than you know and helps us keep education free. Thank you for being part of this journey!
+☕ https://ko-fi.com/devopssimplifiedhq
+
+#PL300 #PowerBI #DAX #FilterContext #MicrosoftCertified

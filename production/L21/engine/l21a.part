@@ -1,0 +1,92 @@
+// ===== LESSON 21 · FILTER CONTEXT =====
+const L21C=['Problem','Goals','Concept','Rows','Flow','Card','Slicer','Sources','Predict','Exam','Mistakes','Quiz','Recap'];
+const ch21=i=>chrome(i,LBL,L21C);
+const I21=n=>`img/l21_${n}.png`;
+
+SC.l21cold=(p,t)=>{
+ let h=BG+head('Tidewell','One measure, three answers');
+ h+=`<div class="abs" style="left:0;right:0;top:230px;text-align:center;${inn(.3,.5)}"><span class="chip" style="font:800 32px 'JetBrains Mono',monospace;border-color:${C.am};color:${C.aml};padding:14px 30px">Total Revenue = SUM(Sales[Revenue])</span></div>`;
+ const R=[['table','Table · January','$62,282',C.cy],['board','Card','$1.336M',C.gr],['layers','Total row','$1,336,480',C.am]];
+ R.forEach(([n,l,v,c],i)=>{h+=`<div class="abs card" style="left:${170+i*540}px;top:380px;width:500px;height:250px;padding:34px;border-color:${c}88;${pop(bt(1)+i*.6,.5)}">${icBox(n,c,64)}<div style="font:800 28px 'Inter Display';margin-top:18px;color:${C.mut}">${l}</div><div style="font:900 56px 'Inter Display';color:${c};margin-top:8px">${v}</div></div>`});
+ h+=`<div class="abs" style="left:0;right:0;top:720px;text-align:center;${inn(bt(2),.5)}"><span class="chip" style="font-size:34px;border-color:${C.cy};color:${C.cy}">${ic('filter',28,C.cy)} Each cell sees different rows</span></div>`;
+ return h+ch21(0);
+};
+
+SC.l21title=(p,t)=>{
+ let h=BG+`<div class="abs" style="inset:0;background:radial-gradient(900px 500px at 50% 35%,rgba(76,201,240,.12),transparent 70%)"></div>`;
+ h+=`<div class="abs" style="left:0;right:0;top:160px;text-align:center"><div class="kick" style="${inn(.1)}">Lesson 21 · Masterclass 5: DAX demystified</div><div class="disp" style="font:900 96px/1.05 'Inter Display';margin-top:22px;letter-spacing:-.02em;${inn(.3,.8,30)}">Filter <span style="color:${C.cy}">context</span></div></div>`;
+ const O=[['filter','Where filters come from',C.cy],['hub','How they flow',C.gr],['target','Predict any number',C.am]];
+ O.forEach(([n,l,col],i)=>{h+=`<div class="abs card" style="left:${170+i*540}px;top:480px;width:500px;height:220px;padding:32px;border-color:${col}88;${pop(bt(i+1),.6)}">${icBox(n,col,80)}<div style="font:800 32px/1.25 'Inter Display';margin-top:22px">${l}</div></div>`});
+ return h+ch21(1);
+};
+
+SC.l21what=(p,t)=>{
+ let h=BG+head('Concept','Filters first, then the measure');
+ const steps=[['filter','Filters applied',C.cy,'Month = Jan · Region = North'],['table','Rows left',C.gr,'Only matching Sales rows'],['calc','Measure runs',C.am,'SUM on those rows']];
+ steps.forEach(([n,l,c,d],i)=>{const s=i==0?.4:bt(1)+(i-1)*.8;h+=`<div class="abs card" style="left:${150+i*560}px;top:280px;width:500px;height:240px;padding:32px;border-color:${c}88;${pop(s,.5)}">${icBox(n,c,70)}<div style="font:900 32px 'Inter Display';margin-top:18px">${l}</div><div style="font:700 25px Inter;color:${c};margin-top:10px">${d}</div></div>`;
+  if(i<2) h+=`<svg class="abs" style="left:${655+i*560}px;top:385px;opacity:${ap(s+.6,.4)}" width="50" height="30"><path d="M4 15H40M28 4l12 11-12 11" stroke="${C.ink}" stroke-width="4" fill="none"/></svg>`});
+ h+=`<div class="abs card" style="left:150px;top:600px;width:1620px;height:150px;padding:0 36px;display:flex;align-items:center;gap:40px;${inn(bt(2),.5)}"><span style="font:800 30px 'Inter Display';color:${C.cy}">Row context: one row at a time</span><span style="font:800 30px 'Inter Display';color:${C.mut}">vs</span><span style="font:800 30px 'Inter Display';color:${C.am}">Filter context: which rows exist</span></div>`;
+ return h+ch21(2);
+};
+
+SC.l21flow=(p,t)=>{
+ let h=BG+head('Relationships','Filters flow from one to many');
+ const o=ap(.3,.5);
+ h+=`<div class="abs card" style="left:220px;top:300px;width:460px;height:360px;padding:30px;border-color:${C.gr};opacity:${o}"><div style="display:flex;gap:14px;align-items:center">${icBox('clock',C.gr,56)}<span style="font:900 34px 'Inter Display'">DimDate</span></div>${['Date','Month','MonthNo','Year'].map((f,i)=>`<div style="font:700 27px Inter;margin-top:14px;padding:6px 12px;border-radius:10px;${f=='Month'&&S.t>bt(1)?'background:rgba(76,201,240,.22);box-shadow:inset 0 0 0 2px '+C.cy:''}">${f}${f=='Month'&&S.t>bt(1)?' = Jan':''}</div>`).join('')}<div style="position:absolute;right:20px;top:20px;font:900 34px Inter;color:${C.grl}">1</div></div>`;
+ h+=`<div class="abs card" style="left:1240px;top:300px;width:460px;height:360px;padding:30px;border-color:${C.am};opacity:${o}"><div style="display:flex;gap:14px;align-items:center">${icBox('table',C.am,56)}<span style="font:900 34px 'Inter Display'">Sales</span></div>${['OrderDate','Region','Units','Revenue'].map(f=>`<div style="font:700 27px Inter;margin-top:14px;padding:6px 12px">${f}</div>`).join('')}<div style="position:absolute;right:20px;top:20px;font:900 34px Inter;color:${C.aml}">*</div></div>`;
+ const k=clamp((S.t-bt(1))/1.6);
+ h+=`<svg class="abs" style="left:0;top:0" width="1920" height="1080"><path d="M690 480 L1230 480" stroke="${C.dim}" stroke-width="5" fill="none"/>${k>0?`<path d="M690 480 L${690+540*k} 480" stroke="${C.cy}" stroke-width="7" fill="none"/><circle cx="${690+540*k}" cy="480" r="14" fill="${C.cy}"/>`:''}</svg>`;
+ h+=`<div class="abs" style="left:760px;top:520px;width:400px;text-align:center;${inn(bt(1)+1.4,.4)}"><span class="chip" style="font-size:26px;border-color:${C.cy};color:${C.cy}">${ic('filter',22,C.cy)} Filter flows to Sales</span></div>`;
+ h+=`<div class="abs" style="left:0;right:0;top:760px;text-align:center;${inn(bt(2),.5)}"><span class="chip" style="font-size:30px;border-color:${C.am};color:${C.aml}">Filters follow the relationship arrows</span></div>`;
+ return h+ch21(4);
+};
+
+SC.l21predict=(p,t)=>{
+ let h=BG+head('Method','Predict any number in 3 steps');
+ const R=[['filter','List every filter on the cell','Rows · columns · slicers · Filters pane',C.cy],['hub','Let them flow','Through relationships to the fact table',C.gr],['calc','Run the measure','On the rows that are left',C.am]];
+ R.forEach(([n,l,d,c],i)=>{h+=`<div class="abs card" style="left:150px;top:${260+i*185}px;width:1620px;height:160px;padding:0 40px;display:flex;align-items:center;gap:32px;border-color:${c}88;${inn(bt(i+1),.5)}"><span style="font:900 60px 'Inter Display';color:${c};width:60px">${i+1}</span>${icBox(n,c,76)}<div><div style="font:900 36px 'Inter Display'">${l}</div><div style="font:600 27px Inter;color:${C.mut};margin-top:8px">${d}</div></div></div>`});
+ return h+ch21(8);
+};
+
+SC.l21sourcesA=(p,t)=>{
+ let h=BG+head('Sources','Where filters come from');
+ const R=[['table','Visual rows and columns',C.cy],['filter','Slicers',C.gr],['share','Cross-filtering from other visuals',C.am],['layers','Filters pane: visual · page · all pages',C.cy]];
+ R.forEach(([n,l,c],i)=>{const s=i==0?bt(1):i<3?bt(1)+i*.7:bt(2);h+=`<div class="abs card" style="left:${i%2?990:150}px;top:${i<2?270:500}px;width:780px;height:190px;padding:0 34px;display:flex;align-items:center;gap:26px;border-color:${c}88;${pop(s,.5)}">${icBox(n,c,72)}<span style="font:800 32px/1.25 'Inter Display'">${l}</span></div>`});
+ return h+ch21(7);
+};
+
+SC.l21exam=(p,t)=>{
+ let h=BG+head('PL-300 · DAX skills (M2)','How it appears on the exam');
+ const R=[['Total row doesn\'t match the sum you expect','Filter context',C.cy,bt(1)],['A slicer doesn\'t affect a visual','Relationships · direction',C.gr,bt(2)],['Card differs from the table','No row filters on the card',C.am,bt(3)]];
+ R.forEach(([q,a,c,s],i)=>{h+=`<div class="abs card" style="left:150px;top:${270+i*170}px;width:1620px;height:136px;padding:0 36px;display:flex;align-items:center;gap:30px;border-color:${c}88;${inn(s,.5)}">${icBox('search',c,60)}<span style="font:700 29px 'Inter Display';flex:1">${q}</span><svg width="60" height="30"><path d="M4 15H50M38 4l12 11-12 11" stroke="${c}" stroke-width="4" fill="none"/></svg><span class="chip" style="font-size:25px;border-color:${c};color:${c};${pop(s+1,.4)}">${a}</span></div>`});
+ return h+ch21(9);
+};
+
+SC.l21mistakes=(p,t)=>{
+ let h=BG+head('Watch out','4 common mistakes');
+ const M=[['A measure has one fixed value','Recalculated for every cell'],['Forgetting slicers hit every visual','Check page slicers'],['Filters flowing against the arrow','One side to many side'],['Ignoring the Filters pane','Check all three levels']];
+ M.forEach(([m,f],i)=>{const s=bt(i+1);const fx=ap(s+1.8,.5);h+=`<div class="abs card" style="left:150px;top:${260+i*165}px;width:1620px;height:140px;padding:0 34px;display:flex;align-items:center;gap:28px;${inn(s,.5)}">
+  <span style="font:900 44px 'Inter Display';color:${C.am};width:44px">${i+1}</span>
+  <div style="display:flex;align-items:center;gap:16px;width:700px">${icBox('x',C.rd,64)}<span style="font:700 27px/1.25 'Inter Display';color:${fx>.5?C.mut:C.ink};text-decoration:${fx>.5?'line-through':'none'};text-decoration-color:${C.rd}">${m}</span></div>
+  <svg width="60" height="30" style="opacity:${fx}"><path d="M4 15H50M38 4l12 11-12 11" stroke="${C.gr}" stroke-width="4" fill="none"/></svg>
+  <div style="display:flex;align-items:center;gap:16px;opacity:${fx};transform:translateX(${(1-fx)*20}px)">${icBox('check',C.gr,64)}<span style="font:800 25px/1.25 'Inter Display';color:${C.grl}">${f}</span></div></div>`});
+ return h+ch21(10);
+};
+
+SC.l21quiz=(p,t)=>{
+ let h=BG+head('Knowledge check','Four quick questions');
+ const Q=[['A table cell for March: its filter?','MONTH = MARCH'],['Why does the total row show the grand total?','NO MONTH FILTER'],['Filters flow from which side to which?','ONE → MANY'],['Three levels of the Filters pane?','VISUAL · PAGE · ALL PAGES']];
+ const rv=bt(6);
+ Q.forEach(([q,a],i)=>{const on=S.t>=rv+i*1.4;h+=`<div class="abs card" style="left:150px;top:${260+i*135}px;width:1620px;height:112px;padding:0 36px;display:flex;align-items:center;justify-content:space-between;border-color:${on?C.am:'rgba(120,170,240,.25)'};${inn(bt(i+1),.5)}"><div style="display:flex;gap:22px;align-items:center"><span style="font:900 40px 'Inter Display';color:${C.am}">${i+1}</span><span style="font:700 28px 'Inter Display'">${q}</span></div>${on?verdict(a,C.am,rv+i*1.4):`<span style="font:800 30px Inter;color:${C.dim}">?</span>`}</div>`});
+ h+=countdown(5,960,880);
+ return h+ch21(11);
+};
+
+SC.l21summary=(p,t)=>{
+ let h=BG+head('Recap','What you learned');
+ const R=[['filter','Filter context','The filters on each cell decide the rows',C.cy],['layers','Sources','Visual · slicers · cross-filter · Filters pane',C.am],['hub','Flow','Through relationships, one side to many',C.gr]];
+ R.forEach(([n,l,d,col],i)=>{h+=`<div class="abs card" style="left:150px;top:${250+i*150}px;width:1100px;height:128px;padding:0 30px;display:flex;gap:26px;align-items:center;border-color:${col}88;${inn(bt(i+1),.5)}">${icBox(n,col,72)}<div><div style="font:800 30px 'Inter Display'">${l}</div><div style="font:600 24px Inter;color:${C.mut};margin-top:6px">${d}</div></div></div>`});
+ h+=`<div class="abs card" style="left:1300px;top:250px;width:470px;height:428px;padding:34px;border-color:${C.am};${pop(bt(4),.6)}"><div class="kick">Next · Lesson 22</div><div style="font:900 44px/1.1 'Inter Display';margin-top:16px">CALCULATE</div><div style="margin-top:22px">${['Change filters','Context transition'].map((w,i)=>`<span class="chip" style="font-size:22px;${pop(bt(4)+.8+i*.3,.4)}">${w}</span>`).join('')}</div></div>`;
+ h+=`<div class="abs" style="left:150px;top:740px;display:flex;gap:24px">${[['thumb','Like',C.cy],['share','Share',C.gr],['play','Subscribe',C.rd]].map(([n,l,col],i)=>`<div class="card" style="padding:20px 36px;display:flex;gap:14px;align-items:center;border-color:${col}aa;${pop(bt(5)+.6+i*1.1,.5)}">${ic(n,34,col)}<span style="font:800 32px 'Inter Display'">${l}</span></div>`).join('')}</div>`;
+ return h+ch21(12);
+};

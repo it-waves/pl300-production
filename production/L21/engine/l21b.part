@@ -1,0 +1,25 @@
+SC.l21table=(p,t)=>realZ('Real software','Filters from rows, and the total row',[
+ [0,I21('f1_table'),[[88,269,333,53,'Month · Total Revenue · Order Count',C.cy,'right']],[700,376]],
+ [bt(1),I21('f1_table'),[[88,321,333,38,'Filter: Month = Jan → $62,282',C.am,'right']],[700,376]],
+ [bt(2),I21('f1_table'),[[88,486,333,40,'No month filter → grand total',C.gr,'right']],[700,376]],
+],ch21(3),'Table visual');
+
+SC.l21card=(p,t)=>realZ('Real software','A card has no row filters',[
+ [0,I21('f2_card'),[[65,568,392,392,'Same measure in a card',C.cy,'right']],[700,600]],
+ [bt(1),I21('f2_card'),[[65,700,392,120,'$1.33648M: every row',C.gr,'right']],[700,600]],
+],ch21(5),'Card visual');
+
+SC.l21slicer=(p,t)=>realZ('Real software','Slicers add filters',[
+ [0,I21('f3_slicer'),[[65,364,392,392,'Slicer on Region',C.cy,'right']],[700,500]],
+ [mid(0,.6),I21('f4_north'),[[65,496,392,54,'North selected',C.am,'right']],[700,376]],
+ [bt(1),I21('f4b_top_north'),[[60,580,396,380,'Card: $293.987K, North only',C.am,'right']],[700,600]],
+ [bt(2),I21('f4b_top_north'),[[86,269,340,270,'Each month: Month AND Region = North',C.gr,'right']],[700,376]],
+],ch21(6),'Slicer');
+
+SC.l21sources=(p,t)=>{
+ if(S.t<bt(3)) return SC.l21sourcesA(p,t);
+ return realZ('Real software','Filters pane',[
+  [bt(3),I21('f5_table_selected'),[[1366,259,168,210,'Filters on this visual',C.cy,'left'],[1366,560,168,180,'Page · all pages',C.am,'left']],[1220,450]],
+  [mid(3,.55),I21('f5_table_selected'),[[60,580,396,380,'Cross-filter: Jan selected → $16.269K',C.gr,'right']],[700,600]],
+ ],ch21(7),'Filters pane');
+};

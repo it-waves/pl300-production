@@ -1,0 +1,13 @@
+0:00 One measure, three answers
+0:19 Lesson goals
+0:31 What filter context is
+0:52 Filters from rows and totals
+1:12 Filters flow through relationships
+1:31 A card has no row filters
+1:42 Slicers add filters
+1:59 Where filters come from
+2:19 Predict any number in 3 steps
+2:38 How this appears on PL-300
+3:01 4 common mistakes
+3:23 Knowledge check
+3:56 Recap and next lesson
