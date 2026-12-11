@@ -230,5 +230,20 @@
  "RELATED": "related",
  "REMOVEFILTERS": "remove filters",
  "ALL": "all",
- "KEEPFILTERS": "keep filters"
+ "KEEPFILTERS": "keep filters",
+ "VAR": "var",
+ "RETURN": "return",
+ "SWITCH": "switch",
+ "TRUE": "true",
+ "IF": "if",
+ "TOTALYTD": "total Y T D",
+ "TOTALQTD": "total Q T D",
+ "TOTALMTD": "total M T D",
+ "DATESYTD": "dates Y T D",
+ "SAMEPERIODLASTYEAR": "same period last year",
+ "DATEADD": "date add",
+ "PARALLELPERIOD": "parallel period",
+ "YTD": "Y T D",
+ "PY": "P Y",
+ "YoY": "Y O Y"
 }

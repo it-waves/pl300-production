@@ -1,0 +1,12 @@
+0:00 Margin, target and band
+0:22 Lesson goals
+0:34 Variables: VAR and RETURN
+0:59 Margin % with variables
+1:19 IF
+1:37 SWITCH(TRUE())
+2:00 AND and OR: && and ||
+2:21 Why condition order matters
+2:33 How this appears on PL-300
+2:50 4 common mistakes
+3:08 Knowledge check
+3:42 Recap and next lesson

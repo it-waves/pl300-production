@@ -1,0 +1,18 @@
+const codeOver=(lines,s0,s1,top=600)=>{if(S.t<s0||S.t>=s1)return '';const o=ap(s0+.5,.4)*(1-ap(s1-.3,.3));return `<div class="abs card" style="left:300px;top:${top}px;width:1320px;padding:26px 36px;border-color:${C.am};background:rgba(8,14,28,.94);opacity:${o};transform:translateY(${(1-o)*16}px);font:800 30px/1.6 'JetBrains Mono',monospace;white-space:pre">${lines.map(([t,c])=>`<div style="color:${c||C.ink}">${t}</div>`).join('')}</div>`};
+SC.l23margin=(p,t)=>realZ('Real software','Margin % with variables',[
+ [0,I23('v1_typed'),[[138,180,480,36,'VAR: named values',C.cy,'right']],[700,376]],
+ [bt(1),I23('v1_typed'),[[138,216,90,36,'RETURN DIVIDE(Rev - Cost, Rev)',C.gr,'right']],[700,376]],
+ [bt(2),I23('w1_margin'),[[298,269,105,270,'Margin by month',C.gr,'right'],[88,499,333,40,'Total: 50.78%',C.am,'right']],[700,376]],
+],ch23(3),'Measure tools')+codeOver([['Margin % ='],['VAR Rev  = [Total Revenue]',C.cy],['VAR Cost = SUMX(Sales, Sales[Units] * RELATED(Products[UnitCost]))',C.cy],['RETURN',C.aml],['    DIVIDE(Rev - Cost, Rev)',C.gr]],.6,bt(2),560);
+
+SC.l23if=(p,t)=>realZ('Real software','IF',[
+ [0,I23('i1_typed'),[[138,162,420,36,'Target Met = IF([Total Revenue] >= 100000, "Yes", "No")',C.am,'below']],[700,376]],
+ [bt(1),I23('i1_typed'),[[138,180,420,18,'test · value if true · value if false',C.cy,'below']],[700,376]],
+ [bt(2),I23('w2_target'),[[88,321,333,38,'Jan: $62,282 → No',C.rd,'right'],[88,472,333,39,'May: $169,262 → Yes',C.gr,'right']],[700,376]],
+],ch23(4),'Measure tools')+codeOver([['Target Met ='],['IF( [Total Revenue] >= 100000, "Yes", "No" )',C.aml]],.6,bt(2),640);
+
+SC.l23switch=(p,t)=>realZ('Real software','SWITCH(TRUE())',[
+ [0,I23('s1_typed'),[[138,162,330,90,'SWITCH(TRUE(), condition, result, …, default)',C.am,'right']],[700,376]],
+ [bt(1),I23('s1_typed'),[[138,198,330,36,'First true condition wins',C.cy,'right'],[138,234,90,18,'Default: "Low"',C.gr,'right']],[700,376]],
+ [bt(2),I23('w3_band'),[[88,472,333,39,'May → High',C.gr,'right'],[88,396,333,39,'Mar → Medium',C.cy,'right'],[88,321,333,38,'Jan → Low',C.am,'right']],[700,376]],
+],ch23(5),'Measure tools')+codeOver([['Band ='],['SWITCH( TRUE(),',C.aml],['    [Total Revenue] >= 150000, "High",',C.gr],['    [Total Revenue] >= 90000,  "Medium",',C.cy],['    "Low" )',C.mut]],.6,bt(2),560);

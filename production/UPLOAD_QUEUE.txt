@@ -1,0 +1,2 @@
+PL-300 upload queue (YouTube daily upload limit hit 2026-12-11 04:20 UTC; resume after ~24h)
+L23 | title: DAX Variables, IF and SWITCH(TRUE()): Cleaner, Faster Measures | PL-300 Lesson 23 | mp4: build/l23/PL300_23_VarIfSwitch.mp4 | desc: build/l23/desc_l23.txt | thumb: /home/claude/upload/PL300_23_Thumbnail.jpg | srt: /home/claude/upload/PL300_23.srt | publish branch file: pub/l23.mp4 (43612592 bytes)

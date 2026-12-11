@@ -1,0 +1,312 @@
+1
+00:00:00,300 --> 00:00:03,674
+The manager wants three things. Margin %.
+
+2
+00:00:03,674 --> 00:00:06,637
+A yes or no for the $100,000 target.
+
+3
+00:00:06,637 --> 00:00:10,669
+And a band for every month. High, medium, or
+low.
+
+4
+00:00:11,169 --> 00:00:12,939
+One long formula could do it.
+
+5
+00:00:12,939 --> 00:00:16,600
+But it would repeat itself, run slower, and
+be hard to read.
+
+6
+00:00:17,100 --> 00:00:20,996
+In this lesson, you'll write clean DAX with
+variables, IF, and SWITCH.
+
+7
+00:00:22,696 --> 00:00:25,646
+Lesson 23. Variables, IF, and SWITCH.
+
+8
+00:00:26,146 --> 00:00:28,326
+You'll store values with VAR and RETURN.
+
+9
+00:00:28,826 --> 00:00:30,209
+Make decisions with IF.
+
+10
+00:00:30,709 --> 00:00:32,929
+And replace nested IFs with SWITCH(TRUE()).
+
+11
+00:00:34,629 --> 00:00:38,394
+A variable stores a value once, and lets you
+reuse it by name.
+
+12
+00:00:38,894 --> 00:00:42,823
+Each VAR line names a value. RETURN gives
+the final result.
+
+13
+00:00:43,323 --> 00:00:48,262
+Variables make a formula easier to read,
+easier to debug, and faster,
+
+14
+00:00:48,262 --> 00:00:51,340
+because each value is calculated only once.
+
+15
+00:00:51,840 --> 00:00:52,793
+Debugging tip.
+
+16
+00:00:52,793 --> 00:00:58,376
+Temporarily RETURN a single variable, like
+Cost, to check its value in the visual.
+
+17
+00:01:00,076 --> 00:01:04,478
+Here's Margin % with variables. VAR Rev is
+Total Revenue.
+
+18
+00:01:04,478 --> 00:01:08,957
+VAR Cost is the cost of every line, with
+SUMX and RELATED.
+
+19
+00:01:09,457 --> 00:01:12,047
+RETURN divides Rev minus Cost, by Rev.
+
+20
+00:01:12,047 --> 00:01:13,683
+No repeated expressions.
+
+21
+00:01:14,183 --> 00:01:17,618
+In the table, each month shows its margin,
+as a percentage.
+
+22
+00:01:19,318 --> 00:01:20,060
+Next, IF.
+
+23
+00:01:20,060 --> 00:01:26,573
+Target Met equals IF Total Revenue is at
+least 100,000, then Yes, otherwise No.
+
+24
+00:01:27,073 --> 00:01:31,075
+IF takes a test, a value when it's true, and
+a value when it's false.
+
+25
+00:01:31,575 --> 00:01:36,370
+January shows No. May, at $169,262, shows
+Yes.
+
+26
+00:01:38,070 --> 00:01:41,116
+For more than two outcomes, nested IFs get
+messy.
+
+27
+00:01:41,116 --> 00:01:42,297
+Use SWITCH(TRUE()).
+
+28
+00:01:42,797 --> 00:01:45,660
+SWITCH(TRUE()) checks each condition in
+order,
+
+29
+00:01:45,660 --> 00:01:48,897
+and returns the result of the first one
+that's true.
+
+30
+00:01:48,897 --> 00:01:50,765
+The last value is the default.
+
+31
+00:01:51,265 --> 00:01:54,479
+So months of 150,000 or more are High.
+
+32
+00:01:54,479 --> 00:01:58,708
+90,000 or more are Medium. Everything else
+is Low.
+
+33
+00:02:00,408 --> 00:02:02,620
+Sometimes one test isn't enough.
+
+34
+00:02:02,620 --> 00:02:04,694
+Combine tests with AND and OR.
+
+35
+00:02:05,194 --> 00:02:08,928
+Two ampersands mean AND. Both tests must be
+true.
+
+36
+00:02:08,928 --> 00:02:12,968
+Two vertical bars mean OR. At least one must
+be true.
+
+37
+00:02:13,468 --> 00:02:18,934
+For example, IF revenue is at least 100,000,
+and margin is above 50%,
+
+38
+00:02:18,934 --> 00:02:20,201
+then Star month.
+
+39
+00:02:21,901 --> 00:02:23,357
+Order matters in SWITCH.
+
+40
+00:02:23,857 --> 00:02:29,023
+If you check 90,000 first, May would stop
+there, and show Medium instead of High.
+
+41
+00:02:29,523 --> 00:02:31,638
+Always put the strictest condition first.
+
+42
+00:02:33,338 --> 00:02:38,763
+On the exam, this is skill M2.2, create
+measures with variables and logic.
+
+43
+00:02:39,263 --> 00:02:42,158
+The same expression repeated in a measure,
+think VAR.
+
+44
+00:02:42,658 --> 00:02:45,048
+Several conditions, think SWITCH(TRUE()).
+
+45
+00:02:45,548 --> 00:02:48,725
+A wrong band for a high value, think
+condition order.
+
+46
+00:02:50,425 --> 00:02:51,711
+Four common mistakes.
+
+47
+00:02:52,211 --> 00:02:54,789
+One. Forgetting RETURN after the variables.
+
+48
+00:02:55,289 --> 00:02:58,293
+Two. Expecting a variable to recalculate
+later.
+
+49
+00:02:58,293 --> 00:03:00,210
+It's fixed where it's defined.
+
+50
+00:03:00,710 --> 00:03:03,018
+Three. Deep nested IFs instead of SWITCH.
+
+51
+00:03:03,518 --> 00:03:06,687
+Four. Putting looser conditions before
+stricter ones.
+
+52
+00:03:08,387 --> 00:03:10,725
+Knowledge check. Pause and answer these
+four.
+
+53
+00:03:11,225 --> 00:03:11,466
+One.
+
+54
+00:03:11,466 --> 00:03:14,887
+Which keyword gives the final result after
+the variables?
+
+55
+00:03:15,387 --> 00:03:17,717
+Two. Name one benefit of variables.
+
+56
+00:03:18,217 --> 00:03:18,568
+Three.
+
+57
+00:03:18,568 --> 00:03:21,906
+SWITCH with what first argument lets you
+test conditions?
+
+58
+00:03:22,406 --> 00:03:25,415
+Four. What does SWITCH return if no
+condition is true?
+
+59
+00:03:30,915 --> 00:03:31,764
+One, RETURN.
+
+60
+00:03:31,764 --> 00:03:37,001
+Two, they're calculated once, so the formula
+is faster and easier to read.
+
+61
+00:03:37,001 --> 00:03:40,610
+Three, TRUE. And four, the default, the last
+value.
+
+62
+00:03:42,310 --> 00:03:43,279
+Let's recap.
+
+63
+00:03:43,779 --> 00:03:47,070
+VAR stores a value once. RETURN gives the
+result.
+
+64
+00:03:47,570 --> 00:03:49,372
+IF chooses between two results.
+
+65
+00:03:49,872 --> 00:03:52,902
+SWITCH(TRUE()) handles many conditions,
+strictest first.
+
+66
+00:03:53,402 --> 00:03:54,945
+Next, time intelligence.
+
+67
+00:03:54,945 --> 00:03:57,838
+Year-to-date, prior year, and year-over-
+year.
+
+68
+00:03:58,338 --> 00:04:03,156
+If this helped you, please like the video,
+share it with someone learning Power BI,
+
+69
+00:04:03,156 --> 00:04:05,130
+and subscribe for the next lesson.
+

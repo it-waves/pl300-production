@@ -1,0 +1,90 @@
+// ===== LESSON 23 · VARIABLES, IF AND SWITCH =====
+const L23C=['Problem','Goals','VAR','Margin','IF','SWITCH','AND · OR','Order','Exam','Mistakes','Quiz','Recap'];
+const ch23=i=>chrome(i,LBL,L23C);
+const I23=n=>`img/l23_${n}.png`;
+const code23=(lines,x,y,w,start,gap,hl,fs=32)=>{let h=`<div class="abs card" style="left:${x}px;top:${y}px;width:${w}px;padding:30px 30px;font:800 ${fs}px/1.7 'JetBrains Mono',monospace;white-space:nowrap">`;lines.forEach(([t,c],i)=>{const o=ap(start+i*gap,.35);h+=`<div style="opacity:${o};transform:translateX(${(1-o)*-16}px);color:${c||C.ink};${hl===i?'background:rgba(251,191,36,.16);border-radius:10px;margin:0 -12px;padding:0 12px':''}">${t}</div>`});return h+`</div>`};
+
+SC.l23cold=(p,t)=>{
+ let h=BG+head('Tidewell','Three asks from the manager');
+ const R=[['chart','Margin %',C.cy,'Revenue minus cost, over revenue'],['target','Target met?',C.gr,'Yes or No at $100,000'],['layers','Band',C.am,'High · Medium · Low']];
+ R.forEach(([n,l,c,d],i)=>{h+=`<div class="abs card" style="left:${170+i*540}px;top:260px;width:500px;height:240px;padding:32px;border-color:${c}88;${pop(.3+i*.5,.5)}">${icBox(n,c,70)}<div style="font:900 36px 'Inter Display';margin-top:18px">${l}</div><div style="font:700 25px Inter;color:${C.mut};margin-top:8px">${d}</div></div>`});
+ h+=`<div class="abs card" style="left:150px;top:580px;width:1620px;height:130px;padding:0 36px;display:flex;align-items:center;gap:24px;border-color:${C.rd}88;${inn(bt(1),.5)}">${icBox('alert',C.rd,60)}<span style="font:800 30px 'Inter Display'">One long formula: repeats itself, runs slower, hard to read</span></div>`;
+ h+=`<div class="abs" style="left:0;right:0;top:770px;text-align:center;${inn(bt(2),.5)}"><span class="chip" style="font-size:32px;border-color:${C.gr};color:${C.grl}">VAR · IF · SWITCH</span></div>`;
+ return h+ch23(0);
+};
+
+SC.l23title=(p,t)=>{
+ let h=BG+`<div class="abs" style="inset:0;background:radial-gradient(900px 500px at 50% 35%,rgba(52,211,153,.12),transparent 70%)"></div>`;
+ h+=`<div class="abs" style="left:0;right:0;top:140px;text-align:center"><div class="kick" style="${inn(.1)}">Lesson 23 · Masterclass 5: DAX demystified</div><div class="disp" style="font:900 88px/1.05 'Inter Display';margin-top:22px;letter-spacing:-.02em;${inn(.3,.8,30)}">Variables,<br><span style="color:${C.grl}">IF and SWITCH</span></div></div>`;
+ const O=[['box','VAR and RETURN',C.cy],['check','IF',C.gr],['layers','SWITCH(TRUE())',C.am]];
+ O.forEach(([n,l,col],i)=>{h+=`<div class="abs card" style="left:${170+i*540}px;top:520px;width:500px;height:220px;padding:32px;border-color:${col}88;${pop(bt(i+1),.6)}">${icBox(n,col,80)}<div style="font:800 34px/1.25 'Inter Display';margin-top:22px">${l}</div></div>`});
+ return h+ch23(1);
+};
+
+SC.l23var=(p,t)=>{
+ let h=BG+head('Concept','Store once, reuse by name');
+ const L=[['Margin % =',C.ink],['VAR <span style="color:#7dd3fc">Rev</span> = [Total Revenue]',C.cy],['VAR <span style="color:#7dd3fc">Cost</span> = SUMX(…)',C.cy],['RETURN',C.aml],['&nbsp;&nbsp;&nbsp;&nbsp;DIVIDE(Rev - Cost, Rev)',C.gr]];
+ const hl=S.t>=bt(3)?2:-1;
+ h+=code23(L,150,250,1000,bt(1)-.6,.4,hl);
+ const B=[['eye','Easier to read',C.cy],['wrench','Easier to debug',C.am],['bolt','Faster: calculated once',C.gr]];
+ B.forEach(([n,l,c],i)=>{h+=`<div class="abs card" style="left:1210px;top:${250+i*150}px;width:560px;height:124px;padding:0 28px;display:flex;align-items:center;gap:20px;border-color:${c}88;${pop(bt(2)+i*.5,.5)}">${icBox(n,c,60)}<span style="font:800 30px 'Inter Display'">${l}</span></div>`});
+ if(S.t>=bt(3)) h+=`<div class="abs" style="left:150px;top:720px;${inn(bt(3),.4)}"><span class="chip" style="font-size:28px;border-color:${C.am};color:${C.aml}">${ic('wrench',24,C.aml)} Debug: RETURN Cost</span></div>`;
+ return h+ch23(2);
+};
+
+SC.l23andor=(p,t)=>{
+ let h=BG+head('Logic','Combine tests: AND and OR');
+ const R=[['&amp;&amp;','AND','Both tests must be true',C.cy],['||','OR','At least one must be true',C.am]];
+ R.forEach(([sym,l,d,c],i)=>{h+=`<div class="abs card" style="left:${150+i*830}px;top:260px;width:790px;height:220px;padding:34px;display:flex;align-items:center;gap:34px;border-color:${c}88;${pop(bt(1)+i*.7,.5)}"><span style="font:900 80px 'JetBrains Mono',monospace;color:${c};width:150px;text-align:center">${sym}</span><div><div style="font:900 40px 'Inter Display'">${l}</div><div style="font:700 27px Inter;color:${C.mut};margin-top:8px">${d}</div></div></div>`});
+ h+=code23([['Star Month =',C.ink],['IF([Total Revenue] >= 100000 <span style="color:'+C.cy+'">&amp;&amp;</span> [Margin %] > 0.5,',C.ink],['&nbsp;&nbsp;&nbsp;"Star month", "")',C.gr]],150,560,1620,bt(2),.4,-1);
+ return h+ch23(6);
+};
+
+SC.l23order=(p,t)=>{
+ let h=BG+head('Watch out','Order matters in SWITCH');
+ const bad=[['SWITCH(TRUE(),',C.ink],['&nbsp;&nbsp;[Total Revenue] >= 90000, "Medium",',C.rd],['&nbsp;&nbsp;[Total Revenue] >= 150000, "High",',C.mut],['&nbsp;&nbsp;"Low")',C.ink]];
+ const good=[['SWITCH(TRUE(),',C.ink],['&nbsp;&nbsp;[Total Revenue] >= 150000, "High",',C.gr],['&nbsp;&nbsp;[Total Revenue] >= 90000, "Medium",',C.ink],['&nbsp;&nbsp;"Low")',C.ink]];
+ h+=`<div class="abs" style="left:150px;top:230px;font:800 28px 'Inter Display';color:#fca5a5;${inn(.3,.4)}">${ic('x',26,'#fca5a5')} Looser test first</div>`;
+ h+=code23(bad,150,280,800,.4,.25,S.t>=bt(1)?1:-1,26);
+ h+=`<div class="abs card" style="left:150px;top:620px;width:800px;padding:26px 32px;border-color:${C.rd}88;${inn(bt(1)+.5,.4)}"><span style="font:800 30px 'Inter Display'">May $169,262 → stops at ≥ 90000 → <span style="color:#fca5a5">Medium</span></span></div>`;
+ h+=`<div class="abs" style="left:1000px;top:230px;font:800 28px 'Inter Display';color:${C.grl};${inn(bt(2),.4)}">${ic('check',26,C.grl)} Strictest test first</div>`;
+ h+=`<div class="abs" style="${inn(bt(2),.4)}">${code23(good,1000,280,770,bt(2),.2,1,26)}</div>`;
+ h+=`<div class="abs card" style="left:1000px;top:620px;width:770px;padding:26px 32px;border-color:${C.gr}88;${inn(bt(2)+.6,.4)}"><span style="font:800 30px 'Inter Display'">May $169,262 → <span style="color:${C.grl}">High</span></span></div>`;
+ return h+ch23(7);
+};
+
+SC.l23exam=(p,t)=>{
+ let h=BG+head('PL-300 · skill M2.2','How it appears on the exam');
+ const R=[['The same expression repeated in a measure','VAR',C.cy,bt(1)],['Several conditions, several results','SWITCH(TRUE())',C.am,bt(2)],['A high value lands in the wrong band','Condition order',C.gr,bt(3)]];
+ R.forEach(([q,a,c,s],i)=>{h+=`<div class="abs card" style="left:150px;top:${270+i*170}px;width:1620px;height:136px;padding:0 36px;display:flex;align-items:center;gap:30px;border-color:${c}88;${inn(s,.5)}">${icBox('search',c,60)}<span style="font:700 29px 'Inter Display';flex:1">${q}</span><svg width="60" height="30"><path d="M4 15H50M38 4l12 11-12 11" stroke="${c}" stroke-width="4" fill="none"/></svg><span class="chip" style="font-size:25px;border-color:${c};color:${c};${pop(s+1,.4)}">${a}</span></div>`});
+ return h+ch23(8);
+};
+
+SC.l23mistakes=(p,t)=>{
+ let h=BG+head('Watch out','4 common mistakes');
+ const M=[['Forgetting RETURN','VAR … RETURN result'],['Expecting a variable to recalculate','Fixed where defined'],['Deep nested IFs','SWITCH(TRUE())'],['Looser conditions first','Strictest first']];
+ M.forEach(([m,f],i)=>{const s=bt(i+1);const fx=ap(s+1.8,.5);h+=`<div class="abs card" style="left:150px;top:${260+i*165}px;width:1620px;height:140px;padding:0 34px;display:flex;align-items:center;gap:28px;${inn(s,.5)}">
+  <span style="font:900 44px 'Inter Display';color:${C.am};width:44px">${i+1}</span>
+  <div style="display:flex;align-items:center;gap:16px;width:700px">${icBox('x',C.rd,64)}<span style="font:700 27px/1.25 'Inter Display';color:${fx>.5?C.mut:C.ink};text-decoration:${fx>.5?'line-through':'none'};text-decoration-color:${C.rd}">${m}</span></div>
+  <svg width="60" height="30" style="opacity:${fx}"><path d="M4 15H50M38 4l12 11-12 11" stroke="${C.gr}" stroke-width="4" fill="none"/></svg>
+  <div style="display:flex;align-items:center;gap:16px;opacity:${fx};transform:translateX(${(1-fx)*20}px)">${icBox('check',C.gr,64)}<span style="font:800 25px/1.25 'Inter Display';color:${C.grl}">${f}</span></div></div>`});
+ return h+ch23(9);
+};
+
+SC.l23quiz=(p,t)=>{
+ let h=BG+head('Knowledge check','Four quick questions');
+ const Q=[['Keyword that gives the final result?','RETURN'],['One benefit of variables?','CALCULATED ONCE · READABLE'],['SWITCH with what first argument?','TRUE()'],['SWITCH result when nothing is true?','THE DEFAULT (LAST VALUE)']];
+ const rv=bt(6);
+ Q.forEach(([q,a],i)=>{const on=S.t>=rv+i*1.4;h+=`<div class="abs card" style="left:150px;top:${260+i*135}px;width:1620px;height:112px;padding:0 36px;display:flex;align-items:center;justify-content:space-between;border-color:${on?C.am:'rgba(120,170,240,.25)'};${inn(bt(i+1),.5)}"><div style="display:flex;gap:22px;align-items:center"><span style="font:900 40px 'Inter Display';color:${C.am}">${i+1}</span><span style="font:700 28px 'Inter Display'">${q}</span></div>${on?verdict(a,C.am,rv+i*1.4):`<span style="font:800 30px Inter;color:${C.dim}">?</span>`}</div>`});
+ h+=countdown(5,960,880);
+ return h+ch23(10);
+};
+
+SC.l23summary=(p,t)=>{
+ let h=BG+head('Recap','What you learned');
+ const R=[['box','VAR · RETURN','Store once, return the result',C.cy],['check','IF','Two results from one test',C.gr],['layers','SWITCH(TRUE())','Many conditions, strictest first',C.am]];
+ R.forEach(([n,l,d,col],i)=>{h+=`<div class="abs card" style="left:150px;top:${250+i*150}px;width:1100px;height:128px;padding:0 30px;display:flex;gap:26px;align-items:center;border-color:${col}88;${inn(bt(i+1),.5)}">${icBox(n,col,72)}<div><div style="font:800 30px 'Inter Display'">${l}</div><div style="font:600 24px Inter;color:${C.mut};margin-top:6px">${d}</div></div></div>`});
+ h+=`<div class="abs card" style="left:1300px;top:250px;width:470px;height:428px;padding:34px;border-color:${C.am};${pop(bt(4),.6)}"><div class="kick">Next · Lesson 24</div><div style="font:900 44px/1.1 'Inter Display';margin-top:16px">Time intelligence</div><div style="margin-top:22px">${['YTD','Prior year','YoY %'].map((w,i)=>`<span class="chip" style="font-size:22px;${pop(bt(4)+.8+i*.3,.4)}">${w}</span>`).join('')}</div></div>`;
+ h+=`<div class="abs" style="left:150px;top:740px;display:flex;gap:24px">${[['thumb','Like',C.cy],['share','Share',C.gr],['play','Subscribe',C.rd]].map(([n,l,col],i)=>`<div class="card" style="padding:20px 36px;display:flex;gap:14px;align-items:center;border-color:${col}aa;${pop(bt(5)+.6+i*1.1,.5)}">${ic(n,34,col)}<span style="font:800 32px 'Inter Display'">${l}</span></div>`).join('')}</div>`;
+ return h+ch23(11);
+};
