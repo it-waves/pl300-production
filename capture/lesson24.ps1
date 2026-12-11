@@ -235,7 +235,6 @@ NewML @('YoY % =','VAR PrevYear = [PY]','RETURN','    DIVIDE([Total Revenue] - P
 # year slicer = 2025
 [U]::Click(1000,800); Start-Sleep 3
 ClickLI 'Slicer' | Out-Null; Start-Sleep 5
-LField 'DimDate' | Out-Null; Start-Sleep 2
 Chk 'Year' | Out-Null; Start-Sleep 8
 Away; Shot 'y0_slicer'
 DumpNames 'n_slicer.txt'
