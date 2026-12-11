@@ -1,0 +1,93 @@
+// ===== LESSON 20 · ROW CONTEXT AND ITERATORS =====
+const L20C=['Problem','Goals','Row context','Column','RELATED','Error','SUMX','X family','Margin','Choose','Exam','Mistakes','Quiz','Recap'];
+const ch20=i=>chrome(i,LBL,L20C);
+const I20=n=>`img/l20_${n}.png`;
+const ROWS20=[['10006',2,159],['10012',3,159],['10013',3,159],['10031',2,159],['10036',2,159]];
+
+SC.l20cold=(p,t)=>{
+ let h=BG+head('Tidewell','Same formula, two results');
+ const F='Sales[Units] * Sales[UnitPrice]';
+ h+=`<div class="abs card" style="left:150px;top:260px;width:780px;height:300px;padding:34px;border-color:${C.gr};${pop(.3,.5)}"><div style="display:flex;gap:16px;align-items:center">${icBox('table',C.gr,60)}<span style="font:900 34px 'Inter Display'">Calculated column</span></div><div style="font:800 26px 'JetBrains Mono',monospace;margin-top:28px;color:${C.grl}">${F}</div><div style="margin-top:30px;display:flex;gap:14px;align-items:center;${inn(.9,.5)}">${icBox('check',C.gr,52)}<span style="font:800 30px 'Inter Display';color:${C.grl}">Works: $318, $477 …</span></div></div>`;
+ h+=`<div class="abs card" style="left:990px;top:260px;width:780px;height:300px;padding:34px;border-color:${C.rd};${pop(bt(1),.5)}"><div style="display:flex;gap:16px;align-items:center">${icBox('calc',C.am,60)}<span style="font:900 34px 'Inter Display'">Measure</span></div><div style="font:800 26px 'JetBrains Mono',monospace;margin-top:28px;color:${C.aml}">${F}</div><div style="margin-top:30px;display:flex;gap:14px;align-items:center;${inn(bt(1)+.9,.5)}">${icBox('alert',C.rd,52)}<span style="font:800 30px 'Inter Display';color:#fca5a5">Error: single value cannot be determined</span></div></div>`;
+ h+=`<div class="abs" style="left:0;right:0;top:660px;text-align:center;${inn(bt(2),.5)}"><span class="chip" style="font-size:34px;border-color:${C.cy};color:${C.cy}">${ic('search',28,C.cy)} The difference: row context</span></div>`;
+ return h+ch20(0);
+};
+
+SC.l20title=(p,t)=>{
+ let h=BG+`<div class="abs" style="inset:0;background:radial-gradient(900px 500px at 50% 35%,rgba(76,201,240,.12),transparent 70%)"></div>`;
+ h+=`<div class="abs" style="left:0;right:0;top:140px;text-align:center"><div class="kick" style="${inn(.1)}">Lesson 20 · Masterclass 5: DAX demystified</div><div class="disp" style="font:900 88px/1.05 'Inter Display';margin-top:22px;letter-spacing:-.02em;${inn(.3,.8,30)}">Row context<br><span style="color:${C.aml}">and iterators</span></div></div>`;
+ const O=[['table','What row context is',C.cy],['hub','RELATED',C.gr],['refresh','SUMX · AVERAGEX',C.am]];
+ O.forEach(([n,l,col],i)=>{h+=`<div class="abs card" style="left:${170+i*540}px;top:520px;width:500px;height:220px;padding:32px;border-color:${col}88;${pop(bt(i+1),.6)}">${icBox(n,col,80)}<div style="font:800 32px/1.25 'Inter Display';margin-top:22px">${l}</div></div>`});
+ return h+ch20(1);
+};
+
+// helper: a Sales grid with a moving "current row" cursor
+function grid20(x,y,cur,showRes,resCol){
+ let h=`<div class="abs card" style="left:${x}px;top:${y}px;width:900px;padding:26px 30px"><div style="display:flex;font:800 25px Inter;color:${C.mut};padding-bottom:12px;border-bottom:2px solid rgba(120,170,240,.25)"><span style="width:200px">OrderID</span><span style="width:170px">Units</span><span style="width:210px">UnitPrice</span><span>${resCol||'Units × Price'}</span></div>`;
+ ROWS20.forEach(([id,u,pr],i)=>{const on=i===cur,done=showRes&&i<=showRes;h+=`<div style="display:flex;align-items:center;font:800 30px 'Inter Display';padding:13px 12px;margin:0 -12px;border-radius:12px;background:${on?'rgba(251,191,36,.18)':'transparent'};box-shadow:${on?'inset 0 0 0 3px '+C.am:'none'}"><span style="width:200px">${id}</span><span style="width:170px">${u}</span><span style="width:210px">$${pr}</span><span style="color:${C.grl};opacity:${done?1:0}">$${u*pr}</span></div>`});
+ return h+`</div>`;
+}
+
+SC.l20what=(p,t)=>{
+ let h=BG+head('Concept','Row context = the current row');
+ const s=bt(1),e=bt(2);const k=clamp((S.t-s)/Math.max(1,(e-s)));const cur=S.t<s?-1:Math.min(4,Math.floor(k*5));
+ h+=`<div class="abs" style="${inn(.3,.5)}">${grid20(150,250,cur,S.t<s?-1:cur)}</div>`;
+ if(cur>=0) h+=`<div class="abs" style="left:150px;top:${296+cur*65}px;transform:translateX(-56px)">${ic('play',36,C.am)}</div>`;
+ const R=[['table','Calculated column','Has row context',C.gr],['calc','Measure','No current row: works on tables',C.am]];
+ R.forEach(([n,l,d,c],i)=>{h+=`<div class="abs card" style="left:1110px;top:${270+i*230}px;width:660px;height:190px;padding:30px;border-color:${c}88;${pop(bt(2)+i*.7,.5)}"><div style="display:flex;gap:16px;align-items:center">${icBox(n,c,60)}<span style="font:900 32px 'Inter Display'">${l}</span></div><div style="font:700 27px Inter;color:${c};margin-top:20px">${d}</div></div>`});
+ return h+ch20(2);
+};
+
+SC.l20family=(p,t)=>{
+ let h=BG+head('Iterators','The X family');
+ const F=[['SUMX','Adds the results',C.am],['AVERAGEX','Averages them',C.cy],['MINX · MAXX','Smallest · largest',C.gr],['COUNTX','Counts them',C.cy]];
+ F.forEach(([f,d,c],i)=>{const s=i==0?.3:bt(1)+(i-1)*.6;h+=`<div class="abs card" style="left:${150+i*410}px;top:250px;width:380px;height:200px;padding:30px;border-color:${c}88;${pop(s,.5)}"><div style="font:900 38px 'JetBrains Mono',monospace;color:${c}">${f}</div><div style="font:700 26px Inter;margin-top:20px">${d}</div></div>`});
+ const o=ap(bt(2),.6);
+ h+=`<div class="abs card" style="left:150px;top:520px;width:1620px;height:250px;padding:40px;border-color:${C.am};opacity:${o};transform:translateY(${(1-o)*20}px)"><div style="font:900 44px 'JetBrains Mono',monospace;text-align:center">SUMX( <span style="color:${C.cy}">Sales</span> , <span style="color:${C.gr}">Sales[Units] * Sales[UnitPrice]</span> )</div><div style="display:flex;justify-content:space-around;margin-top:34px;font:800 28px 'Inter Display'"><span style="color:${C.cy}">${ic('table',26,C.cy)} 1 · Table to walk through</span><span style="color:${C.gr}">${ic('calc',26,C.gr)} 2 · Expression per row</span></div></div>`;
+ return h+ch20(7);
+};
+
+SC.l20choose=(p,t)=>{
+ let h=BG+head('Decide','Calculated column or iterator?');
+ const R=[['table','Calculated column','Slice, filter or group by the result','Stored per row',C.cy,1],['refresh','Iterator in a measure','A total that responds to filters','Computed on demand · smaller model',C.am,2]];
+ R.forEach(([n,l,d,tag,c,b],i)=>{h+=`<div class="abs card" style="left:150px;top:${280+i*230}px;width:1620px;height:190px;padding:0 40px;display:flex;align-items:center;gap:32px;border-color:${c}88;${inn(bt(b),.5)}">${icBox(n,c,84)}<div style="flex:1"><div style="font:900 38px 'Inter Display';color:${c}">${l}</div><div style="font:600 28px Inter;margin-top:10px">${d}</div></div><span class="chip" style="font-size:24px;border-color:${c};color:${c};${pop(bt(b)+1,.4)}">${tag}</span></div>`});
+ return h+ch20(9);
+};
+
+SC.l20exam=(p,t)=>{
+ let h=BG+head('PL-300 · skill M2.7','How it appears on the exam');
+ const R=[['"A single value for column … cannot be determined"','Add an iterator',C.rd,bt(1)],['Value from the one-side table in a column','RELATED',C.gr,bt(2)],['Total of a row-by-row expression','SUMX',C.am,bt(3)]];
+ R.forEach(([q,a,c,s],i)=>{h+=`<div class="abs card" style="left:150px;top:${270+i*170}px;width:1620px;height:136px;padding:0 36px;display:flex;align-items:center;gap:30px;border-color:${c}88;${inn(s,.5)}">${icBox('search',c,60)}<span style="font:700 28px 'Inter Display';flex:1">${q}</span><svg width="60" height="30"><path d="M4 15H50M38 4l12 11-12 11" stroke="${c}" stroke-width="4" fill="none"/></svg><span class="chip" style="font-size:25px;border-color:${c};color:${c};${pop(s+1,.4)}">${a}</span></div>`});
+ return h+ch20(10);
+};
+
+SC.l20mistakes=(p,t)=>{
+ let h=BG+head('Watch out','4 common mistakes');
+ const M=[['Column math directly in a measure','Wrap it in SUMX'],['RELATED from the one side','Use it on the many side'],['Storing a column just to sum it','SUMX in a measure'],['Treating SUM and SUMX as the same','SUMX evaluates per row first']];
+ M.forEach(([m,f],i)=>{const s=bt(i+1);const fx=ap(s+1.8,.5);h+=`<div class="abs card" style="left:150px;top:${260+i*165}px;width:1620px;height:140px;padding:0 34px;display:flex;align-items:center;gap:28px;${inn(s,.5)}">
+  <span style="font:900 44px 'Inter Display';color:${C.am};width:44px">${i+1}</span>
+  <div style="display:flex;align-items:center;gap:16px;width:700px">${icBox('x',C.rd,64)}<span style="font:700 27px/1.25 'Inter Display';color:${fx>.5?C.mut:C.ink};text-decoration:${fx>.5?'line-through':'none'};text-decoration-color:${C.rd}">${m}</span></div>
+  <svg width="60" height="30" style="opacity:${fx}"><path d="M4 15H50M38 4l12 11-12 11" stroke="${C.gr}" stroke-width="4" fill="none"/></svg>
+  <div style="display:flex;align-items:center;gap:16px;opacity:${fx};transform:translateX(${(1-fx)*20}px)">${icBox('check',C.gr,64)}<span style="font:800 25px/1.25 'Inter Display';color:${C.grl}">${f}</span></div></div>`});
+ return h+ch20(11);
+};
+
+SC.l20quiz=(p,t)=>{
+ let h=BG+head('Knowledge check','Four quick questions');
+ const Q=[['Gets row context automatically?','CALCULATED COLUMN'],['Fetches a value from the one side?','RELATED'],['Units × price per row, then the total?','SUMX'],['Two arguments of every X iterator?','TABLE + EXPRESSION']];
+ const rv=bt(6);
+ Q.forEach(([q,a],i)=>{const on=S.t>=rv+i*1.4;h+=`<div class="abs card" style="left:150px;top:${260+i*135}px;width:1620px;height:112px;padding:0 36px;display:flex;align-items:center;justify-content:space-between;border-color:${on?C.am:'rgba(120,170,240,.25)'};${inn(bt(i+1),.5)}"><div style="display:flex;gap:22px;align-items:center"><span style="font:900 40px 'Inter Display';color:${C.am}">${i+1}</span><span style="font:700 28px 'Inter Display'">${q}</span></div>${on?verdict(a,C.am,rv+i*1.4):`<span style="font:800 30px Inter;color:${C.dim}">?</span>`}</div>`});
+ h+=countdown(5,960,880);
+ return h+ch20(12);
+};
+
+SC.l20summary=(p,t)=>{
+ let h=BG+head('Recap','What you learned');
+ const R=[['table','Row context','The current row: columns have it, measures don\'t',C.cy],['hub','RELATED','Reaches the one-side table, per row',C.gr],['refresh','Iterators','SUMX · AVERAGEX create row context in measures',C.am]];
+ R.forEach(([n,l,d,col],i)=>{h+=`<div class="abs card" style="left:150px;top:${250+i*150}px;width:1100px;height:128px;padding:0 30px;display:flex;gap:26px;align-items:center;border-color:${col}88;${inn(bt(i+1),.5)}">${icBox(n,col,72)}<div><div style="font:800 30px 'Inter Display'">${l}</div><div style="font:600 24px Inter;color:${C.mut};margin-top:6px">${d}</div></div></div>`});
+ h+=`<div class="abs card" style="left:1300px;top:250px;width:470px;height:428px;padding:34px;border-color:${C.am};${pop(bt(4),.6)}"><div class="kick">Next · Lesson 21</div><div style="font:900 44px/1.1 'Inter Display';margin-top:16px">Filter context</div><div style="margin-top:22px">${['Slicers','Visual filters','Which rows?'].map((w,i)=>`<span class="chip" style="font-size:22px;${pop(bt(4)+.8+i*.3,.4)}">${w}</span>`).join('')}</div></div>`;
+ h+=`<div class="abs" style="left:150px;top:740px;display:flex;gap:24px">${[['thumb','Like',C.cy],['share','Share',C.gr],['play','Subscribe',C.rd]].map(([n,l,col],i)=>`<div class="card" style="padding:20px 36px;display:flex;gap:14px;align-items:center;border-color:${col}aa;${pop(bt(5)+.6+i*1.1,.5)}">${ic(n,34,col)}<span style="font:800 32px 'Inter Display'">${l}</span></div>`).join('')}</div>`;
+ return h+ch20(13);
+};
+
+// animated SUMX walk (used inside l20sumx before real software? no: separate helper scene not needed)

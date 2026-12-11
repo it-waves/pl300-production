@@ -1,0 +1,14 @@
+0:00 Same formula, different result
+0:17 Lesson goals
+0:31 What row context is
+0:52 Row context in a calculated column
+1:08 RELATED
+1:29 Why the measure fails
+1:49 SUMX: the fix
+2:12 The X iterator family
+2:32 Gross margin with SUMX and RELATED
+2:58 Column or iterator?
+3:13 How this appears on PL-300
+3:34 4 common mistakes
+3:55 Knowledge check
+4:31 Recap and next lesson

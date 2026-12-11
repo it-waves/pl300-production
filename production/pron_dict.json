@@ -222,5 +222,10 @@
  "DISTINCT": "distinct",
  "SUMX": "sum X",
  "DIVIDE": "divide",
- "SUM": "sum"
+ "SUM": "sum",
+ "AVERAGEX": "average X",
+ "MINX": "min X",
+ "MAXX": "max X",
+ "COUNTX": "count X",
+ "RELATED": "related"
 }
