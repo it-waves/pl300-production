@@ -218,6 +218,11 @@ foreach ($k in 1..8) { ClickByName 'Zoom In' 3 | Out-Null; Start-Sleep -Millisec
 [U]::SetCursorPos(600,500); foreach ($k in 1..15) { [U]::mouse_event(0x0800,0,0,240,0); Start-Sleep -Milliseconds 120 }
 foreach ($k in 1..15) { [U]::mouse_event(0x1000,0,0,-240,0); Start-Sleep -Milliseconds 120 }
 Start-Sleep 2
+[U]::Click(250,240); Start-Sleep 3
+$hd=FindByName 'Visual container header' 3
+$vb=FindByName 'Visual action buttons' 3
+if ($hd -and $vb) { $r=$hd.Current.BoundingRectangle; $q=$vb.Current.BoundingRectangle; $ex=[int]($r.X+$r.Width+3); $my=[int](($q.Y+$r.Y+$r.Height)/2); Write-Host "EDGE $ex,$my"; Drag $ex $my 980 $my; Start-Sleep 3 } else { Write-Host 'NO VISUAL BOUNDS' }
+Away; Shot 'a1b_widened'
 LField 'Sales' | Out-Null; Start-Sleep 3
 Away; Shot 'a2_report_month'
 # ===== L22: CALCULATE and context transition
