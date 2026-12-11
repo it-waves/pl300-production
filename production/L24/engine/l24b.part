@@ -1,0 +1,19 @@
+const codeOver24=(lines,s0,s1,top=600)=>{if(S.t<s0||S.t>=s1)return '';const o=ap(s0+.5,.4)*(1-ap(s1-.3,.3));return `<div class="abs card" style="left:300px;top:${top}px;width:1320px;padding:26px 36px;border-color:${C.am};background:rgba(8,14,28,.94);opacity:${o};transform:translateY(${(1-o)*16}px);font:800 32px/1.6 'JetBrains Mono',monospace;white-space:pre">${lines.map(([t,c])=>`<div style="color:${c||C.ink}">${t}</div>`).join('')}</div>`};
+SC.l24ytd=(p,t)=>realZ('Real software','Year to date: TOTALYTD',[
+ [0,I24('t1_typed'),[[45,164,360,28,'New measure: YTD',C.am,'below']],[700,376]],
+ [bt(1),I24('y1_2025'),[[65,570,392,200,'Year slicer: 2025',C.cy,'right']],[700,560]],
+ [mid(1,.5),I24('w1_ytd'),[[88,321,333,38,'Jan: $62,282',C.cy,'right'],[88,359,333,38,'Feb: Jan + Feb = $140,735',C.gr,'right']],[700,376]],
+ [bt(2),I24('w1_ytd'),[[298,269,110,270,'Keeps adding up',C.gr,'right'],[88,499,333,40,'Dec: the full year',C.am,'right']],[700,376]],
+],ch24(3),'Measure tools')+codeOver24([['YTD = TOTALYTD('],['    [Total Revenue],',C.cy],['    DimDate[Date] )',C.gr]],.6,bt(1),600);
+
+SC.l24py=(p,t)=>realZ('Real software','Prior year: SAMEPERIODLASTYEAR',[
+ [0,I24('t2_typed'),[[45,164,500,28,'New measure: PY',C.am,'below']],[700,376]],
+ [bt(1),I24('t2_typed'),[[45,164,500,28,'Shift the dates back one year',C.cy,'below']],[700,376]],
+ [bt(2),I24('w2_py'),[[88,321,333,38,'Jan 2025 row → PY = Jan 2024: $54,448',C.gr,'right']],[700,376]],
+],ch24(4),'Measure tools')+codeOver24([['PY = CALCULATE('],['    [Total Revenue],',C.cy],['    SAMEPERIODLASTYEAR( DimDate[Date] ) )',C.aml]],.6,bt(2),600);
+
+SC.l24yoy=(p,t)=>realZ('Real software','Year-over-year growth %',[
+ [0,I24('t3_typed'),[[45,164,420,72,'YoY % with a variable',C.am,'right']],[700,376]],
+ [bt(1),I24('w3_yoy'),[[298,269,90,270,'Growth vs same month last year',C.gr,'right'],[88,321,333,38,'Jan: +14.39%',C.cy,'right']],[700,376]],
+ [bt(2),I24('w3_yoy'),[[88,499,333,40,'Year: +15.98% · DIVIDE keeps it safe',C.am,'right']],[700,376]],
+],ch24(5),'Measure tools')+codeOver24([['YoY % ='],['VAR PrevYear = [PY]',C.cy],['RETURN',C.aml],['    DIVIDE( [Total Revenue] - PrevYear, PrevYear )',C.gr]],.6,bt(1),580);

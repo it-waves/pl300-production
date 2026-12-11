@@ -1,0 +1,304 @@
+1
+00:00:00,300 --> 00:00:02,225
+How are we doing this year so far?
+
+2
+00:00:02,225 --> 00:00:03,811
+And compared with last year?
+
+3
+00:00:04,311 --> 00:00:07,098
+These are the questions every manager asks.
+
+4
+00:00:07,098 --> 00:00:10,469
+Year-to-date, prior year, and year-over-year
+growth.
+
+5
+00:00:10,969 --> 00:00:15,052
+DAX has time intelligence functions that
+answer them in one line.
+
+6
+00:00:15,052 --> 00:00:17,502
+In this lesson, you'll build all three.
+
+7
+00:00:19,202 --> 00:00:21,664
+Lesson 24. Time intelligence.
+
+8
+00:00:22,164 --> 00:00:23,843
+You'll build a year-to-date measure.
+
+9
+00:00:24,343 --> 00:00:25,569
+A prior year measure.
+
+10
+00:00:26,069 --> 00:00:28,493
+And year-over-year growth, as a percentage.
+
+11
+00:00:30,193 --> 00:00:32,043
+Time intelligence needs two things.
+
+12
+00:00:32,543 --> 00:00:38,422
+A proper date table, marked as the date
+table, with every day, no gaps.
+
+13
+00:00:38,422 --> 00:00:43,804
+You built it in Lesson 17, now covering two
+years, 2024 and 2025.
+
+14
+00:00:44,304 --> 00:00:47,872
+And a relationship from the date table to
+your fact table.
+
+15
+00:00:47,872 --> 00:00:52,486
+The functions shift dates in the date table,
+and the filter flows to Sales.
+
+16
+00:00:54,186 --> 00:00:56,047
+First, year-to-date.
+
+17
+00:00:56,047 --> 00:01:00,420
+YTD = TOTALYTD([Total Revenue],
+DimDate[Date]).
+
+18
+00:01:00,920 --> 00:01:06,534
+With the Year slicer set to 2025, January's
+YTD is just January.
+
+19
+00:01:06,534 --> 00:01:09,604
+February adds January and February.
+
+20
+00:01:10,105 --> 00:01:13,826
+Each month keeps adding up, until December
+shows the full year.
+
+21
+00:01:15,526 --> 00:01:16,856
+Next, prior year.
+
+22
+00:01:16,856 --> 00:01:22,099
+PY = CALCULATE([Total Revenue],
+SAMEPERIODLASTYEAR(DimDate[Date])).
+
+23
+00:01:22,599 --> 00:01:25,928
+SAMEPERIODLASTYEAR takes the dates in the
+current filter,
+
+24
+00:01:25,928 --> 00:01:27,680
+and shifts them back one year.
+
+25
+00:01:28,180 --> 00:01:33,609
+So in the January 2025 row, PY shows January
+2024.
+
+26
+00:01:35,309 --> 00:01:36,172
+Now growth.
+
+27
+00:01:36,172 --> 00:01:42,677
+YoY % uses a variable for the prior year,
+then returns DIVIDE, current minus prior,
+
+28
+00:01:42,677 --> 00:01:43,539
+over prior.
+
+29
+00:01:44,039 --> 00:01:47,409
+Every month shows its growth against the
+same month last year.
+
+30
+00:01:47,909 --> 00:01:49,488
+And DIVIDE keeps it safe.
+
+31
+00:01:49,488 --> 00:01:53,468
+If there's no prior year, it returns blank
+instead of an error.
+
+32
+00:01:55,168 --> 00:01:57,526
+These functions have relatives you should
+know.
+
+33
+00:01:58,026 --> 00:02:02,836
+TOTALQTD and TOTALMTD for quarter and month
+to date.
+
+34
+00:02:02,836 --> 00:02:07,645
+DATESYTD inside CALCULATE does the same as
+TOTALYTD.
+
+35
+00:02:08,145 --> 00:02:12,767
+DATEADD shifts by any number of days,
+months, quarters, or years.
+
+36
+00:02:12,767 --> 00:02:16,037
+PARALLELPERIOD returns a whole shifted
+period.
+
+37
+00:02:17,737 --> 00:02:22,973
+On the exam, this is skill M2.3, implement
+time intelligence measures.
+
+38
+00:02:23,473 --> 00:02:27,923
+Running total from January, think TOTALYTD
+or DATESYTD.
+
+39
+00:02:28,423 --> 00:02:33,345
+Same period last year, think
+SAMEPERIODLASTYEAR or DATEADD minus one
+year.
+
+40
+00:02:33,845 --> 00:02:37,879
+Time intelligence returns wrong numbers,
+think mark as date table.
+
+41
+00:02:39,579 --> 00:02:40,864
+Four common mistakes.
+
+42
+00:02:41,364 --> 00:02:41,608
+One.
+
+43
+00:02:41,608 --> 00:02:45,144
+Using the dates in the fact table instead of
+a date table.
+
+44
+00:02:45,644 --> 00:02:48,339
+Two. A date table with gaps, or not marked.
+
+45
+00:02:48,839 --> 00:02:49,222
+Three.
+
+46
+00:02:49,222 --> 00:02:52,917
+Dividing by prior year without DIVIDE, and
+getting errors.
+
+47
+00:02:53,417 --> 00:02:56,853
+Four. Forgetting that YTD resets every
+January.
+
+48
+00:02:58,553 --> 00:03:00,891
+Knowledge check. Pause and answer these
+four.
+
+49
+00:03:01,391 --> 00:03:01,630
+One.
+
+50
+00:03:01,630 --> 00:03:04,981
+Which function returns a year-to-date total
+in one step?
+
+51
+00:03:05,481 --> 00:03:08,597
+Two. Which function shifts the current dates
+back one year?
+
+52
+00:03:09,097 --> 00:03:09,462
+Three.
+
+53
+00:03:09,462 --> 00:03:13,055
+What must the date table be, for time
+intelligence to work?
+
+54
+00:03:13,555 --> 00:03:16,251
+Four. Why use DIVIDE for year-over-year
+growth?
+
+55
+00:03:21,751 --> 00:03:24,681
+One, TOTALYTD. Two, SAMEPERIODLASTYEAR.
+
+56
+00:03:24,681 --> 00:03:28,137
+Three, marked as the date table, with no
+gaps.
+
+57
+00:03:28,137 --> 00:03:33,772
+And four, it returns blank instead of an
+error when the prior year is zero.
+
+58
+00:03:35,472 --> 00:03:36,441
+Let's recap.
+
+59
+00:03:36,941 --> 00:03:40,791
+Time intelligence needs a marked date table,
+related to your facts.
+
+60
+00:03:41,291 --> 00:03:43,568
+TOTALYTD builds year-to-date.
+
+61
+00:03:43,568 --> 00:03:46,710
+SAMEPERIODLASTYEAR gives the prior year.
+
+62
+00:03:47,210 --> 00:03:50,729
+Year over year growth divides the difference
+by the prior year.
+
+63
+00:03:51,229 --> 00:03:54,351
+Next, semi-additive and statistical
+measures.
+
+64
+00:03:54,351 --> 00:03:57,541
+Closing balances, and why SUM fails for
+stock.
+
+65
+00:03:58,041 --> 00:04:02,859
+If this helped you, please like the video,
+share it with someone learning Power BI,
+
+66
+00:04:02,859 --> 00:04:04,833
+and subscribe for the next lesson.
+

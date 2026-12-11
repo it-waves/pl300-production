@@ -1,0 +1,74 @@
+// ===== LESSON 24 · TIME INTELLIGENCE =====
+const L24C=['Problem','Goals','Needs','YTD','PY','YoY','Family','Exam','Mistakes','Quiz','Recap'];
+const ch24=i=>chrome(i,LBL,L24C);
+const I24=n=>`img/l24_${n}.png`;
+
+SC.l24cold=(p,t)=>{
+ let h=BG+head('Tidewell','This year vs last year');
+ const R=[['chart','Year to date','So far this year',C.cy],['clock','Prior year','Same period last year',C.am],['target','YoY growth','Up or down, in %',C.gr]];
+ R.forEach(([n,l,d,c],i)=>{h+=`<div class="abs card" style="left:${170+i*540}px;top:280px;width:500px;height:240px;padding:32px;border-color:${c}88;${pop(bt(1)+i*.5,.5)}">${icBox(n,c,70)}<div style="font:900 36px 'Inter Display';margin-top:18px">${l}</div><div style="font:700 25px Inter;color:${C.mut};margin-top:8px">${d}</div></div>`});
+ // mini bars: 2024 vs 2025
+ const M=['Jan','Feb','Mar','Apr','May'],A=[54448,71022,80788,77767,145504],B=[62282,78453,94640,93052,169262];
+ const o=ap(.3,.6);
+ h+=`<div class="abs" style="left:560px;top:590px;width:800px;height:220px;display:flex;align-items:flex-end;gap:40px;opacity:${o}">${A.map((a,i)=>`<div style="flex:1;text-align:center"><div style="display:flex;gap:6px;align-items:flex-end;height:180px"><div style="flex:1;height:${a/1000*o}px;background:rgba(251,191,36,.6);border-radius:6px 6px 0 0"></div><div style="flex:1;height:${B[i]/1000*o}px;background:rgba(76,201,240,.85);border-radius:6px 6px 0 0"></div></div><div style="font:800 24px Inter;margin-top:8px">${M[i]}</div></div>`).join('')}</div>`;
+ h+=`<div class="abs" style="left:560px;top:850px;font:800 24px Inter;color:${C.mut};${inn(.6,.4)}"><span style="color:${C.aml}">■</span> 2024 &nbsp;&nbsp; <span style="color:${C.cy}">■</span> 2025 &nbsp;&nbsp; Tidewell revenue, Jan–May</div>`;
+ return h+ch24(0);
+};
+
+SC.l24title=(p,t)=>{
+ let h=BG+`<div class="abs" style="inset:0;background:radial-gradient(900px 500px at 50% 35%,rgba(76,201,240,.12),transparent 70%)"></div>`;
+ h+=`<div class="abs" style="left:0;right:0;top:160px;text-align:center"><div class="kick" style="${inn(.1)}">Lesson 24 · Masterclass 5: DAX demystified</div><div class="disp" style="font:900 96px/1.05 'Inter Display';margin-top:22px;letter-spacing:-.02em;${inn(.3,.8,30)}">Time <span style="color:${C.cy}">intelligence</span></div></div>`;
+ const O=[['chart','Year to date',C.cy],['clock','Prior year',C.am],['target','YoY growth %',C.gr]];
+ O.forEach(([n,l,col],i)=>{h+=`<div class="abs card" style="left:${170+i*540}px;top:480px;width:500px;height:220px;padding:32px;border-color:${col}88;${pop(bt(i+1),.6)}">${icBox(n,col,80)}<div style="font:800 34px/1.25 'Inter Display';margin-top:22px">${l}</div></div>`});
+ return h+ch24(1);
+};
+
+SC.l24needs=(p,t)=>{
+ let h=BG+head('Setup','What time intelligence needs');
+ h+=`<div class="abs card" style="left:150px;top:260px;width:780px;height:420px;padding:34px;border-color:${C.gr}88;${pop(bt(1),.5)}">${icBox('clock',C.gr,70)}<div style="font:900 34px 'Inter Display';margin-top:18px">A marked date table</div><div style="font:700 26px/1.5 Inter;color:${C.mut};margin-top:14px">Every day, no gaps<br>Jan 1, 2024 → Dec 31, 2025<br>Table tools → Mark as date table</div><div class="chip" style="margin-top:24px;font-size:22px;border-color:${C.gr};color:${C.grl}">731 days</div></div>`;
+ h+=`<div class="abs card" style="left:990px;top:260px;width:780px;height:420px;padding:34px;border-color:${C.cy}88;${pop(bt(2),.5)}">${icBox('hub',C.cy,70)}<div style="font:900 34px 'Inter Display';margin-top:18px">A relationship to the facts</div><div style="font:700 26px/1.5 Inter;color:${C.mut};margin-top:14px">DimDate[Date] 1 → * Sales[OrderDate]<br>Functions shift dates in DimDate<br>The filter flows to Sales</div></div>`;
+ return h+ch24(2);
+};
+
+SC.l24family=(p,t)=>{
+ let h=BG+head('Reference','The time intelligence family');
+ const F=[['TOTALQTD · TOTALMTD','Quarter and month to date',C.cy,1],['DATESYTD','Use inside CALCULATE, same as TOTALYTD',C.gr,1],['DATEADD','Shift by days, months, quarters or years',C.am,2],['PARALLELPERIOD','A whole shifted period',C.cy,2]];
+ F.forEach(([f,d,c,b],i)=>{h+=`<div class="abs card" style="left:${i%2?990:150}px;top:${i<2?260:500}px;width:780px;height:200px;padding:30px;border-color:${c}88;${pop(bt(b)+(i%2)*.5,.5)}"><div style="font:900 34px 'JetBrains Mono',monospace;color:${c}">${f}</div><div style="font:700 27px Inter;margin-top:14px">${d}</div></div>`});
+ return h+ch24(6);
+};
+
+SC.l24exam=(p,t)=>{
+ let h=BG+head('PL-300 · skill M2.3','How it appears on the exam');
+ const R=[['Running total from January','TOTALYTD / DATESYTD',C.cy,bt(1)],['Same period last year','SAMEPERIODLASTYEAR / DATEADD',C.am,bt(2)],['Time intelligence returns wrong numbers','Mark as date table',C.gr,bt(3)]];
+ R.forEach(([q,a,c,s],i)=>{h+=`<div class="abs card" style="left:150px;top:${270+i*170}px;width:1620px;height:136px;padding:0 36px;display:flex;align-items:center;gap:30px;border-color:${c}88;${inn(s,.5)}">${icBox('search',c,60)}<span style="font:700 29px 'Inter Display';flex:1">${q}</span><svg width="60" height="30"><path d="M4 15H50M38 4l12 11-12 11" stroke="${c}" stroke-width="4" fill="none"/></svg><span class="chip" style="font-size:24px;border-color:${c};color:${c};${pop(s+1,.4)}">${a}</span></div>`});
+ return h+ch24(7);
+};
+
+SC.l24mistakes=(p,t)=>{
+ let h=BG+head('Watch out','4 common mistakes');
+ const M=[['Fact-table dates instead of a date table','Use DimDate[Date]'],['Gaps, or not marked','Mark as date table'],['Dividing by PY without DIVIDE','DIVIDE()'],['Forgetting YTD resets in January','Check the year boundary']];
+ M.forEach(([m,f],i)=>{const s=bt(i+1);const fx=ap(s+1.8,.5);h+=`<div class="abs card" style="left:150px;top:${260+i*165}px;width:1620px;height:140px;padding:0 34px;display:flex;align-items:center;gap:28px;${inn(s,.5)}">
+  <span style="font:900 44px 'Inter Display';color:${C.am};width:44px">${i+1}</span>
+  <div style="display:flex;align-items:center;gap:16px;width:700px">${icBox('x',C.rd,64)}<span style="font:700 27px/1.25 'Inter Display';color:${fx>.5?C.mut:C.ink};text-decoration:${fx>.5?'line-through':'none'};text-decoration-color:${C.rd}">${m}</span></div>
+  <svg width="60" height="30" style="opacity:${fx}"><path d="M4 15H50M38 4l12 11-12 11" stroke="${C.gr}" stroke-width="4" fill="none"/></svg>
+  <div style="display:flex;align-items:center;gap:16px;opacity:${fx};transform:translateX(${(1-fx)*20}px)">${icBox('check',C.gr,64)}<span style="font:800 25px/1.25 'Inter Display';color:${C.grl}">${f}</span></div></div>`});
+ return h+ch24(8);
+};
+
+SC.l24quiz=(p,t)=>{
+ let h=BG+head('Knowledge check','Four quick questions');
+ const Q=[['Year-to-date total in one step?','TOTALYTD'],['Shift the current dates back one year?','SAMEPERIODLASTYEAR'],['The date table must be…?','MARKED · NO GAPS'],['Why DIVIDE for YoY growth?','BLANK, NOT AN ERROR']];
+ const rv=bt(6);
+ Q.forEach(([q,a],i)=>{const on=S.t>=rv+i*1.4;h+=`<div class="abs card" style="left:150px;top:${260+i*135}px;width:1620px;height:112px;padding:0 36px;display:flex;align-items:center;justify-content:space-between;border-color:${on?C.am:'rgba(120,170,240,.25)'};${inn(bt(i+1),.5)}"><div style="display:flex;gap:22px;align-items:center"><span style="font:900 40px 'Inter Display';color:${C.am}">${i+1}</span><span style="font:700 28px 'Inter Display'">${q}</span></div>${on?verdict(a,C.am,rv+i*1.4):`<span style="font:800 30px Inter;color:${C.dim}">?</span>`}</div>`});
+ h+=countdown(5,960,880);
+ return h+ch24(9);
+};
+
+SC.l24summary=(p,t)=>{
+ let h=BG+head('Recap','What you learned');
+ const R=[['clock','Marked date table','Related to your facts',C.gr],['chart','TOTALYTD · SAMEPERIODLASTYEAR','Year to date · prior year',C.cy],['target','YoY %','(Current − PY) ÷ PY with DIVIDE',C.am]];
+ R.forEach(([n,l,d,col],i)=>{h+=`<div class="abs card" style="left:150px;top:${250+i*150}px;width:1100px;height:128px;padding:0 30px;display:flex;gap:26px;align-items:center;border-color:${col}88;${inn(bt(i+1),.5)}">${icBox(n,col,72)}<div><div style="font:800 30px 'Inter Display'">${l}</div><div style="font:600 24px Inter;color:${C.mut};margin-top:6px">${d}</div></div></div>`});
+ h+=`<div class="abs card" style="left:1300px;top:250px;width:470px;height:428px;padding:34px;border-color:${C.am};${pop(bt(4),.6)}"><div class="kick">Next · Lesson 25</div><div style="font:900 40px/1.1 'Inter Display';margin-top:16px">Semi-additive and statistical measures</div><div style="margin-top:22px">${['Closing balance','Stock','Statistics'].map((w,i)=>`<span class="chip" style="font-size:22px;${pop(bt(4)+.8+i*.3,.4)}">${w}</span>`).join('')}</div></div>`;
+ h+=`<div class="abs" style="left:150px;top:740px;display:flex;gap:24px">${[['thumb','Like',C.cy],['share','Share',C.gr],['play','Subscribe',C.rd]].map(([n,l,col],i)=>`<div class="card" style="padding:20px 36px;display:flex;gap:14px;align-items:center;border-color:${col}aa;${pop(bt(5)+.6+i*1.1,.5)}">${ic(n,34,col)}<span style="font:800 32px 'Inter Display'">${l}</span></div>`).join('')}</div>`;
+ return h+ch24(10);
+};
