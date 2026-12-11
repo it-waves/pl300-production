@@ -202,7 +202,7 @@ function Ribbon($tag) { $cc = New-Object System.Windows.Automation.PropertyCondi
 function Drag($x1,$y1,$x2,$y2) { [U]::SetCursorPos($x1,$y1); Start-Sleep -Milliseconds 300; [U]::mouse_event(2,0,0,0,0); Start-Sleep -Milliseconds 300
   foreach ($k in 1..20) { [U]::SetCursorPos([int]($x1+($x2-$x1)*$k/20),[int]($y1+($y2-$y1)*$k/20)); Start-Sleep -Milliseconds 40 }; Start-Sleep -Milliseconds 400; [U]::mouse_event(4,0,0,0,0) }
 function Ctr($e) { $r=$e.Current.BoundingRectangle; return @([int]($r.X+$r.Width/2),[int]($r.Y+$r.Height/2)) }
-function SetDec($n) { Away; Start-Sleep 2; $d=FindByName 'Decimal places' 2; if ($d) { ClickEl $d } else { Write-Host 'DEC BY XY'; [U]::Click(395,122) }; Start-Sleep 1; Keys '^a'; Start-Sleep 1; Keys "$n"; Start-Sleep 1; Keys '{ENTER}'; Start-Sleep 3 }
+function SetDec($n) { Away; Start-Sleep 2; [U]::Click(388,121); Start-Sleep 1; Keys '{END}'; Start-Sleep -Milliseconds 300; Keys '{BACKSPACE 6}'; Start-Sleep -Milliseconds 300; Keys "$n"; Start-Sleep 1; Keys '{TAB}'; Start-Sleep 3; Away; Shot 'dec_dbg' }
 function NewM($f,$fmt,$tag) {
   ClickAny @('New measure') 5 | Out-Null; Start-Sleep 6
   [U]::Click(700,178); Start-Sleep 1; Keys '^a'; Start-Sleep 1
@@ -233,9 +233,7 @@ if ($hd -and $vb) { $r=$hd.Current.BoundingRectangle; $q=$vb.Current.BoundingRec
 Away; Shot 'a1b_widened'
 LField 'Sales' | Out-Null; Start-Sleep 3
 Away; Shot 'a2_report_month'
-[U]::Click(250,240); Start-Sleep 3
-Drag 454 559 1290 935; Start-Sleep 4
-Away; Shot 'a3_resized'
+
 # ===== L25: semi-additive + statistical
 
 function NewML($lines,$fmt,$tag) {
@@ -263,8 +261,13 @@ NewM 'Avg Order = AVERAGE(Sales[Revenue])' 'Currency' 's1'
 NewM 'Median = MEDIAN(Sales[Revenue])' 'Currency' 's2'
 NewM 'Std Dev = STDEV.P(Sales[Revenue])' 'Currency' 's3'
 Away; Shot 's3_done2'
-Away; Shot 'y1_2025'
+[U]::Click(1000,950); Start-Sleep 2
+[U]::SetCursorPos(600,500); foreach ($k in 1..20) { [U]::mouse_event(0x0800,0,0,240,0); Start-Sleep -Milliseconds 120 }
+Start-Sleep 2
 [U]::Click(250,240); Start-Sleep 3
+DumpNames 'n_sel.txt'
+if (-not (ClickAny @('Focus mode') 4)) { [U]::Click(416,431) }; Start-Sleep 5
+Away; Shot 'f1_focus'
 Chk 'Stock SUM' | Out-Null; Start-Sleep 6
 Away; Shot 'v1_sum'
 DumpNames 'n_v1.txt'
