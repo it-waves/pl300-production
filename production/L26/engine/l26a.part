@@ -1,0 +1,78 @@
+// ===== LESSON 26 · CALCULATION GROUPS =====
+const L26C=['Problem','Goals','What','Create','Items','Use','Tips','Exam','Mistakes','Quiz','Recap'];
+const ch26=i=>chrome(i,LBL,L26C);
+const I26=n=>`img/l26_${n}.png`;
+
+SC.l26cold=(p,t)=>{
+ let h=BG+head('Tidewell','Three measures × four time views');
+ const M=['Revenue','Units','Margin'],T=['','YTD','PY','YoY %'];
+ const col=[C.cy,C.gr,C.am];
+ M.forEach((m,i)=>T.forEach((tv,j)=>{const s=bt(0)+.5+i*.35+j*.25;const k=ap(bt(2),.8);const x=150+j*300,y=260+i*130;
+  h+=`<div class="abs card" style="left:${x}px;top:${y}px;width:280px;height:108px;padding:0 22px;display:flex;align-items:center;border-color:${col[i]}66;${pop(s,.4)};opacity:${1-k*.75}"><span style="font:800 25px 'JetBrains Mono',monospace;color:${col[i]}">${m}${tv?' '+tv:''}</span></div>`}));
+ const o=ap(bt(1),.5);
+ h+=`<div class="abs card" style="left:1400px;top:260px;width:370px;height:368px;padding:30px;border-color:${C.rd};opacity:${o}"><div style="font:800 26px Inter;color:${C.mut}">Measures to maintain</div><div style="font:900 120px 'Inter Display';color:${C.rd};line-height:1.1">12</div><div style="font:700 24px Inter;color:${C.mut}">+4 for every new measure</div></div>`;
+ const g=ap(bt(2)+.4,.6);
+ h+=`<div class="abs card" style="left:150px;top:680px;width:1620px;height:170px;padding:0 36px;display:flex;align-items:center;gap:30px;border-color:${C.gr};opacity:${g};transform:translateY(${(1-g)*20}px)">${icBox('layers',C.gr,84)}<div><div style="font:900 40px 'Inter Display'">3 measures + 1 calculation group</div><div style="font:700 27px Inter;color:${C.mut};margin-top:8px">Write each time calculation once · it works on any measure</div></div></div>`;
+ return h+ch26(0);
+};
+
+SC.l26title=(p,t)=>{
+ let h=BG+`<div class="abs" style="inset:0;background:radial-gradient(900px 500px at 50% 35%,rgba(76,201,240,.12),transparent 70%)"></div>`;
+ h+=`<div class="abs" style="left:0;right:0;top:160px;text-align:center"><div class="kick" style="${inn(.1)}">Lesson 26 · Masterclass 5: DAX demystified</div><div class="disp" style="font:900 96px/1.05 'Inter Display';margin-top:22px;letter-spacing:-.02em;${inn(.3,.8,30)}">Calculation <span style="color:${C.cy}">groups</span></div></div>`;
+ const O=[['layers','What a calculation group is',C.cy],['calc','Create one with 3 items',C.gr],['target','One slicer, every measure',C.am]];
+ O.forEach(([n,l,col],i)=>{h+=`<div class="abs card" style="left:${170+i*540}px;top:480px;width:500px;height:220px;padding:32px;border-color:${col}88;${pop(bt(i+1),.6)}">${icBox(n,col,80)}<div style="font:800 34px/1.25 'Inter Display';margin-top:22px">${l}</div></div>`});
+ return h+ch26(1);
+};
+
+SC.l26what=(p,t)=>{
+ let h=BG+head('Concept','A table of calculation items');
+ const R=[['Current','SELECTEDMEASURE()',C.cy],['YTD','CALCULATE( SELECTEDMEASURE(), DATESYTD(…) )',C.gr],['PY','CALCULATE( SELECTEDMEASURE(), SAMEPERIODLASTYEAR(…) )',C.am]];
+ h+=`<div class="abs card" style="left:150px;top:250px;width:1100px;padding:0;overflow:hidden;${pop(bt(0)+.4,.5)}"><div style="display:grid;grid-template-columns:220px 1fr;font:800 26px Inter;background:rgba(76,201,240,.12);padding:18px 28px;color:${C.cy}"><span>Name</span><span>Calculation item (DAX)</span></div>${R.map(([n,f,c],i)=>`<div style="display:grid;grid-template-columns:220px 1fr;padding:20px 28px;border-top:1px solid rgba(120,170,240,.2);${inn(bt(0)+.8+i*.4,.4)}"><span style="font:900 30px 'Inter Display';color:${c}">${n}</span><span style="font:800 24px 'JetBrains Mono',monospace">${f.replace('SELECTEDMEASURE()',`<span style="color:${C.aml};background:rgba(251,191,36,.15);padding:2px 6px;border-radius:6px">SELECTEDMEASURE()</span>`)}</span></div>`).join('')}</div>`;
+ h+=`<div class="abs card" style="left:1300px;top:250px;width:470px;height:300px;padding:30px;border-color:${C.am}88;${pop(bt(1),.5)}">${icBox('search',C.am,60)}<div style="font:800 30px 'Inter Display';margin-top:16px">SELECTEDMEASURE()</div><div style="font:700 25px/1.4 Inter;color:${C.mut};margin-top:10px">A placeholder for whatever measure the visual uses</div></div>`;
+ const sw=S.t>=bt(2)+2.2;const o=ap(bt(2),.5);
+ h+=`<div class="abs" style="left:150px;top:640px;width:1620px;display:flex;align-items:center;gap:26px;opacity:${o}"><div class="card" style="padding:22px 28px;font:800 26px 'JetBrains Mono',monospace;border-color:${C.gr}">YTD × <span style="color:${sw?C.cy:C.aml}">${sw?'[Total Units]':'[Total Revenue]'}</span></div><svg width="70" height="30"><path d="M4 15H60M48 4l12 11-12 11" stroke="${C.gr}" stroke-width="4" fill="none"/></svg><div class="card" style="padding:22px 28px;font:800 26px 'JetBrains Mono',monospace;border-color:${C.gr}">CALCULATE( <span style="color:${sw?C.cy:C.aml}">${sw?'[Total Units]':'[Total Revenue]'}</span>, DATESYTD(…) )</div></div>`;
+ return h+ch26(2);
+};
+
+SC.l26tips=(p,t)=>{
+ let h=BG+head('Good to know','Beyond the basics');
+ const F=[['Dynamic format string','YoY % item → shows as a percent, not 0.14',C.cy,1],['Precedence','Two groups at once → higher precedence runs first',C.gr,2],['ISSELECTEDMEASURE()','Skip measures where the item makes no sense',C.am,3]];
+ F.forEach(([f,d,c,b],i)=>{h+=`<div class="abs card" style="left:150px;top:${260+i*190}px;width:1620px;height:160px;padding:0 36px;display:flex;flex-direction:column;justify-content:center;border-color:${c}88;${inn(bt(b),.5)}"><div style="font:900 34px 'JetBrains Mono',monospace;color:${c}">${f}</div><div style="font:700 28px Inter;margin-top:10px">${d}</div></div>`});
+ return h+ch26(6);
+};
+
+SC.l26exam=(p,t)=>{
+ let h=BG+head('PL-300 · skill M2.8','How it appears on the exam');
+ const R=[['Same time calculation for many measures','Calculation group',C.cy,bt(1)],['Placeholder inside an item','SELECTEDMEASURE()',C.am,bt(2)],["Calculation group won't create",'Explicit measures only',C.gr,bt(3)]];
+ R.forEach(([q,a,c,s],i)=>{h+=`<div class="abs card" style="left:150px;top:${270+i*170}px;width:1620px;height:136px;padding:0 36px;display:flex;align-items:center;gap:30px;border-color:${c}88;${inn(s,.5)}">${icBox('search',c,60)}<span style="font:700 29px 'Inter Display';flex:1">${q}</span><svg width="60" height="30"><path d="M4 15H50M38 4l12 11-12 11" stroke="${c}" stroke-width="4" fill="none"/></svg><span class="chip" style="font-size:24px;border-color:${c};color:${c};${pop(s+1,.4)}">${a}</span></div>`});
+ return h+ch26(7);
+};
+
+SC.l26mistakes=(p,t)=>{
+ let h=BG+head('Watch out','4 common mistakes');
+ const M=[['A measure name inside an item','SELECTEDMEASURE()'],['Relying on implicit measures','Create explicit measures'],['Percent items with no format string','Dynamic format string'],['Forgetting "no item selected"','Shows the normal value']];
+ M.forEach(([m,f],i)=>{const s=bt(i+1);const fx=ap(s+1.8,.5);h+=`<div class="abs card" style="left:150px;top:${260+i*165}px;width:1620px;height:140px;padding:0 34px;display:flex;align-items:center;gap:28px;${inn(s,.5)}">
+  <span style="font:900 44px 'Inter Display';color:${C.am};width:44px">${i+1}</span>
+  <div style="display:flex;align-items:center;gap:16px;width:700px">${icBox('x',C.rd,64)}<span style="font:700 27px/1.25 'Inter Display';color:${fx>.5?C.mut:C.ink};text-decoration:${fx>.5?'line-through':'none'};text-decoration-color:${C.rd}">${m}</span></div>
+  <svg width="60" height="30" style="opacity:${fx}"><path d="M4 15H50M38 4l12 11-12 11" stroke="${C.gr}" stroke-width="4" fill="none"/></svg>
+  <div style="display:flex;align-items:center;gap:16px;opacity:${fx};transform:translateX(${(1-fx)*20}px)">${icBox('check',C.gr,64)}<span style="font:800 25px/1.25 'Inter Display';color:${C.grl}">${f}</span></div></div>`});
+ return h+ch26(8);
+};
+
+SC.l26quiz=(p,t)=>{
+ let h=BG+head('Knowledge check','Four quick questions');
+ const Q=[['Placeholder for the measure inside an item?','SELECTEDMEASURE'],['Turned on when you create a group?','DISCOURAGE IMPLICIT'],['3 measures, 4 time views: how many items?','4 ITEMS · 1 GROUP'],['Two groups at once: what decides the order?','PRECEDENCE']];
+ const rv=bt(6);
+ Q.forEach(([q,a],i)=>{const on=S.t>=rv+i*1.4;h+=`<div class="abs card" style="left:150px;top:${260+i*135}px;width:1620px;height:112px;padding:0 36px;display:flex;align-items:center;justify-content:space-between;border-color:${on?C.am:'rgba(120,170,240,.25)'};${inn(bt(i+1),.5)}"><div style="display:flex;gap:22px;align-items:center"><span style="font:900 40px 'Inter Display';color:${C.am}">${i+1}</span><span style="font:700 28px 'Inter Display'">${q}</span></div>${on?verdict(a,C.am,rv+i*1.4):`<span style="font:800 30px Inter;color:${C.dim}">?</span>`}</div>`});
+ h+=countdown(5,960,880);
+ return h+ch26(9);
+};
+
+SC.l26summary=(p,t)=>{
+ let h=BG+head('Recap','What you learned');
+ const R=[['layers','Calculation group','Items that apply to any measure',C.cy],['search','SELECTEDMEASURE()','The placeholder · explicit measures required',C.am],['target','One slicer','Switches every measure at once',C.gr]];
+ R.forEach(([n,l,d,col],i)=>{h+=`<div class="abs card" style="left:150px;top:${250+i*150}px;width:1100px;height:128px;padding:0 30px;display:flex;gap:26px;align-items:center;border-color:${col}88;${inn(bt(i+1),.5)}">${icBox(n,col,72)}<div><div style="font:800 30px 'Inter Display'">${l}</div><div style="font:600 24px Inter;color:${C.mut};margin-top:6px">${d}</div></div></div>`});
+ h+=`<div class="abs card" style="left:1300px;top:250px;width:470px;height:428px;padding:34px;border-color:${C.am};${pop(bt(4),.6)}"><div class="kick">Next · Lesson 27</div><div style="font:900 44px/1.1 'Inter Display';margin-top:16px">Faster models</div><div style="margin-top:22px">${['Remove','Performance Analyzer','DAX query view'].map((w,i)=>`<span class="chip" style="font-size:22px;${pop(bt(4)+.8+i*.3,.4)}">${w}</span>`).join('')}</div></div>`;
+ h+=`<div class="abs" style="left:150px;top:740px;display:flex;gap:24px">${[['thumb','Like',C.cy],['share','Share',C.gr],['play','Subscribe',C.rd]].map(([n,l,col],i)=>`<div class="card" style="padding:20px 36px;display:flex;gap:14px;align-items:center;border-color:${col}aa;${pop(bt(5)+.6+i*1.1,.5)}">${ic(n,34,col)}<span style="font:800 32px 'Inter Display'">${l}</span></div>`).join('')}</div>`;
+ return h+ch26(10);
+};

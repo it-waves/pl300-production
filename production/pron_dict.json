@@ -264,5 +264,8 @@
  "DISTINCTCOUNT": "distinct count",
  "AVERAGE": "average",
  "Std Dev": "standard dev",
- "Avg Order": "average order"
+ "Avg Order": "average order",
+ "SELECTEDMEASURE": "selected measure",
+ "ISSELECTEDMEASURE": "is selected measure",
+ "SELECTEDMEASURENAME": "selected measure name"
 }

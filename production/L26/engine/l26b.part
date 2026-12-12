@@ -1,0 +1,22 @@
+const codeOver26=(lines,s0,s1,left=300,top=640,w=1320,fs=30)=>{if(S.t<s0||S.t>=s1)return '';const o=ap(s0+.5,.4)*(1-ap(s1-.3,.3));return `<div class="abs card" style="left:${left}px;top:${top}px;width:${w}px;padding:24px 34px;border-color:${C.am};background:rgba(8,14,28,.95);opacity:${o};transform:translateY(${(1-o)*16}px);font:800 ${fs}px/1.6 'JetBrains Mono',monospace;white-space:pre">${lines.map(([t,c])=>`<div style="color:${c||C.ink}">${t}</div>`).join('')}</div>`};
+SC.l26create=(p,t)=>realZ('Real software','Create a calculation group',[
+ [0,I26('g1_prompt'),[[816,72,64,74,'Home → Calculation group',C.cy,'below'],[710,410,500,210,'Discourage implicit measures → Yes',C.am,'below']],[960,420]],
+ [bt(1),I26('g1_prompt'),[[1052,568,46,30,'Yes',C.gr,'below']],[960,420]],
+ [bt(2),I26('g3_done'),[[120,166,330,24,'Current = SELECTEDMEASURE()',C.gr,'below']],[700,376]],
+ [mid(2,.5),I26('g3_done'),[[1746,480,170,24,'The first calculation item',C.cy,'left']],[1220,376]],
+],ch26(3),'Model view')+codeOver26([['Current = SELECTEDMEASURE()',C.gr]],bt(2)+.4,mid(2,.5),560,700,800);
+SC.l26items=(p,t)=>realZ('Real software','YTD and PY calculation items',[
+ [0,I26('g4_menu'),[[1712,468,186,26,'Right-click → New calculation item',C.am,'left']],[1220,376]],
+ [mid(0,.5),I26('g4_typed'),[[120,166,520,24,'YTD = CALCULATE(SELECTEDMEASURE(), DATESYTD(…))',C.gr,'below']],[700,376]],
+ [bt(1),I26('g5_typed'),[[120,166,600,24,'PY = … SAMEPERIODLASTYEAR(…)',C.am,'below']],[700,376]],
+ [bt(2),I26('g6_items'),[[1696,456,150,24,'Calculation items (3)',C.cy,'left'],[920,320,232,130,'Time Calc table',C.gr,'below']],[1220,420]],
+ [bt(3),I26('g6_items'),[[1368,262,256,32,'Name: Time Calc',C.am,'left'],[944,390,80,22,'Time View column',C.gr,'below']],[1220,420]],
+],ch26(4),'Model view')+codeOver26([['YTD = CALCULATE( SELECTEDMEASURE(), DATESYTD( DimDate[Date] ) )',C.gr],['PY  = CALCULATE( SELECTEDMEASURE(), SAMEPERIODLASTYEAR( DimDate[Date] ) )',C.aml]],bt(1)+.3,bt(2),200,700,1520,27);
+SC.l26use=(p,t)=>realZ('Real software','One slicer, every measure',[
+ [0,I26('f0_plain'),[[149,251,251,52,'Total Revenue · Total Units',C.cy,'right']],[700,560]],
+ [bt(1),I26('r2_ytd'),[[65,391,392,54,'Time View: YTD',C.gr,'right']],[700,560]],
+ [mid(1,.55),I26('f1_ytd'),[[149,340,251,39,'Feb YTD: $140,735 · 875 units',C.gr,'right'],[149,720,251,39,'Dec = the full year',C.cy,'right']],[700,560]],
+ [bt(2),I26('r3_py'),[[65,338,392,54,'Time View: PY',C.am,'right']],[700,560]],
+ [mid(2,.5),I26('f2_py'),[[149,302,251,39,'Jan 2024: $54,448 · 354 units',C.am,'right']],[700,560]],
+ [bt(3),I26('f2_py'),[[149,758,251,40,'Both measures switched',C.gr,'right']],[700,560]],
+],ch26(5),'Focus mode');

@@ -1,0 +1,11 @@
+0:00 Twelve measures or one group?
+0:22 Lesson goals
+0:37 What a calculation group is
+1:00 Create a calculation group
+1:26 YTD and PY calculation items
+1:53 One slicer, every measure
+2:32 Format strings, precedence, ISSELECTEDMEASURE
+2:56 How this appears on PL-300
+3:17 4 common mistakes
+3:39 Knowledge check
+4:17 Recap and next lesson

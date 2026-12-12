@@ -1,0 +1,41 @@
+Create calculation groups in Power BI Desktop: write year-to-date and prior-year logic once, with SELECTEDMEASURE, and apply it to every measure with one slicer. Lesson 26 of the complete PL-300 Power BI Data Analyst course (Masterclass 5: DAX demystified; exam skill M2.8).
+
+IN THIS LESSON
+• What a calculation group is: a table of calculation items
+• SELECTEDMEASURE() as the placeholder for any measure
+• Model view → Calculation group, and why implicit measures get discouraged
+• Calculation items:
+  Current = SELECTEDMEASURE()
+  YTD = CALCULATE(SELECTEDMEASURE(), DATESYTD(DimDate[Date]))
+  PY = CALCULATE(SELECTEDMEASURE(), SAMEPERIODLASTYEAR(DimDate[Date]))
+• Rename the group (Time Calc) and its column (Time View)
+• One Time View slicer switches Total Revenue and Total Units together
+• Dynamic format strings, precedence and ISSELECTEDMEASURE
+• Exam clue words and 4 common mistakes
+
+BUILD IT YOURSELF
+1. Start from the Lesson 24 model: 2024 and 2025 sales, DimDate marked as the date table.
+2. Create explicit measures: Total Revenue = SUM(Sales[Revenue]) and Total Units = SUM(Sales[Units]).
+3. Model view → Home → Calculation group → Yes. Rename the first item to Current.
+4. Right-click Calculation items → New calculation item, for YTD and PY.
+5. Rename the group to Time Calc and the column to Time View.
+6. Report: table with Month, Total Revenue and Total Units, a Year slicer on 2025, and a Time View slicer.
+
+KNOWLEDGE CHECK ANSWERS
+1. Placeholder for the measure inside an item → SELECTEDMEASURE()
+2. Turned on when you create a group → Discourage implicit measures
+3. 3 measures and 4 time views → 4 calculation items in 1 group
+4. Two groups at once: what decides the order → Precedence
+
+COURSE
+PL-300 Explained: The Only Course You'll Need. Start with the course intro, then watch the lessons in order.
+Previous: Lesson 25 · Semi-additive and statistical measures
+Next: Lesson 27 · Faster models
+
+CHAPTERS
+{CHAPTERS}
+
+❤ If our lessons have helped you, consider buying us a coffee. Your support means more than you know and helps us keep education free. Thank you for being part of this journey!
+☕ https://ko-fi.com/devopssimplifiedhq
+
+#PL300 #PowerBI #DAX #CalculationGroups #MicrosoftCertified
