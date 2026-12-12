@@ -1,3 +1,3 @@
 # PL-300 upload queue
-# DONE 2026-12-11: L23 VydO7qwtWPQ, L24 demM94MVXX8, L25 JeMsoah0m18 (Public, playlist, thumbnail, SRT published, end screen)
-# (empty - next: L26 calculation groups)
+# DONE 2026-12-11/12: L23 VydO7qwtWPQ, L24 demM94MVXX8, L25 JeMsoah0m18, L26 MyzdcaZjFTo
+# (empty - next: L27 faster models: remove rows/columns, granularity, Performance Analyzer, DAX query view)
