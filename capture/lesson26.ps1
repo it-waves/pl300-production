@@ -307,7 +307,7 @@ LField 'Time Calc' | Out-Null; Start-Sleep 3
 if (-not (Chk 'Time View')) { Chk 'Calculation group column' | Out-Null }; Start-Sleep 8
 Away; Shot 'r0_slicers'
 DumpNames 'n_r0.txt'
-function Focus($tag) { [U]::Click(250,240); Start-Sleep 3; if (-not (ClickAny @('Focus mode') 4)) { Write-Host 'NO FOCUS' }; Start-Sleep 5; Away; Shot $tag; DumpNames "n_$tag.txt"; ClickAny @('Back to report') 4 | Out-Null; Start-Sleep 5 }
+function Focus($tag) { [U]::SetCursorPos(600,500); foreach ($k in 1..20) { [U]::mouse_event(0x0800,0,0,240,0); Start-Sleep -Milliseconds 100 }; Start-Sleep 2; [U]::Click(250,240); Start-Sleep 3; if (-not (ClickAny @('Focus mode') 4)) { Write-Host 'NO FOCUS' }; Start-Sleep 5; Away; Shot $tag; DumpNames "n_$tag.txt"; if (-not (ClickAny @('Back to report') 4)) { Keys '{ESC}' }; Start-Sleep 5 }
 Focus 'f0_plain'
 SlItem 'YTD' | Out-Null; Start-Sleep 6
 Away; Shot 'r2_ytd'
