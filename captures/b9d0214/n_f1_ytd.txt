@@ -1,0 +1,704 @@
+ControlType.Button	Start	716,1032,45,48
+ControlType.Button	Search	763,1040,220,32
+ControlType.Text	Search	800,1046,42,19
+ControlType.Button	Task View	985,1032,44,48
+ControlType.Button	File Explorer pinned	1029,1032,44,48
+ControlType.Button	Microsoft Edge pinned	1073,1032,44,48
+ControlType.Button	Terminal - 1 running window	1117,1032,44,48
+ControlType.Button	Power BI Desktop - 1 running window	1161,1032,44,48
+ControlType.Button	Show Hidden Icons	1686,1032,32,48
+ControlType.Button	Azure Arc	1718,1032,32,48
+ControlType.Button	Network Network
+Internet access
+
+Ethernet 4
+No internet access	1750,1032,28,48
+ControlType.Button	Volume No audio device is installed	1778,1032,28,48
+ControlType.Button	Clock 1:02 AM
+‎12/‎12/‎2026	1806,1032,74,48
+ControlType.Button	Notifications No new notifications (Do not disturb on)	1880,1032,28,48
+ControlType.Button	Show Desktop	1908,1032,12,48
+ControlType.Window	Untitled - Power BI Desktop	-8,-8,1936,1048
+ControlType.Pane	ms-pbi.pbi.microsoft.com/minerva/reportView.html	0,0,1920,1031
+ControlType.Pane	ms-pbi.pbi.microsoft.com/minerva/reportView.html - Web content	0,0,1920,1031
+ControlType.ToolBar	Untitled - Power BI Desktop	0,0,1920,34
+ControlType.Button	Save	10,0,30,34
+ControlType.Button	Undo	40,0,30,34
+ControlType.Button	Redo	70,0,30,34
+ControlType.Text	Untitled - Power BI Desktop	102,9,147,16
+ControlType.Edit	Search	794,6,351,22
+ControlType.Text	0 Suggestions available,	1148,23,149,19
+ControlType.Button	Settings	1616,0,33,34
+ControlType.Button	Using light theme	1648,0,49,34
+ControlType.Button	Sign in	1696,2,92,30
+ControlType.Button	Minimize	1788,0,44,34
+ControlType.Button	Maximize	1832,0,44,34
+ControlType.Button	Close	1876,0,44,34
+ControlType.TabItem	File	0,34,66,31
+ControlType.Group	Ribbon tabs	65,34,688,31
+ControlType.TabItem	Home	65,34,70,31
+ControlType.TabItem	Insert	135,34,65,31
+ControlType.TabItem	Modeling	201,34,90,31
+ControlType.TabItem	Design	292,34,73,31
+ControlType.TabItem	View	366,34,60,31
+ControlType.TabItem	Optimize	427,34,87,31
+ControlType.TabItem	Help	514,34,60,31
+ControlType.TabItem	Format	573,34,77,31
+ControlType.TabItem	Data / Drill	653,34,100,31
+ControlType.Button	Share	1830,38,84,24
+ControlType.Text	Share	1861,42,30,16
+ControlType.Text	Share this document, and see who it's shared with.	1871,49,58,145
+ControlType.Group	Clipboard	8,70,145,90
+ControlType.Button	Paste	8,72,40,73
+ControlType.Button	Cut	48,70,45,24
+ControlType.Button	Copy	48,94,54,24
+ControlType.Button	Format painter	48,118,105,24
+ControlType.Text	Format painter	72,122,79,16
+ControlType.Text	Like the formatting of something in your document? Use Format painter to apply that look to other content. 1. Select content with formatting you like. 2. On the Home tab, choose Format painter. 3. Select something else to apply the formatting.	49,129,1505,20
+ControlType.Text	Clipboard	58,146,44,14
+ControlType.Group	Data	169,70,345,90
+ControlType.Button	Get data	169,72,41,73
+ControlType.Button	Get data	169,72,41,37
+ControlType.Button	Get data	169,108,41,37
+ControlType.Text	Get	179,108,20,17
+ControlType.Text	data	171,124,24,17
+ControlType.Button	Excel workbook	209,72,58,73
+ControlType.Button	OneLake ​​catalog	266,72,55,73
+ControlType.Button	OneLake ​​catalog	266,72,55,37
+ControlType.Button	OneLake catalog	266,108,55,37
+ControlType.Text	OneLake	270,108,47,17
+ControlType.Text	catalog	268,124,39,17
+ControlType.Button	SQL Server	320,72,41,73
+ControlType.Button	Enter data	360,72,41,73
+ControlType.Button	Dataverse	400,72,58,73
+ControlType.Button	Recent sources	457,72,57,73
+ControlType.Text	Recent	467,108,37,17
+ControlType.Text	sources	459,124,41,17
+ControlType.Text	Manage and connect to recent sources.	484,73,244,20
+ControlType.Text	Data	330,146,22,14
+ControlType.Group	Queries	530,70,101,90
+ControlType.Button	Transform data	530,72,57,73
+ControlType.Button	Transform data	530,72,57,37
+ControlType.Button	Transform data	530,108,57,37
+ControlType.Text	Transform	532,108,53,17
+ControlType.Text	data	540,124,25,17
+ControlType.Button	Refresh	586,72,45,73
+ControlType.Button	Refresh	586,72,45,37
+ControlType.Button	Refresh	586,108,45,37
+ControlType.Text	Refresh	588,108,41,17
+ControlType.Text	Queries	563,146,35,14
+ControlType.Group	Insert	647,70,131,90
+ControlType.Button	New visual	647,72,41,73
+ControlType.Button	Text box	687,72,41,73
+ControlType.Button	More visuals	727,72,51,73
+ControlType.Button	More visuals	727,72,51,37
+ControlType.Button	More visuals	727,108,51,37
+ControlType.Text	More	738,108,29,17
+ControlType.Text	visuals	729,124,35,17
+ControlType.Text	Insert	700,146,25,14
+ControlType.Group	Calculations	794,70,172,90
+ControlType.Button	New visual calculation	794,72,74,73
+ControlType.Button	New visual calculation	794,72,74,37
+ControlType.Button	New visual calculation	794,108,74,37
+ControlType.Text	New visual	802,108,58,17
+ControlType.Text	calculation	796,124,58,17
+ControlType.Button	New measure	867,72,50,73
+ControlType.Button	Quick measure	916,72,50,73
+ControlType.Text	Calculations	853,146,54,14
+ControlType.Group	Sensitivity	982,70,58,90
+ControlType.Button	Sensitivity	982,72,58,73
+ControlType.Text	Sensitivity	984,108,54,17
+ControlType.Text	Apply a label to classify the sensitivity of your report and protect its content.	1010,73,471,20
+ControlType.Text	Sensitivity	988,146,46,14
+ControlType.Group	Share	1056,70,43,90
+ControlType.Button	Publish	1056,72,43,73
+ControlType.Text	Share	1065,146,26,14
+ControlType.Group	Copilot	1115,70,117,90
+ControlType.Button	Prep data for AI	1115,72,74,73
+ControlType.Button	Copilot	1188,72,44,73
+ControlType.Text	Copilot	1157,146,33,14
+ControlType.Button	Switch ribbons	1900,144,20,16
+ControlType.TabItem	Report view	0,160,40,40
+ControlType.TabItem	Table view	0,200,40,40
+ControlType.TabItem	Model view	0,240,40,40
+ControlType.TabItem	DAX query view	0,280,40,40
+ControlType.TabItem	TMDL View	0,320,40,40
+ControlType.ListItem	Show keyboard shortcuts	40,159,1,19
+ControlType.Button	Show keyboard shortcuts	40,158,158,21
+ControlType.ListItem	Show screen reader tips	40,186,1,20
+ControlType.Hyperlink	Show screen reader tips (opens in new tab)	40,185,150,21
+ControlType.ListItem	Skip to main content	40,214,1,19
+ControlType.Button	Skip to main content	40,213,131,21
+ControlType.Group	Power BI Report	51,170,2688,1512
+ControlType.Text	Power BI Report	51,170,83,111
+ControlType.ToolBar	Visual container header	2674,171,64,23
+ControlType.Button	Filters on Visual	2687,175,22,18
+ControlType.Text		2690,175,16,16
+ControlType.Button	More options	2715,175,22,18
+ControlType.Text		2718,175,16,16
+ControlType.Button	Back to report	66,192,109,36
+ControlType.Button	Scroll up	74,251,3,2
+ControlType.Button	Scroll down	74,251,3,2
+ControlType.Button	Scroll left	74,251,3,2
+ControlType.Button	Scroll right	74,251,3,2
+ControlType.DataItem	Row Selection Month Total Revenue Total Units	74,251,2642,52
+ControlType.DataItem	Row Selection	76,251,2,2
+ControlType.DataItem	Month	76,251,73,52
+ControlType.DataItem	Total Revenue	149,251,145,52
+ControlType.DataItem	Total Units	293,251,107,52
+ControlType.DataItem	Select Row Jan $62,282.00 412	74,302,2642,39
+ControlType.DataItem	Select Row	76,302,324,39
+ControlType.CheckBox	Select Row	76,308,19,19
+ControlType.DataItem	Jan	76,302,73,39
+ControlType.DataItem	$62,282.00	149,302,145,39
+ControlType.DataItem	412	293,302,107,39
+ControlType.DataItem	Select Row Feb $140,735.00 875	74,340,2642,39
+ControlType.DataItem	Select Row	76,340,324,39
+ControlType.CheckBox	Select Row	76,346,19,19
+ControlType.DataItem	Feb	76,340,73,39
+ControlType.DataItem	$140,735.00	149,340,145,39
+ControlType.DataItem	875	293,340,107,39
+ControlType.DataItem	Select Row Mar $235,375.00 1469	74,378,2642,39
+ControlType.DataItem	Select Row	76,378,324,39
+ControlType.CheckBox	Select Row	76,384,19,19
+ControlType.DataItem	Mar	76,378,73,39
+ControlType.DataItem	$235,375.00	149,378,145,39
+ControlType.DataItem	1469	293,378,107,39
+ControlType.DataItem	Select Row Apr $328,427.00 2033	74,416,2642,38
+ControlType.DataItem	Select Row	76,416,324,38
+ControlType.CheckBox	Select Row	76,421,19,19
+ControlType.DataItem	Apr	76,416,73,38
+ControlType.DataItem	$328,427.00	149,416,145,38
+ControlType.DataItem	2033	293,416,107,38
+ControlType.DataItem	Select Row May $497,689.00 2999	74,454,2642,38
+ControlType.DataItem	Select Row	76,454,324,38
+ControlType.CheckBox	Select Row	76,459,19,19
+ControlType.DataItem	May	76,454,73,38
+ControlType.DataItem	$497,689.00	149,454,145,38
+ControlType.DataItem	2999	293,454,107,38
+ControlType.DataItem	Select Row Jun $650,072.00 3926	74,491,2642,39
+ControlType.DataItem	Select Row	76,491,324,39
+ControlType.CheckBox	Select Row	76,497,19,19
+ControlType.DataItem	Jun	76,491,73,39
+ControlType.DataItem	$650,072.00	149,491,145,39
+ControlType.DataItem	3926	293,491,107,39
+ControlType.DataItem	Select Row Jul $796,086.00 4774	74,529,2642,39
+ControlType.DataItem	Select Row	76,529,324,39
+ControlType.CheckBox	Select Row	76,535,19,19
+ControlType.DataItem	Jul	76,529,73,39
+ControlType.DataItem	$796,086.00	149,529,145,39
+ControlType.DataItem	4774	293,529,107,39
+ControlType.DataItem	Select Row Aug $956,648.00 5774	74,567,2642,39
+ControlType.DataItem	Select Row	76,567,324,39
+ControlType.CheckBox	Select Row	76,573,19,19
+ControlType.DataItem	Aug	76,567,73,39
+ControlType.DataItem	$956,648.00	149,567,145,39
+ControlType.DataItem	5774	293,567,107,39
+ControlType.DataItem	Select Row Sep $1,044,012.00 6378	74,605,2642,38
+ControlType.DataItem	Select Row	76,605,324,38
+ControlType.CheckBox	Select Row	76,610,19,19
+ControlType.DataItem	Sep	76,605,73,38
+ControlType.DataItem	$1,044,012.00	149,605,145,38
+ControlType.DataItem	6378	293,605,107,38
+ControlType.DataItem	Select Row Oct $1,142,715.00 6959	74,643,2642,38
+ControlType.DataItem	Select Row	76,643,324,38
+ControlType.CheckBox	Select Row	76,648,19,19
+ControlType.DataItem	Oct	76,643,73,38
+ControlType.DataItem	$1,142,715.00	149,643,145,38
+ControlType.DataItem	6959	293,643,107,38
+ControlType.DataItem	Select Row Nov $1,233,490.00 7478	74,680,2642,39
+ControlType.DataItem	Select Row	76,680,324,39
+ControlType.CheckBox	Select Row	76,686,19,19
+ControlType.DataItem	Nov	76,680,73,39
+ControlType.DataItem	$1,233,490.00	149,680,145,39
+ControlType.DataItem	7478	293,680,107,39
+ControlType.DataItem	Select Row Dec $1,336,480.00 8118	74,718,2642,39
+ControlType.DataItem	Select Row	76,718,324,39
+ControlType.CheckBox	Select Row	76,724,19,19
+ControlType.DataItem	Dec	76,718,73,39
+ControlType.DataItem	$1,336,480.00	149,718,145,39
+ControlType.DataItem	8118	293,718,107,39
+ControlType.DataItem	Total $1,336,480.00 8118	74,756,2642,40
+ControlType.DataItem	Total	76,756,73,40
+ControlType.DataItem	$1,336,480.00	149,756,145,40
+ControlType.DataItem	8118	293,756,107,40
+ControlType.Text		1370,171,16,16
+ControlType.Text	Filters	1394,168,84,21
+ControlType.Button	Show or hide the filter pane from report readers	1506,171,12,16
+ControlType.Button	Collapse or expand the filter pane while editing. This also determines how report readers see it	1534,171,16,16
+ControlType.Edit	Search Filters on this page	1402,212,143,20
+ControlType.Text	Filters on this visual	1366,259,168,22
+ControlType.Button	More options	1534,259,12,22
+ControlType.Button	Month is (All)	1375,293,110,17
+ControlType.Text	Month	1375,293,36,17
+ControlType.Text	is (All)	1375,319,33,17
+ControlType.Button	Total Revenue is (All)	1375,361,110,17
+ControlType.Text	Total Revenue	1375,361,74,17
+ControlType.Text	is (All)	1375,387,33,17
+ControlType.Button	Total Units is (All)	1375,429,110,17
+ControlType.Text	Total Units	1375,429,56,17
+ControlType.Text	is (All)	1375,455,33,17
+ControlType.Text	Add data fields here	1404,503,108,17
+ControlType.Text	Filters on this page	1366,560,168,22
+ControlType.Button	More options	1534,560,12,22
+ControlType.Text	Add data fields here	1404,600,108,17
+ControlType.Text	Filters on all pages	1366,657,168,22
+ControlType.Button	More options	1534,657,12,22
+ControlType.Text	Add data fields here	1404,697,108,17
+ControlType.Button	Visualizations	1567,168,164,21
+ControlType.Text	Visualizations	1567,168,99,21
+ControlType.Text	Build visual	1567,197,62,16
+ControlType.TabItem	Build visual	1567,217,32,32
+ControlType.TabItem	Format visual	1633,217,32,32
+ControlType.TabItem	Analytics	1699,217,32,32
+ControlType.List	All visual types	1565,270,168,220
+ControlType.ListItem	Stacked bar chart	1567,270,24,24
+ControlType.ListItem	Stacked column chart	1595,270,24,24
+ControlType.ListItem	Clustered bar chart	1623,270,24,24
+ControlType.ListItem	Clustered column chart	1651,270,24,24
+ControlType.ListItem	100% Stacked bar chart	1679,270,24,24
+ControlType.ListItem	100% Stacked column chart	1707,270,24,24
+ControlType.ListItem	Line chart	1567,298,24,24
+ControlType.ListItem	Area chart	1595,298,24,24
+ControlType.ListItem	Stacked area chart	1623,298,24,24
+ControlType.ListItem	100% Stacked area chart	1651,298,24,24
+ControlType.ListItem	Line and stacked column chart	1679,298,24,24
+ControlType.ListItem	Line and clustered column chart	1707,298,24,24
+ControlType.ListItem	Ribbon chart	1567,326,24,24
+ControlType.ListItem	Waterfall chart	1595,326,24,24
+ControlType.ListItem	Funnel	1623,326,24,24
+ControlType.ListItem	Scatter chart	1651,326,24,24
+ControlType.ListItem	Pie chart	1679,326,24,24
+ControlType.ListItem	Donut chart	1707,326,24,24
+ControlType.ListItem	Treemap	1567,354,24,24
+ControlType.ListItem	Map	1595,354,24,24
+ControlType.ListItem	Filled map	1623,354,24,24
+ControlType.ListItem	Shape map	1651,354,24,24
+ControlType.ListItem	Azure Maps	1679,354,24,24
+ControlType.ListItem	Gauge	1707,354,24,24
+ControlType.ListItem	Card	1567,382,24,24
+ControlType.ListItem	KPI	1595,382,24,24
+ControlType.ListItem	Slicer	1623,382,24,24
+ControlType.ListItem	Table	1651,382,24,24
+ControlType.ListItem	Matrix	1679,382,24,24
+ControlType.ListItem	R script visual	1707,382,24,24
+ControlType.ListItem	Python visual	1567,410,24,24
+ControlType.ListItem	Key influencers	1595,410,24,24
+ControlType.ListItem	Decomposition tree	1623,410,24,24
+ControlType.ListItem	Narrative	1651,410,24,24
+ControlType.ListItem	Goals (Preview)	1679,410,24,24
+ControlType.ListItem	Gantt chart (Preview)	1707,410,24,24
+ControlType.ListItem	Paginated report	1567,438,24,24
+ControlType.ListItem	Button slicer	1595,438,24,24
+ControlType.ListItem	List slicer	1623,438,24,24
+ControlType.ListItem	Input slicer	1651,438,24,24
+ControlType.ListItem	Image	1679,438,24,24
+ControlType.ListItem	ArcGIS for Power BI	1707,438,24,24
+ControlType.ListItem	Power Apps for Power BI	1567,466,24,24
+ControlType.ListItem	Power Automate for Power BI	1595,466,24,24
+ControlType.ListItem	Get more visuals	1623,466,24,24
+ControlType.ListItem	ColumnsMonthTotal RevenueTotal Units	1559,499,180,119
+ControlType.Text	Columns	1571,505,47,16
+ControlType.ListItem	Month	1566,531,164,23
+ControlType.Text	Month Month. 'DimDate'[Month] Remove field	1571,532,158,21
+ControlType.Button	Month. 'DimDate'[Month]	1697,534,16,17
+ControlType.Button	Remove field	1713,534,16,17
+ControlType.ListItem	Total Revenue	1566,556,164,23
+ControlType.Text	Total Revenue Total Revenue. 'Sales'[Total Revenue] Remove field	1571,557,158,21
+ControlType.Button	Total Revenue. 'Sales'[Total Revenue]	1697,559,16,17
+ControlType.Button	Remove field	1713,559,16,17
+ControlType.ListItem	Total Units	1566,581,164,23
+ControlType.Text	Total Units Total Units. 'Sales'[Total Units] Remove field	1571,582,158,21
+ControlType.Button	Total Units. 'Sales'[Total Units]	1697,584,16,17
+ControlType.Button	Remove field	1713,584,16,17
+ControlType.ListItem	No data fields added. Add data fields here	1566,605,164,7
+ControlType.Text	Drill through	1567,618,172,26
+ControlType.Text	Cross-report	1571,649,67,16
+ControlType.Button	Cross-report	1684,649,1,1
+ControlType.Text	Off	1699,652,13,12
+ControlType.Text	Keep all filters	1571,676,75,16
+ControlType.Button	Keep all filters	1684,676,1,1
+ControlType.Text	On	1690,679,12,12
+ControlType.Text	Add drill-through fields here	1572,708,151,16
+ControlType.Button	Data	1748,168,164,21
+ControlType.Text	Data	1748,168,34,21
+ControlType.Group	Search	1744,205,172,24
+ControlType.Edit	Search	1778,207,128,20
+ControlType.TreeItem	 Time Calc	1745,238,170,24
+ControlType.Button	Time Calc	1751,238,16,24
+ControlType.Button	More options	1915,238,12,24
+ControlType.TreeItem	 Time View	1745,262,170,24
+ControlType.CheckBox	 Time View	1784,268,16,12
+ControlType.Button	More options	1915,262,12,24
+ControlType.TreeItem	Calculated Table DimDate Partially checked	1745,286,170,24
+ControlType.Button	DimDate	1751,286,16,24
+ControlType.Button	More options	1915,286,12,24
+ControlType.TreeItem	Identify Field Date	1745,310,170,24
+ControlType.CheckBox	Identify Field Date	1784,316,16,12
+ControlType.Button	More options	1915,310,12,24
+ControlType.TreeItem	 Month	1745,334,170,24
+ControlType.CheckBox	 Month	1784,340,16,12
+ControlType.Button	More options	1915,334,12,24
+ControlType.TreeItem	 MonthNo	1745,358,170,24
+ControlType.CheckBox	 MonthNo	1784,364,16,12
+ControlType.Button	More options	1915,358,12,24
+ControlType.TreeItem	 Year	1745,382,170,24
+ControlType.CheckBox	 Year	1784,388,16,12
+ControlType.Button	More options	1915,382,12,24
+ControlType.TreeItem	Table Products	1745,406,170,24
+ControlType.Button	Products	1751,406,16,24
+ControlType.Button	More options	1915,406,12,24
+ControlType.TreeItem	Table Sales Partially checked	1745,430,170,24
+ControlType.Button	Sales	1751,430,16,24
+ControlType.Button	More options	1915,430,12,24
+ControlType.TreeItem	 Category	1745,454,170,24
+ControlType.CheckBox	 Category	1784,460,16,12
+ControlType.Button	More options	1915,454,12,24
+ControlType.TreeItem	 Customer	1745,478,170,24
+ControlType.CheckBox	 Customer	1784,484,16,12
+ControlType.Button	More options	1915,478,12,24
+ControlType.TreeItem	 OrderDate	1745,502,170,24
+ControlType.CheckBox	 OrderDate	1784,508,16,12
+ControlType.Button	More options	1915,502,12,24
+ControlType.TreeItem	 OrderID	1745,526,170,24
+ControlType.CheckBox	 OrderID	1784,532,16,12
+ControlType.Button	More options	1915,526,12,24
+ControlType.TreeItem	 Product	1745,550,170,24
+ControlType.CheckBox	 Product	1784,556,16,12
+ControlType.Button	More options	1915,550,12,24
+ControlType.TreeItem	 Region	1745,574,170,24
+ControlType.CheckBox	 Region	1784,580,16,12
+ControlType.Button	More options	1915,574,12,24
+ControlType.TreeItem	 Revenue	1745,598,170,24
+ControlType.CheckBox	 Revenue	1784,604,16,12
+ControlType.Button	More options	1915,598,12,24
+ControlType.TreeItem	Calendar Field ShipDate	1745,622,170,24
+ControlType.Button	ShipDate	1766,622,16,24
+ControlType.CheckBox	Calendar Field ShipDate	1784,628,16,12
+ControlType.Button	More options	1915,622,12,24
+ControlType.TreeItem	Measure Field Total Revenue	1745,646,170,24
+ControlType.CheckBox	Measure Field Total Revenue	1784,652,16,12
+ControlType.Button	More options	1915,646,12,24
+ControlType.TreeItem	Measure Field Total Units	1745,670,170,24
+ControlType.CheckBox	Measure Field Total Units	1784,676,16,12
+ControlType.Button	More options	1915,670,12,24
+ControlType.TreeItem	 UnitPrice	1745,694,170,24
+ControlType.CheckBox	 UnitPrice	1784,700,16,12
+ControlType.Button	More options	1915,694,12,24
+ControlType.TreeItem	 Units	1745,718,170,24
+ControlType.CheckBox	 Units	1784,724,16,12
+ControlType.Button	More options	1915,718,12,24
+ControlType.Text	Page 1 of 1	4,1011,60,17
+ControlType.Button	Zoom Out	1703,1009,15,17
+ControlType.Button	Zoom In	1817,1009,19,17
+ControlType.Button	Zoom level. Click to open the Zoom dialog box	1840,1009,40,19
+ControlType.Button	Fit to page	1886,1011,16,17
+ControlType.Text	Power BI Desktop	913,9,94,16
+ControlType.Text	There are pending changes in your queries that haven’t been applied.	-1,160,490,21
+ControlType.Text	Created a Slicer	-10000,160,110,21
+ControlType.Text	Name: Time Calc. Storage mode: Import. Data refreshed: 12/12/2026, 1:00:57 AM.	-10000,160,573,21
+ControlType.Pane	ms-pbi.pbi.microsoft.com/minerva/daxQueryView.html	0,0,1920,1031
+ControlType.Pane	ms-pbi.pbi.microsoft.com/minerva/daxQueryView.html - Web content	0,0,1920,1031
+ControlType.ToolBar	Untitled - Power BI Desktop	0,0,1920,34
+ControlType.Button	Save	10,0,30,34
+ControlType.Button	Undo	40,0,30,34
+ControlType.Button	Redo	70,0,30,34
+ControlType.Text	Untitled - Power BI Desktop	102,9,147,16
+ControlType.Edit	Search	794,6,351,22
+ControlType.Text	0 Suggestions available,	1148,23,149,19
+ControlType.Button	Settings	1616,0,33,34
+ControlType.Button	Using light theme	1648,0,49,34
+ControlType.Button	Sign in	1696,2,92,30
+ControlType.Button	Minimize	1788,0,44,34
+ControlType.Button	Maximize	1832,0,44,34
+ControlType.Button	Close	1876,0,44,34
+ControlType.TabItem	File	0,34,66,31
+ControlType.Group	Ribbon tabs	65,34,130,31
+ControlType.TabItem	Home	65,34,70,31
+ControlType.TabItem	Help	134,34,60,31
+ControlType.Button	Share	1830,38,84,24
+ControlType.Text	Share	1861,42,30,16
+ControlType.Text	Share this document, and see who it's shared with.	1871,49,58,145
+ControlType.Group	Clipboard	8,70,94,90
+ControlType.Button	Paste	8,72,40,73
+ControlType.Button	Cut	48,70,45,24
+ControlType.Button	Copy	48,94,54,24
+ControlType.Text	Clipboard	33,146,44,14
+ControlType.Group	Editing	118,70,312,90
+ControlType.Button	Format	118,72,42,73
+ControlType.Button	Comment	159,72,58,73
+ControlType.Button	Uncomment	216,72,70,73
+ControlType.Button	Find	285,72,41,73
+ControlType.Button	Replace	325,72,46,73
+ControlType.Button	Command palette	370,72,60,73
+ControlType.Text	Editing	258,146,32,14
+ControlType.Group	Copilot	446,70,44,90
+ControlType.Button	Copilot	446,72,44,73
+ControlType.Text	Copilot	451,146,33,14
+ControlType.Button	Switch ribbons	1900,144,20,16
+ControlType.TabItem	Report view	0,160,40,40
+ControlType.TabItem	Table view	0,200,40,40
+ControlType.TabItem	Model view	0,240,40,40
+ControlType.TabItem	DAX query view	0,280,40,40
+ControlType.TabItem	TMDL View	0,320,40,40
+ControlType.Text	DAX queries will be saved to your model	79,168,221,16
+ControlType.Text	  They won't be visible when published in the Power BI service. 	299,168,333,16
+ControlType.Group	https://go.microsoft.com/fwlink/?linkid=2247952	631,168,86,19
+ControlType.Hyperlink	Learn more Opens in new window	631,168,86,19
+ControlType.Button	Expand	1607,160,32,32
+ControlType.Button	Run the selected portion of the DAX query or the whole thing if nothing is selected (F5 or CTRL + SHIFT + E)	49,201,74,25
+ControlType.Button	Update model with changes (0)	126,201,249,25
+ControlType.Edit	Editor content;Press Alt+F1 for Accessibility Options.	101,279,1399,2
+ControlType.Button	Toggle results container	1602,701,32,33
+ControlType.Text	Results	65,706,70,22
+ControlType.Text	Your query results will show up here	676,908,328,28
+ControlType.Button	Previous pages	41,972,20,35
+ControlType.Button	Next pages	61,972,20,35
+ControlType.TabItem	Query 1	81,972,85,35
+ControlType.TabItem	Query 1	81,972,85,35
+ControlType.Button	New query	165,972,40,35
+ControlType.Button	Data	1648,168,264,21
+ControlType.Text	Data	1648,168,34,21
+ControlType.TabItem	Tables	1640,197,76,44
+ControlType.TabItem	Model	1715,197,76,44
+ControlType.Group	Search	1644,249,272,24
+ControlType.Edit	Search	1678,251,228,20
+ControlType.TreeItem	 Time Calc	1645,282,270,24
+ControlType.Button	Time Calc	1651,282,16,24
+ControlType.Button	More options	1915,288,12,12
+ControlType.TreeItem	Calculated Table DimDate	1645,306,270,24
+ControlType.Button	DimDate	1651,306,16,24
+ControlType.Button	More options	1915,312,12,12
+ControlType.TreeItem	Table Products	1645,330,270,24
+ControlType.Button	Products	1651,330,16,24
+ControlType.Button	More options	1915,336,12,12
+ControlType.TreeItem	Table Sales	1645,354,270,24
+ControlType.Button	Sales	1651,354,16,24
+ControlType.Button	More options	1915,360,12,12
+ControlType.TreeItem	 Category	1645,378,270,24
+ControlType.Button	More options	1915,384,12,12
+ControlType.TreeItem	 Customer	1645,402,270,24
+ControlType.Button	More options	1915,408,12,12
+ControlType.TreeItem	 OrderDate	1645,426,270,24
+ControlType.Button	More options	1915,432,12,12
+ControlType.TreeItem	 OrderID	1645,450,270,24
+ControlType.Button	More options	1915,456,12,12
+ControlType.TreeItem	 Product	1645,474,270,24
+ControlType.Button	More options	1915,480,12,12
+ControlType.TreeItem	 Region	1645,498,270,24
+ControlType.Button	More options	1915,504,12,12
+ControlType.TreeItem	 Revenue	1645,522,270,24
+ControlType.Button	More options	1915,528,12,12
+ControlType.TreeItem	Calendar Field ShipDate	1645,546,270,24
+ControlType.Button	More options	1915,552,12,12
+ControlType.TreeItem	Measure Field Total Revenue	1645,570,270,24
+ControlType.Button	More options	1915,576,12,12
+ControlType.TreeItem	Measure Field Total Units	1645,594,270,24
+ControlType.Button	More options	1915,600,12,12
+ControlType.TreeItem	 UnitPrice	1645,618,270,24
+ControlType.Button	More options	1915,624,12,12
+ControlType.TreeItem	 Units	1645,642,270,24
+ControlType.Button	More options	1915,648,12,12
+ControlType.Text	Query 1 of 1	4,1011,66,17
+ControlType.Button	Zoom Out	1731,1007,15,21
+ControlType.Button	Zoom In	1845,1007,19,21
+ControlType.Button	Zoom level. Click to open the Zoom dialog box	1868,1010,40,17
+ControlType.Text	There are pending changes in your queries that haven’t been applied.	-1,-1,367,16
+ControlType.Window	Run DAX queries on your model	710,258,500,515
+ControlType.Text	Run DAX queries on your model	734,270,408,33
+ControlType.Button	Close Dialog	1154,270,32,33
+ControlType.Text	DAX queries are here to help you quickly explore and gain insights from your semantic data model. Let's get started by right-clicking items in the Data pane to generate DAX queries such as top 100 rows and showing the values in a data column.	734,553,447,83
+ControlType.Text	Once you get going, turn on Copilot with CTRL-I to also help you write the DAX query you need!	734,651,436,41
+ControlType.Button	Take a tour	1084,716,102,33
+ControlType.Text	Report Zoomed To 100%. No results found	-10000,-1,226,16
+ControlType.Pane	ms-pbi.pbi.microsoft.com/minerva/tmdlView.html	0,0,1920,1031
+ControlType.Pane	ms-pbi.pbi.microsoft.com/minerva/tmdlView.html - Web content	0,0,1920,1031
+ControlType.ToolBar	Untitled - Power BI Desktop	0,0,1920,34
+ControlType.Button	Save	10,0,30,34
+ControlType.Button	Undo	40,0,30,34
+ControlType.Button	Redo	70,0,30,34
+ControlType.Text	Untitled - Power BI Desktop	102,9,147,16
+ControlType.Edit	Search	794,6,351,22
+ControlType.Text	0 Suggestions available,	1148,23,149,19
+ControlType.Button	Settings	1616,0,33,34
+ControlType.Button	Using light theme	1648,0,49,34
+ControlType.Button	Sign in	1696,2,92,30
+ControlType.Button	Minimize	1788,0,44,34
+ControlType.Button	Maximize	1832,0,44,34
+ControlType.Button	Close	1876,0,44,34
+ControlType.TabItem	File	0,34,66,31
+ControlType.Group	Ribbon tabs	65,34,130,31
+ControlType.TabItem	Home	65,34,70,31
+ControlType.TabItem	Help	134,34,60,31
+ControlType.Button	Share	1830,38,84,24
+ControlType.Text	Share	1861,42,30,16
+ControlType.Text	Share this document, and see who it's shared with.	1871,49,58,145
+ControlType.Group	Clipboard	8,70,94,90
+ControlType.Button	Paste	8,72,40,73
+ControlType.Button	Cut	48,70,45,24
+ControlType.Button	Copy	48,94,54,24
+ControlType.Text	Clipboard	33,146,44,14
+ControlType.Group	Editing	118,70,187,90
+ControlType.Button	Format	118,72,42,73
+ControlType.Button	Find	159,72,41,73
+ControlType.Button	Replace	199,72,46,73
+ControlType.Button	Command palette	244,72,61,73
+ControlType.Text	Editing	195,146,32,14
+ControlType.Button	Switch ribbons	1900,144,20,16
+ControlType.TabItem	Report view	0,160,40,40
+ControlType.TabItem	Table view	0,200,40,40
+ControlType.TabItem	Model view	0,240,40,40
+ControlType.TabItem	DAX query view	0,280,40,40
+ControlType.TabItem	TMDL View	0,320,40,40
+ControlType.Button	Switch to editing mode to apply your changes.	49,166,88,24
+ControlType.Button	Preview how the script would change the semantic model.	140,166,76,24
+ControlType.Edit	Editor content;Press Alt+F1 for Accessibility Options.	93,208,1405,1
+ControlType.TabItem	Problems 0	71,932,113,35
+ControlType.TabItem	Output 0	183,932,83,35
+ControlType.Button	Expand/Collapse toggle bottom	1577,933,32,33
+ControlType.Button	Previous pages	41,972,20,35
+ControlType.Button	Next pages	61,972,20,35
+ControlType.TabItem	Script 1	81,972,83,35
+ControlType.TabItem	Script 1	81,972,83,35
+ControlType.Button	New script	163,972,40,35
+ControlType.Button	Data	1648,168,264,21
+ControlType.Text	Data	1648,168,34,21
+ControlType.TabItem	Tables	1640,197,74,44
+ControlType.TabItem	Model	1713,197,78,44
+ControlType.Text	View and organize all of the items in your semantic model. 	1684,258,180,32
+ControlType.Hyperlink	Learn how 	1684,274,159,32
+ControlType.Button	Close	1872,258,32,32
+ControlType.Group	Search	1644,327,272,24
+ControlType.Edit	Search	1678,329,228,20
+ControlType.TreeItem	 Semantic model	1645,360,262,24
+ControlType.Button	Semantic model	1651,360,16,24
+ControlType.Button	More options	1907,366,12,12
+ControlType.TreeItem	 Calculation groups (0)	1645,384,262,24
+ControlType.Button	Calculation groups (1)	1666,384,16,24
+ControlType.Button	More options	1907,390,12,12
+ControlType.TreeItem	 Time Calc	1645,408,262,24
+ControlType.Button	Time Calc	1681,408,16,24
+ControlType.Button	More options	1907,414,12,12
+ControlType.TreeItem	 Time View	1645,432,262,24
+ControlType.Button	More options	1907,438,12,12
+ControlType.TreeItem	 Calculation items (3)	1645,456,262,24
+ControlType.Button	Calculation items (3)	1696,456,16,24
+ControlType.Button	More options	1907,462,12,12
+ControlType.TreeItem	 Current	1645,480,262,24
+ControlType.Button	More options	1891,480,16,24
+ControlType.TreeItem	 PY	1645,504,262,24
+ControlType.Button	More options	1891,504,16,24
+ControlType.TreeItem	 YTD	1645,528,262,24
+ControlType.Button	More options	1891,528,16,24
+ControlType.TreeItem	 Other (0)	1645,552,262,24
+ControlType.Button	More options	1907,558,12,12
+ControlType.TreeItem	 Cultures (1)	1645,576,262,24
+ControlType.Button	Cultures (1)	1666,576,16,24
+ControlType.Button	More options	1907,582,12,12
+ControlType.TreeItem	 Expressions (0)	1645,600,262,24
+ControlType.Button	More options	1907,606,12,12
+ControlType.TreeItem	 Functions (0)	1645,624,262,24
+ControlType.Button	More options	1907,630,12,12
+ControlType.TreeItem	 Measures (0)	1645,648,262,24
+ControlType.Button	Measures (2)	1666,648,16,24
+ControlType.Button	More options	1907,654,12,12
+ControlType.TreeItem	Measure Field Total Revenue	1645,672,262,24
+ControlType.Button	More options	1907,678,12,12
+ControlType.TreeItem	Measure Field Total Units	1645,696,262,24
+ControlType.Button	More options	1907,702,12,12
+ControlType.TreeItem	 Perspectives (0)	1645,720,262,24
+ControlType.Button	More options	1907,726,12,12
+ControlType.TreeItem	 Relationships (2)	1645,744,262,24
+ControlType.Button	Relationships (2)	1666,744,16,24
+ControlType.Button	More options	1907,750,12,12
+ControlType.TreeItem	 Sales[OrderDate] <— DimDate[Date]	1645,768,262,24
+ControlType.Button	More options	1907,774,12,12
+ControlType.TreeItem	 Sales[Product] <— Products[Product]	1645,792,262,24
+ControlType.Button	More options	1907,798,12,12
+ControlType.TreeItem	 Roles (0)	1645,816,262,24
+ControlType.Button	More options	1907,822,12,12
+ControlType.TreeItem	 Tables (4)	1645,840,262,24
+ControlType.Button	Tables (4)	1666,840,16,24
+ControlType.Button	More options	1907,846,12,12
+ControlType.TreeItem	 Time Calc	1645,864,262,24
+ControlType.Button	Time Calc	1681,864,16,24
+ControlType.Button	More options	1907,870,12,12
+ControlType.TreeItem	 Time View	1645,888,262,24
+ControlType.Button	More options	1907,894,12,12
+ControlType.TreeItem	 Calculation items (3)	1645,912,262,24
+ControlType.Button	Calculation items (3)	1696,912,16,24
+ControlType.Button	More options	1907,918,12,12
+ControlType.TreeItem	 Current	1645,936,262,24
+ControlType.Button	More options	1891,936,16,24
+ControlType.TreeItem	 PY	1645,960,262,24
+ControlType.Button	More options	1891,960,16,24
+ControlType.TreeItem	 YTD	1645,984,262,24
+ControlType.Button	More options	1891,984,16,24
+ControlType.TreeItem	 Other (0)	1645,1008,262,24
+ControlType.Button	More options	1907,1014,12,12
+ControlType.TreeItem	Calculated Table DimDate	1645,1032,262,24
+ControlType.Button	DimDate	1681,1032,16,24
+ControlType.Button	More options	1907,1038,12,12
+ControlType.TreeItem	Table Products	1645,1056,262,24
+ControlType.Button	Products	1681,1056,16,24
+ControlType.Button	More options	1907,1062,12,12
+ControlType.TreeItem	Table Sales	1645,1080,262,24
+ControlType.Button	Sales	1681,1080,16,24
+ControlType.Button	More options	1907,1086,12,12
+ControlType.TreeItem	 Model_Explorer_Column_Folder	1645,1104,262,24
+ControlType.Button	Columns (10)	1696,1104,16,24
+ControlType.TreeItem	 Model_Explorer_Hierarchy_Folder	1645,1128,262,24
+ControlType.TreeItem	 Model_Explorer_Measure_Folder	1645,1152,262,24
+ControlType.Button	Measures (2)	1696,1152,16,24
+ControlType.Button	More options	1907,1158,12,12
+ControlType.TreeItem	Measure Field Total Revenue	1645,1176,262,24
+ControlType.Button	More options	1907,1182,12,12
+ControlType.TreeItem	Measure Field Total Units	1645,1200,262,24
+ControlType.Button	More options	1907,1206,12,12
+ControlType.TreeItem	 Model_Explorer_Partition_Folder	1645,1224,262,24
+ControlType.Button	Partitions (1)	1696,1224,16,24
+ControlType.Button	Zoom Out	1731,1007,15,21
+ControlType.Button	Zoom In	1845,1007,19,21
+ControlType.Button	Zoom level. Click to open the Zoom dialog box	1868,1010,40,17
+ControlType.Text	There are pending changes in your queries that haven’t been applied.	-1,-1,367,16
+ControlType.Window	Edit your model with TMDL	710,257,500,517
+ControlType.Text	Edit your model with TMDL	734,269,408,33
+ControlType.Button	Close Dialog	1154,269,32,33
+ControlType.Text	TMDL view is a feature-rich code editor that allows you to edit models quickly.	734,332,433,41
+ControlType.Text	Get started by dragging and dropping objects from the Data pane.	734,652,412,20
+ControlType.Hyperlink	Learn more about TMDL view	734,687,182,20
+ControlType.Button	Try it now	1091,717,95,33
+ControlType.Text	Report Zoomed To 100%. 10 results	-10000,-1,188,16
+ControlType.TitleBar	Untitled - Power BI Desktop	0,0,1920,23
+ControlType.MenuBar	System Menu Bar	0,0,22,22
+ControlType.MenuItem	System	0,0,22,22
+ControlType.Window	System Properties	589,449,420,192
+ControlType.Button	OK	911,600,75,23
+ControlType.Text	Windows created a temporary paging file on your computer because of a problem that occurred with your paging file configuration when you started your computer.  The total paging file size for all disk drives may be somewhat larger than the size you specified.	659,503,312,67
+ControlType.TitleBar	System Properties	597,457,404,23
+ControlType.Button	Close	968,450,34,30
+ControlType.Window	C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent	-32000,-32000,160,28
+ControlType.TabItem	C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent	-31973,-31991,248,32
+ControlType.Text	C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent	-31934,-31983,164,16
+ControlType.Button	Close Tab	-31766,-31987,32,24
+ControlType.SplitButton	New Tab	-31723,-31987,63,24
+ControlType.Text	Default	-32000,-31959,1028,586
+ControlType.ScrollBar	Vertical	-30988,-31959,16,586
+ControlType.Button	Vertical Small Decrease	-30988,-31959,16,16
+ControlType.Button	Vertical Large Decrease	-30988,-31943,16,451
+ControlType.Button	Vertical Small Increase	-30988,-31389,16,16
+ControlType.TitleBar	C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent	-31992,-31992,144,23
+ControlType.MenuBar	System Menu Bar	-31992,-31992,22,22
+ControlType.MenuItem	System	-31992,-31992,22,22
+ControlType.Button	Restore	-31987,-31999,47,27
+ControlType.Button	Maximize	-31940,-31999,46,27
+ControlType.Button	Close	-31894,-31999,47,27
+ControlType.Pane	Program Manager	0,0,1920,1080
+ControlType.List	Desktop	0,0,1920,1080
+ControlType.ListItem	Recycle Bin	0,5,76,70
+ControlType.ListItem	Firefox	0,105,76,70
+ControlType.ListItem	Google Chrome	0,205,76,85
+ControlType.ListItem	Microsoft Edge	0,305,76,85
+ControlType.ListItem	Power BI Desktop	0,605,76,85
+ControlType.ListItem	R 4.6.2	0,405,76,70
+ControlType.ListItem	Unity Hub	0,505,76,70
