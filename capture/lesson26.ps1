@@ -253,7 +253,7 @@ function NewML($lines,$fmt,$tag) {
   Away; Shot "${tag}_done" }
 
 
-function SlItem($n) { $c=New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::ControlTypeProperty,$CBX)
+function SlItem($n) { [U]::SetCursorPos(600,500); foreach ($k in 1..20) { [U]::mouse_event(0x0800,0,0,-240,0); Start-Sleep -Milliseconds 100 }; Start-Sleep 2; $c=New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::ControlTypeProperty,$CBX)
   foreach ($e in (Root).FindAll([System.Windows.Automation.TreeScope]::Descendants,$c)) { $r=$e.Current.BoundingRectangle; if ($r.Width -gt 0 -and $r.X -lt 1350 -and $e.Current.Name.Trim() -eq $n) { Write-Host "SL $n $([int]$r.X),$([int]$r.Y)"; ClickEl $e; return $true } }
   Write-Host "NO SL $n"; return $false }
 function NewItem($f,$n,$tag) {
